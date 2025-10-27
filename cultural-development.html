@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultural Development - Shree Kshetra Dharmasthala</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;700&family=Noto+Serif:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <style>
+        /* Additional CSS for cultural development page */
+        .page-hero {
+            position: relative;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('assets/cultural.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transform: scale(1.1);
+            transition: transform 10s ease;
+        }
+
+        .page-hero:hover .hero-image {
+            transform: scale(1);
+        }
+
+        .page-hero-content {
+            text-align: center;
+            color: white;
+            max-width: 800px;
+            margin: 0 auto;
+            z-index: 2;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            font-family: 'Noto Serif', serif;
+        }
+
+        .page-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .hero-cta {
+            margin-top: 2rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-arrow {
+            width: 30px;
+            height: 30px;
+            border-right: 2px solid white;
+            border-bottom: 2px solid white;
+            transform: rotate(45deg);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-5px) translateX(-50%);
+            }
+        }
+
+        /* Overview Section */
+        .overview-section {
+            background: var(--bg-secondary);
+            padding: 5rem 1.5rem;
+        }
+
+        .overview-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .overview-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .overview-image {
+            position: relative;
+        }
+
+        .image-container {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--accent-gold) 0%, transparent 100%);
+            opacity: 0.3;
+            transition: opacity 0.3s ease;
+        }
+
+        .image-container:hover .image-overlay {
+            opacity: 0.1;
+        }
+
+        /* Cultural Forms Section */
+        .cultural-forms-section {
+            padding: 5rem 1.5rem;
+        }
+
+        .cultural-forms-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .cultural-forms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .cultural-form-card {
+            background: var(--bg-glass);
+            padding: 2rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border-top: 4px solid var(--accent-gold);
+            height: 100%;
+        }
+
+        .cultural-form-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .cultural-form-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            font-family: 'Noto Serif', serif;
+        }
+
+        .cultural-form-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        /* Yakshagana Kendra Section */
+        .yakshagana-section {
+            padding: 5rem 1.5rem;
+            background: var(--bg-secondary);
+        }
+
+        .yakshagana-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .yakshagana-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .yakshagana-image {
+            position: relative;
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            padding: 5rem 1.5rem;
+        }
+
+        .benefits-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .benefits-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-card {
+            background: var(--bg-glass);
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        .benefit-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            font-family: 'Noto Serif', serif;
+        }
+
+        .benefit-description {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 1.5rem;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-maroon) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Noto Serif', serif;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button.primary {
+            background: white;
+            color: var(--accent-maroon);
+            border: none;
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta-button.primary:hover {
+            background: var(--bg-glass);
+            color: white;
+        }
+
+        .cta-button.secondary:hover {
+            background: white;
+            color: var(--accent-maroon);
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-family: 'Noto Serif', serif;
+            font-size: 2.5rem;
+            color: var(--text-primary);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-gold);
+        }
+
+        .section-subtitle {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .page-title {
+                font-size: 2.8rem;
+            }
+            
+            .overview-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .yakshagana-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero {
+                height: 60vh;
+                margin-top: 70px;
+            }
+            
+            .page-title {
+                font-size: 2.2rem;
+            }
+            
+            .page-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .cultural-forms-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .cultural-form-card {
+                padding: 1.5rem;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Base styles for the page */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Light theme colors */
+            --bg-primary: #f8f4e9;
+            --bg-secondary: #f1e9d9;
+            --bg-glass: rgba(255, 255, 255, 0.7);
+            --bg-glass-dark: rgba(0, 0, 0, 0.05);
+            --text-primary: #2c1810;
+            --text-secondary: #5a3928;
+            --accent-gold: #b8860b;
+            --accent-maroon: #8b0000;
+            --border-gold: rgba(184, 134, 11, 0.3);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --inner-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+            
+            /* Fonts */
+            --font-heading: 'Noto Serif', serif;
+            --font-body: 'Inter', sans-serif;
+            --font-kannada: 'Noto Sans Kannada', sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1a1208;
+            --bg-secondary: #2a1f10;
+            --bg-glass: rgba(30, 25, 15, 0.7);
+            --bg-glass-dark: rgba(255, 255, 255, 0.05);
+            --text-primary: #f1e9d9;
+            --text-secondary: #d4c8b0;
+            --accent-gold: #daa520;
+            --accent-maroon: #c41e3a;
+            --border-gold: rgba(218, 165, 32, 0.4);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --inner-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-padding {
+            padding: 5rem 1.5rem;
+        }
+
+        /* Glassmorphism effect */
+        .glass-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-gold);
+            border-radius: 10px;
+            box-shadow: var(--shadow), var(--inner-shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15), var(--inner-shadow);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-gold);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+        }
+
+        .nav-logo a {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-primary);
+            text-decoration: none;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--accent-gold);
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle, .lang-toggle {
+            background: var(--bg-glass-dark);
+            border: 1px solid var(--border-gold);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-primary);
+        }
+
+        .theme-toggle:hover, .lang-toggle:hover {
+            background: var(--bg-glass);
+            transform: scale(1.05);
+        }
+
+        .lang-toggle {
+            border-radius: 20px;
+            width: auto;
+            padding: 0 0.75rem;
+            gap: 0.5rem;
+        }
+
+        .lang-kn {
+            display: none;
+        }
+
+        [data-lang="kn"] .lang-en {
+            display: none;
+        }
+
+        [data-lang="kn"] .lang-kn {
+            display: inline;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .bar {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-primary);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Dropdown Styles */
+        .nav-item.dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dropdown-toggle i {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item.dropdown:hover .dropdown-toggle i {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--border-gold);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 0.5rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .nav-item.dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu li {
+            list-style: none;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-menu a:hover {
+            background: var(--bg-glass-dark);
+            color: var(--accent-gold);
+            border-left-color: var(--accent-gold);
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--accent-gold);
+            color: white;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .cta-button:hover {
+            background-color: var(--accent-maroon);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-gold);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 1.5rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .footer-title {
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+            font-family: 'Noto Serif', serif;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent-gold);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-glass-dark);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-gold);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-gold);
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+
+        /* Mobile Nav */
+        .mobile-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border-gold);
+            display: none;
+            justify-content: space-around;
+            padding: 0.5rem 0;
+            z-index: 999;
+        }
+
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            transition: color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .mobile-nav-item.active {
+            color: var(--accent-gold);
+        }
+
+        .mobile-nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Responsive Navigation */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 72px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 72px);
+                background: var(--bg-glass);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+                padding: 2rem;
+                transition: left 0.3s ease;
+                border-right: 1px solid var(--border-gold);
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-list {
+                flex-direction: column;
+                width: 100%;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .nav-controls {
+                margin-top: 2rem;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hamburger.active .bar:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active .bar:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+            
+            .mobile-nav {
+                display: flex;
+            }
+            
+            /* Mobile dropdown styles */
+            .nav-item.dropdown .dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                background: transparent;
+                border: none;
+                box-shadow: none;
+                padding-left: 1.5rem;
+                display: none;
+            }
+            
+            .nav-item.dropdown.active .dropdown-menu {
+                display: block;
+            }
+            
+            .dropdown-toggle i {
+                transform: rotate(0deg);
+            }
+            
+            .nav-item.dropdown.active .dropdown-toggle i {
+                transform: rotate(180deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <img src="assets/logo.png" alt="Shree Kshetra Dharmasthala Logo" style="height: 40px; width: auto;">
+                    <span class="logo-text">Shree Kshetra Dharmasthala</span>
+                </a>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link" data-i18n="home">Home</a></li>
+                    
+                    <!-- Social Services Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a href="education.html" class="nav-link dropdown-toggle active" data-i18n="social-services">
+                            Social Services <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="education.html" data-i18n="education">Education</a></li>
+                            <li><a href="healthcare.html" data-i18n="healthcare">Healthcare</a></li>
+                            <li><a href="societal-upliftment.html" data-i18n="societal-upliftment">Societal Upliftment</a></li>
+                            <li><a href="self-employment.html" data-i18n="self-employment">Self Employment</a></li>
+                            <li><a href="rural-development.html" data-i18n="rural-development">Rural Development</a></li>
+                            <li><a href="religious-edification.html" data-i18n="religious-edification">Religious Edification</a></li>
+                            <li><a href="moral-education-yoga.html" data-i18n="moral-education-yoga">Moral Education & Yoga</a></li>
+                            <li><a href="cultural-development.html" data-i18n="cultural-development" class="active">Cultural Development</a></li>
+                            <li><a href="gurukul.html" data-i18n="gurukul">Gurukul</a></li>
+                            <li><a href="moral-education-yoga.html" data-i18n="yoga">Yoga</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- About Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a href="temple-history.html" class="nav-link dropdown-toggle" data-i18n="about">
+                            About <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="temple-history.html" data-i18n="temple-history">Temple History</a></li>
+                            <li><a href="shri-dr-d-veerendra-heggade-dharmadhikari.html " data-i18n="shri-dr-d-veerendra-heggade">Shri Dr. D. Veerendra Heggade</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Dharmadhikari Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" class="nav-link dropdown-toggle" data-i18n="dharmadhikari">
+                            Dharmadhikari <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="heggade.html" data-i18n="heggade">Heggade</a></li>
+                            <li><a href="chaturdanas.html" data-i18n="chaturdanas">Chaturdanas</a></li>
+                            <li><a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" data-i18n="shri-dr-d-veerendra-heggade">Shri Dr. D. Veerendra Heggade</a></li>
+                            <li><a href="past-heggades.html" data-i18n="past-heggades">The Past Heggade's</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="nav-controls">
+                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="lang-toggle" id="lang-toggle" aria-label="Toggle language">
+                        <span class="lang-en">EN</span>
+                        <span class="lang-kn">ಕನ್ನಡ</span>
+                    </button>
+                </div>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero Section -->
+    <section class="page-hero">
+        <div class="hero-background">
+            <div class="hero-image"></div>
+        </div>
+        <div class="container">
+            <div class="page-hero-content" data-aos="fade-up" data-aos-duration="1000">
+                <h1 class="page-title" data-i18n="cultural-development">Cultural Development</h1>
+                <p class="page-subtitle" data-i18n="cultural-development-subtitle">Preserving and promoting the rich cultural heritage of Tulunadu</p>
+                <div class="hero-cta">
+                    <a href="#cultural-forms" class="cta-button" data-i18n="explore-arts">Explore Art Forms</a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section class="overview-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-i18n="cultural-heritage">Cultural Heritage</h2>
+                <p class="section-subtitle" data-i18n="cultural-subtitle">Celebrating the diverse cultural traditions of Tulunadu</p>
+            </div>
+            <div class="overview-content">
+                <div class="overview-text" data-aos="fade-right" data-aos-delay="200">
+                    <p data-i18n="cultural-intro">The existence of a variety of cultural or ethnic groups within a society leads to a lot of different cultural practices. Tulunadu contributes very actively to the cultural assets of Karnataka and subsequently India. The various folk forms like Yakshagana, Bhootha Kola, Nagamandala, Pili Vesha are very popular and ancient folk forms of the regional populace.</p>
+                    <p data-i18n="cultural-efforts">Dr. Veerendra Heggade has taken every effort to preserve and propagate these art forms within the people of tulunadu and spread its glory throughout the world. Yakshagana is a colourful folk drama – which features colourfully attired artistes typical to this beautiful folk art – and entertains the spectators with a night long performance.</p>
+                </div>
+                <div class="overview-image" data-aos="fade-left" data-aos-delay="400">
+                    <div class="image-container">
+                        <img src="assets/yakshagana.jpg" alt="Cultural Development Overview" style="width: 100%; height: 400px; object-fit: cover;">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cultural Forms Section -->
+    <section id="cultural-forms" class="cultural-forms-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-i18n="folk-art-forms">Folk Art Forms</h2>
+                <p class="section-subtitle" data-i18n="folk-forms-subtitle">Ancient traditions that continue to captivate audiences</p>
+            </div>
+            <div class="cultural-forms-grid">
+                <!-- Yakshagana -->
+                <div class="cultural-form-card" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="cultural-form-title" data-i18n="yakshagana">Yakshagana</h3>
+                    <div class="cultural-form-content">
+                        <p data-i18n="yakshagana-desc">Yakshagana is a colourful folk drama featuring artistes in elaborate costumes and makeup. It entertains spectators with night-long performances that narrate stories from Hindu mythologies through songs, dances and dialogues.</p>
+                        <p data-i18n="yakshagana-history">This art form has a history of more than 200 years. It is popular in the district as an art form that is both entertaining as well as didactic. As the theme is drawn from mythology, it has a moral message communicated through music, dance and dialogue in the vernacular Language (Kannada as well as Tulu).</p>
+                    </div>
+                </div>
+
+                <!-- Bhootha Kola -->
+                <div class="cultural-form-card" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="cultural-form-title" data-i18n="bhootha-kola">Bhootha Kola</h3>
+                    <div class="cultural-form-content">
+                        <p data-i18n="bhootha-kola-desc">Bhootha Kola is a ritualistic folk dance form where performers embody divine spirits or deities. It is a vibrant tradition that combines dance, music, and elaborate costumes to invoke blessings and ward off evil spirits.</p>
+                        <p data-i18n="bhootha-kola-significance">This ancient tradition serves as a medium between the human and spiritual realms, with performers entering trance-like states to communicate with deities and provide guidance to the community.</p>
+                    </div>
+                </div>
+
+                <!-- Nagamandala -->
+                <div class="cultural-form-card" data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="cultural-form-title" data-i18n="nagamandala">Nagamandala</h3>
+                    <div class="cultural-form-content">
+                        <p data-i18n="nagamandala-desc">Nagamandala is a ritual dance performed to appease serpent gods. It involves intricate floor drawings (rangoli) and ceremonial dances that celebrate the snake deities believed to bring prosperity and protection.</p>
+                        <p data-i18n="nagamandala-ritual">This elaborate ritual typically takes place overnight and combines visual art, music, and dance in a sacred performance that reflects the deep connection between nature worship and cultural expression in Tulunadu.</p>
+                    </div>
+                </div>
+
+                <!-- Pili Vesha -->
+                <div class="cultural-form-card" data-aos="fade-up" data-aos-delay="400">
+                    <h3 class="cultural-form-title" data-i18n="pili-vesha">Pili Vesha</h3>
+                    <div class="cultural-form-content">
+                        <p data-i18n="pili-vesha-desc">Pili Vesha, or Tiger Dance, is a vibrant folk art where performers dress as tigers and dance to rhythmic drum beats. This art form is especially popular during Navaratri celebrations and other festivals.</p>
+                        <p data-i18n="pili-vesha-significance">The dance symbolizes the victory of good over evil and showcases the agility and strength of the performers. It is a crowd-pleaser that brings energy and excitement to cultural celebrations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Yakshagana Kendra Section -->
+    <section class="yakshagana-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-i18n="yakshagana-kendra">Yakshagana Kala Kendra</h2>
+                <p class="section-subtitle" data-i18n="kendra-subtitle">Nurturing the next generation of Yakshagana artists</p>
+            </div>
+            <div class="yakshagana-content">
+                <div class="yakshagana-text" data-aos="fade-right" data-aos-delay="200">
+                    <p data-i18n="kendra-establishment">To strengthen the glory of Yakshagana, Shri Heggade established the Shri Dharmasthala Manjunatheshwara Yakshagana Kala Kendra. This Kala Kendra encourages young and aspiring artists to learn this performing art and provides them with a six month training course every year.</p>
+                    <p data-i18n="kendra-training">The training program covers all aspects of Yakshagana including acting, dancing, singing, and playing traditional instruments. Students learn from experienced gurus who have dedicated their lives to preserving this ancient art form.</p>
+                    <p data-i18n="kendra-popularity">In the coastal region of Karnataka the funding and presentation of an yakshagana performance is seen by devotees as an expression of their gratitude to Lord Manjunatha for the blessings bestowed on them by the Lord. Many such devotees show their gratitude to Lord Manjunatha by organizing and funding a yakshagana performance by the Dharmasthala Yakshagana troupe.</p>
+                    <p data-i18n="kendra-demand">The troupe is so popular that one has to book a performance by the troupe years in advance if one wants to undertake such a religious offering.</p>
+                </div>
+                <div class="yakshagana-image" data-aos="fade-left" data-aos-delay="400">
+                    <div class="image-container">
+                        <img src="assets/10mnyakshagana.jpeg" alt="Yakshagana Kala Kendra" style="width: 100%; height: 400px; object-fit: cover;">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-i18n="cultural-impact">Cultural Impact</h2>
+                <p class="section-subtitle" data-i18n="impact-subtitle">Preserving heritage and empowering communities</p>
+            </div>
+            <div class="benefits-content">
+                <p data-i18n="impact-intro">The preservation and promotion of traditional art forms have far-reaching benefits that extend beyond cultural conservation to social and economic empowerment.</p>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-card" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="benefit-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h3 class="benefit-title" data-i18n="heritage-preservation">Heritage Preservation</h3>
+                        <p class="benefit-description" data-i18n="heritage-preservation-desc">Safeguarding ancient art forms and traditions for future generations, maintaining cultural continuity and identity.</p>
+                    </div>
+                    
+                    <div class="benefit-card" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="benefit-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="benefit-title" data-i18n="community-engagement">Community Engagement</h3>
+                        <p class="benefit-description" data-i18n="community-engagement-desc">Bringing communities together through shared cultural experiences and collective participation in traditions.</p>
+                    </div>
+                    
+                    <div class="benefit-card" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="benefit-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="benefit-title" data-i18n="skill-development">Skill Development</h3>
+                        <p class="benefit-description" data-i18n="skill-development-desc">Providing training and employment opportunities for artists, ensuring the continuity of traditional skills.</p>
+                    </div>
+                    
+                    <div class="benefit-card" data-aos="zoom-in" data-aos-delay="400">
+                        <div class="benefit-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3 class="benefit-title" data-i18n="cultural-exchange">Cultural Exchange</h3>
+                        <p class="benefit-description" data-i18n="cultural-exchange-desc">Promoting cross-cultural understanding by sharing Tulunadu's rich heritage with national and international audiences.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="cta-section section-padding">
+        <div class="container">
+            <div class="cta-content" data-aos="zoom-in">
+                <h2 data-i18n="cta-title">Experience the Cultural Heritage of Tulunadu</h2>
+                <p data-i18n="cta-subtitle">Join us in preserving and promoting the vibrant cultural traditions that define our community's identity and values.</p>
+                <div class="cta-buttons">
+                    <a href="#" class="cta-button primary" data-i18n="attend-performance">Attend a Performance</a>
+                    <a href="#" class="cta-button secondary" data-i18n="support-arts">Support the Arts</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="assets/logo.png" alt="Shree Kshetra Dharmasthala Logo" style="height: 40px; width: auto;">
+                        <h3>Shree Kshetra Dharmasthala</h3>
+                    </div>
+                    <p class="footer-text">Dharmasthala, Karnataka 574216, India</p>
+                    <p class="footer-text">Phone: +91 8254 273737</p>
+                    <p class="footer-text">Email: info@dharmasthala.org</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="quick-links">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html" data-i18n="home">Home</a></li>
+                        <li><a href="education.html" data-i18n="social-services">Social Services</a></li>
+                        <li><a href="temple-history.html" data-i18n="about">About</a></li>
+                        <li><a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" data-i18n="dharmadhikari">Dharmadhikari</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="office-timings">Office Timings</h4>
+                    <p class="footer-text">Monday - Sunday: 6:00 AM - 9:00 PM</p>
+                    <p class="footer-text" data-i18n="darshan-timings">Darshan Timings: 6:30 AM - 2:00 PM, 5:00 PM - 9:00 PM</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="connect-with-us">Connect With Us</h4>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/Sri.Kshetra.Dharmasthala.Manjunatha/" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/SKDMTemple" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/sridharmasthala/?hl=en" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/c/srikshetradharmasthalamanjunatha" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Shree Kshetra Dharmasthala. Developed with ❤️ Manvith G K<span data-i18n="all-rights-reserved">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Nav -->
+    <div class="mobile-nav">
+        <a href="index.html" class="mobile-nav-item">
+            <i class="fas fa-home"></i>
+            <span data-i18n="home">Home</span>
+        </a>
+        <a href="education.html" class="mobile-nav-item active">
+            <i class="fas fa-hands-helping"></i>
+            <span data-i18n="social-services">Services</span>
+        </a>
+        <a href="temple-history.html" class="mobile-nav-item">
+            <i class="fas fa-info-circle"></i>
+            <span data-i18n="about">About</span>
+        </a>
+        <a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" class="mobile-nav-item">
+            <i class="fas fa-user-tie"></i>
+            <span data-i18n="dharmadhikari">Dharmadhikari</span>
+        </a>
+    </div>
+
+    <script>
+        // Language data for cultural development page
+        const languageData = {
+            en: {
+                // Navigation
+                "home": "Home",
+                "social-services": "Social Services",
+                "about": "About",
+                "dharmadhikari": "Dharmadhikari",
+                "education": "Education",
+                "healthcare": "Healthcare",
+                "societal-upliftment": "Societal Upliftment",
+                "self-employment": "Self Employment",
+                "rural-development": "Rural Development",
+                "religious-edification": "Religious Edification",
+                "moral-education-yoga": "Moral Education & Yoga",
+                "cultural-development": "Cultural Development",
+                "gurukul": "Gurukul",
+                "yoga": "Yoga",
+                "temple-history": "Temple History",
+                "shri-dr-d-veerendra-heggade": "Shri Dr. D. Veerendra Heggade",
+                "heggade": "Heggade",
+                "chaturdanas": "Chaturdanas",
+                "past-heggades": "The Past Heggade's",
+                
+                // Hero section
+                "cultural-development-subtitle": "Preserving and promoting the rich cultural heritage of Tulunadu",
+                "explore-arts": "Explore Art Forms",
+                
+                // Overview section
+                "cultural-heritage": "Cultural Heritage",
+                "cultural-subtitle": "Celebrating the diverse cultural traditions of Tulunadu",
+                "cultural-intro": "The existence of a variety of cultural or ethnic groups within a society leads to a lot of different cultural practices. Tulunadu contributes very actively to the cultural assets of Karnataka and subsequently India. The various folk forms like Yakshagana, Bhootha Kola, Nagamandala, Pili Vesha are very popular and ancient folk forms of the regional populace.",
+                "cultural-efforts": "Dr. Veerendra Heggade has taken every effort to preserve and propagate these art forms within the people of tulunadu and spread its glory throughout the world. Yakshagana is a colourful folk drama – which features colourfully attired artistes typical to this beautiful folk art – and entertains the spectators with a night long performance.",
+                
+                // Cultural forms section
+                "folk-art-forms": "Folk Art Forms",
+                "folk-forms-subtitle": "Ancient traditions that continue to captivate audiences",
+                "yakshagana": "Yakshagana",
+                "yakshagana-desc": "Yakshagana is a colourful folk drama featuring artistes in elaborate costumes and makeup. It entertains spectators with night-long performances that narrate stories from Hindu mythologies through songs, dances and dialogues.",
+                "yakshagana-history": "This art form has a history of more than 200 years. It is popular in the district as an art form that is both entertaining as well as didactic. As the theme is drawn from mythology, it has a moral message communicated through music, dance and dialogue in the vernacular Language (Kannada as well as Tulu).",
+                "bhootha-kola": "Bhootha Kola",
+                "bhootha-kola-desc": "Bhootha Kola is a ritualistic folk dance form where performers embody divine spirits or deities. It is a vibrant tradition that combines dance, music, and elaborate costumes to invoke blessings and ward off evil spirits.",
+                "bhootha-kola-significance": "This ancient tradition serves as a medium between the human and spiritual realms, with performers entering trance-like states to communicate with deities and provide guidance to the community.",
+                "nagamandala": "Nagamandala",
+                "nagamandala-desc": "Nagamandala is a ritual dance performed to appease serpent gods. It involves intricate floor drawings (rangoli) and ceremonial dances that celebrate the snake deities believed to bring prosperity and protection.",
+                "nagamandala-ritual": "This elaborate ritual typically takes place overnight and combines visual art, music, and dance in a sacred performance that reflects the deep connection between nature worship and cultural expression in Tulunadu.",
+                "pili-vesha": "Pili Vesha",
+                "pili-vesha-desc": "Pili Vesha, or Tiger Dance, is a vibrant folk art where performers dress as tigers and dance to rhythmic drum beats. This art form is especially popular during Navaratri celebrations and other festivals.",
+                "pili-vesha-significance": "The dance symbolizes the victory of good over evil and showcases the agility and strength of the performers. It is a crowd-pleaser that brings energy and excitement to cultural celebrations.",
+                
+                // Yakshagana Kendra section
+                "yakshagana-kendra": "Yakshagana Kala Kendra",
+                "kendra-subtitle": "Nurturing the next generation of Yakshagana artists",
+                "kendra-establishment": "To strengthen the glory of Yakshagana, Shri Heggade established the Shri Dharmasthala Manjunatheshwara Yakshagana Kala Kendra. This Kala Kendra encourages young and aspiring artists to learn this performing art and provides them with a six month training course every year.",
+                "kendra-training": "The training program covers all aspects of Yakshagana including acting, dancing, singing, and playing traditional instruments. Students learn from experienced gurus who have dedicated their lives to preserving this ancient art form.",
+                "kendra-popularity": "In the coastal region of Karnataka the funding and presentation of an yakshagana performance is seen by devotees as an expression of their gratitude to Lord Manjunatha for the blessings bestowed on them by the Lord. Many such devotees show their gratitude to Lord Manjunatha by organizing and funding a yakshagana performance by the Dharmasthala Yakshagana troupe.",
+                "kendra-demand": "The troupe is so popular that one has to book a performance by the troupe years in advance if one wants to undertake such a religious offering.",
+                
+                // Benefits section
+                "cultural-impact": "Cultural Impact",
+                "impact-subtitle": "Preserving heritage and empowering communities",
+                "impact-intro": "The preservation and promotion of traditional art forms have far-reaching benefits that extend beyond cultural conservation to social and economic empowerment.",
+                "heritage-preservation": "Heritage Preservation",
+                "heritage-preservation-desc": "Safeguarding ancient art forms and traditions for future generations, maintaining cultural continuity and identity.",
+                "community-engagement": "Community Engagement",
+                "community-engagement-desc": "Bringing communities together through shared cultural experiences and collective participation in traditions.",
+                "skill-development": "Skill Development",
+                "skill-development-desc": "Providing training and employment opportunities for artists, ensuring the continuity of traditional skills.",
+                "cultural-exchange": "Cultural Exchange",
+                "cultural-exchange-desc": "Promoting cross-cultural understanding by sharing Tulunadu's rich heritage with national and international audiences.",
+                
+                // CTA section
+                "cta-title": "Experience the Cultural Heritage of Tulunadu",
+                "cta-subtitle": "Join us in preserving and promoting the vibrant cultural traditions that define our community's identity and values.",
+                "attend-performance": "Attend a Performance",
+                "support-arts": "Support the Arts",
+                
+                // Footer
+                "quick-links": "Quick Links",
+                "office-timings": "Office Timings",
+                "connect-with-us": "Connect With Us",
+                "darshan-timings": "Darshan Timings: 6:30 AM - 2:00 PM, 5:00 PM - 9:00 PM",
+                "all-rights-reserved": "All rights reserved."
+            },
+            kn: {
+                // Navigation
+                "home": "ಮುಖಪುಟ",
+                "social-services": "ಸಾಮಾಜಿಕ ಸೇವೆಗಳು",
+                "about": "ಬಗ್ಗೆ",
+                "dharmadhikari": "ಧರ್ಮಾಧಿಕಾರಿ",
+                "education": "ಶಿಕ್ಷಣ",
+                "healthcare": "ಆರೋಗ್ಯಸೇವೆ",
+                "societal-upliftment": "ಸಾಮಾಜಿಕ ಉನ್ನತಿ",
+                "self-employment": "ಸ್ವಯಂ ಉದ್ಯೋಗ",
+                "rural-development": "ಗ್ರಾಮೀಣ ಅಭಿವೃದ್ಧಿ",
+                "religious-edification": "ಧಾರ್ಮಿಕ ಶಿಕ್ಷಣ",
+                "moral-education-yoga": "ನೈತಿಕ ಶಿಕ್ಷಣ ಮತ್ತು ಯೋಗ",
+                "cultural-development": "ಸಾಂಸ್ಕೃತಿಕ ಅಭಿವೃದ್ಧಿ",
+                "gurukul": "ಗುರುಕುಲ",
+                "yoga": "ಯೋಗ",
+                "temple-history": "ಮಂದಿರದ ಇತಿಹಾಸ",
+                "shri-dr-d-veerendra-heggade": "ಶ್ರೀ ಡಾ. ಡಿ. ವೀರೇಂದ್ರ ಹೆಗ್ಗಡೆ",
+                "heggade": "ಹೆಗ್ಗಡೆ",
+                "chaturdanas": "ಚತುರ್ದಾನಗಳು",
+                "past-heggades": "ಹಿಂದಿನ ಹೆಗ್ಗಡೆಯವರು",
+                
+                // Hero section
+                "cultural-development-subtitle": "ತುಳುನಾಡಿನ ಸಮೃದ್ಧ ಸಾಂಸ್ಕೃತಿಕ ಪರಂಪರೆಯನ್ನು ಸಂರಕ್ಷಿಸುವುದು ಮತ್ತು ಉತ್ತೇಜಿಸುವುದು",
+                "explore-arts": "ಕಲಾ ಪ್ರಕಾರಗಳನ್ನು ಅನ್ವೇಷಿಸಿ",
+                
+                // Overview section
+                "cultural-heritage": "ಸಾಂಸ್ಕೃತಿಕ ಪರಂಪರೆ",
+                "cultural-subtitle": "ತುಳುನಾಡಿನ ವೈವಿಧ್ಯಮಯ ಸಾಂಸ್ಕೃತಿಕ ಸಂಪ್ರದಾಯಗಳನ್ನು ಆಚರಿಸುವುದು",
+                "cultural-intro": "ಒಂದು ಸಮಾಜದೊಳಗೆ ವೈವಿಧ್ಯಮಯ ಸಾಂಸ್ಕೃತಿಕ ಅಥವಾ ಜನಾಂಗೀಯ ಗುಂಪುಗಳ ಅಸ್ತಿತ್ವವು ಹಲವಾರು ವಿಭಿನ್ನ ಸಾಂಸ್ಕೃತಿಕ ಆಚರಣೆಗಳಿಗೆ ಕಾರಣವಾಗುತ್ತದೆ. ತುಳುನಾಡು ಕರ್ನಾಟಕದ ಮತ್ತು ತರುವಾಯ ಭಾರತದ ಸಾಂಸ್ಕೃತಿಕ ಆಸ್ತಿಗಳಿಗೆ ಬಹಳ ಸಕ್ರಿಯವಾಗಿ ಕೊಡುಗೆ ನೀಡುತ್ತದೆ. ಯಕ್ಷಗಾನ, ಭೂತ ಕೋಲ, ನಾಗಮಂಡಲ, ಪಿಲಿ ವೇಷದಂತಹ ವಿವಿಧ ಜಾನಪದ ಪ್ರಕಾರಗಳು ಪ್ರಾದೇಶಿಕ ಜನಸಂಖ್ಯೆಯ ಅತ್ಯಂತ ಜನಪ್ರಿಯ ಮತ್ತು ಪ್ರಾಚೀನ ಜಾನಪದ ಪ್ರಕಾರಗಳಾಗಿವೆ.",
+                "cultural-efforts": "ಡಾ. ವೀರೇಂದ್ರ ಹೆಗ್ಗಡೆ ಅವರು ತುಳುನಾಡಿನ ಜನರಲ್ಲಿ ಈ ಕಲಾ ಪ್ರಕಾರಗಳನ್ನು ಸಂರಕ್ಷಿಸಲು ಮತ್ತು ಪ್ರಚಾರ ಮಾಡಲು ಮತ್ತು ಪ್ರಪಂಚದಾದ್ಯಂತ ಅದರ ವೈಭವವನ್ನು ಹರಡಲು ಎಲ್ಲ ಪ್ರಯತ್ನಗಳನ್ನು ಮಾಡಿದ್ದಾರೆ. ಯಕ್ಷಗಾನವು ವರ್ಣರಂಜಿತ ಜಾನಪದ ನಾಟಕವಾಗಿದೆ - ಇದು ಈ ಸುಂದರ ಜಾನಪದ ಕಲೆಗೆ ವಿಶಿಷ್ಟವಾದ ವರ್ಣರಂಜಿತ ಉಡುಪಿನ ಕಲಾವಿದರನ್ನು ಒಳಗೊಂಡಿದೆ - ಮತ್ತು ರಾತ್ರಿಯಿಡೀ ಪ್ರದರ್ಶನದೊಂದಿಗೆ ಪ್ರೇಕ್ಷಕರನ್ನು ರಂಜಿಸುತ್ತದೆ.",
+                
+                // Cultural forms section
+                "folk-art-forms": "ಜಾನಪದ ಕಲಾ ಪ್ರಕಾರಗಳು",
+                "folk-forms-subtitle": "ಪ್ರೇಕ್ಷಕರನ್ನು ಮುಗ್ಧಗೊಳಿಸುವುದನ್ನು ಮುಂದುವರಿಸಿರುವ ಪ್ರಾಚೀನ ಸಂಪ್ರದಾಯಗಳು",
+                "yakshagana": "ಯಕ್ಷಗಾನ",
+                "yakshagana-desc": "ಯಕ್ಷಗಾನವು ವಿಸ್ತೃತ ವೇಷಭೂಷಣಗಳು ಮತ್ತು ಮೇಕಪ್ ಹಾಕಿಕೊಂಡ ಕಲಾವಿದರನ್ನು ಒಳಗೊಂಡಿರುವ ವರ್ಣರಂಜಿತ ಜಾನಪದ ನಾಟಕವಾಗಿದೆ. ಇದು ಹಿಂದೂ ಪುರಾಣಗಳ ಕಥೆಗಳನ್ನು ಹಾಡುಗಳು, ನೃತ್ಯಗಳು ಮತ್ತು ಸಂಭಾಷಣೆಗಳ ಮೂಲಕ ನಿರೂಪಿಸುವ ರಾತ್ರಿಯಿಡೀ ಪ್ರದರ್ಶನಗಳೊಂದಿಗೆ ಪ್ರೇಕ್ಷಕರನ್ನು ರಂಜಿಸುತ್ತದೆ.",
+                "yakshagana-history": "ಈ ಕಲಾ ಪ್ರಕಾರವು 200 ವರ್ಷಗಳಿಗೂ ಹೆಚ್ಚು ಇತಿಹಾಸವನ್ನು ಹೊಂದಿದೆ. ಇದು ಜಿಲ್ಲೆಯಲ್ಲಿ ಮನರಂಜನೆ ಮತ್ತು ನೀತಿಬೋಧಕ ಎರಡೂ ಕಲಾ ಪ್ರಕಾರವಾಗಿ ಜನಪ್ರಿಯವಾಗಿದೆ. ಪುರಾಣಗಳಿಂದ ಪಡೆದ ವಿಷಯವಾಗಿರುವುದರಿಂದ, ಇದು ಸ್ಥಳೀಯ ಭಾಷೆಯಲ್ಲಿ (ಕನ್ನಡ ಮತ್ತು ತುಳು) ಸಂಗೀತ, ನೃತ್ಯ ಮತ್ತು ಸಂಭಾಷಣೆಯ ಮೂಲಕ ಸಂವಹನ ನಡೆಸುವ ನೈತಿಕ ಸಂದೇಶವನ್ನು ಹೊಂದಿದೆ.",
+                "bhootha-kola": "ಭೂತ ಕೋಲ",
+                "bhootha-kola-desc": "ಭೂತ ಕೋಲವು ಒಂದು ಆಚರಣಾತ್ಮಕ ಜಾನಪದ ನೃತ್ಯ ಪ್ರಕಾರವಾಗಿದೆ, ಇಲ್ಲಿ ಪ್ರದರ್ಶಕರು ದೈವಿಕ ಆತ್ಮಗಳು ಅಥವಾ ದೇವತೆಗಳನ್ನು ಮೂರ್ತೀಕರಿಸುತ್ತಾರೆ. ಇದು ಆಶೀರ್ವಾದಗಳನ್ನು ಆಹ್ವಾನಿಸಲು ಮತ್ತು ದುಷ್ಟಶಕ್ತಿಗಳನ್ನು ದೂರ ಮಾಡಲು ನೃತ್ಯ, ಸಂಗೀತ ಮತ್ತು ವಿಸ್ತೃತ ವೇಷಭೂಷಣಗಳನ್ನು ಸಂಯೋಜಿಸುವ ಒಂದು ಶಕ್ತಿಶಾಲಿ ಸಂಪ್ರದಾಯವಾಗಿದೆ.",
+                "bhootha-kola-significance": "ಈ ಪ್ರಾಚೀನ ಸಂಪ್ರದಾಯವು ಮಾನವ ಮತ್ತು ಆಧ್ಯಾತ್ಮಿಕ ಕ್ಷೇತ್ರಗಳ ನಡುವಿನ ಮಾಧ್ಯಮವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ, ಪ್ರದರ್ಶಕರು ದೇವತೆಗಳೊಂದಿಗೆ ಸಂವಹನ ನಡೆಸಲು ಮತ್ತು ಸಮುದಾಯಕ್ಕೆ ಮಾರ್ಗದರ್ಶನ ನೀಡಲು ಟ್ರಾನ್ಸ್-ಸದೃಶ ಸ್ಥಿತಿಗಳನ್ನು ಪ್ರವೇಶಿಸುತ್ತಾರೆ.",
+                "nagamandala": "ನಾಗಮಂಡಲ",
+                "nagamandala-desc": "ನಾಗಮಂಡಲವು ಸರ್ಪ ದೇವತೆಗಳನ್ನು ಸಂತೃಪ್ತಿಪಡಿಸಲು ನಡೆಸಲಾಗುವ ಆಚರಣಾತ್ಮಕ ನೃತ್ಯವಾಗಿದೆ. ಇದು ಸಂಕೀರ್ಣವಾದ ನೆಲದ ಚಿತ್ರಗಳು (ರಂಗೋಲಿ) ಮತ್ತು ಸಮೃದ್ಧಿ ಮತ್ತು ರಕ್ಷಣೆಯನ್ನು ತರುವುದೆಂದು ನಂಬಲಾದ ಸರ್ಪ ದೇವತೆಗಳನ್ನು ಆಚರಿಸುವ ಸಮಾರಂಭದ ನೃತ್ಯಗಳನ್ನು ಒಳಗೊಂಡಿರುತ್ತದೆ.",
+                "nagamandala-ritual": "ಈ ವಿಸ್ತೃತ ಆಚರಣೆಯು ಸಾಮಾನ್ಯವಾಗಿ ರಾತ್ರಿಯಿಡೀ ನಡೆಯುತ್ತದೆ ಮತ್ತು ತುಳುನಾಡಿನಲ್ಲಿ ಪ್ರಕೃತಿ ಪೂಜೆ ಮತ್ತು ಸಾಂಸ್ಕೃತಿಕ ಅಭಿವ್ಯಕ್ತಿಯ ನಡುವಿನ ಆಳವಾದ ಸಂಬಂಧವನ್ನು ಪ್ರತಿಬಿಂಬಿಸುವ ಪವಿತ್ರ ಪ್ರದರ್ಶನದಲ್ಲಿ ದೃಶ್ಯ ಕಲೆ, ಸಂಗೀತ ಮತ್ತು ನೃತ್ಯವನ್ನು ಸಂಯೋಜಿಸುತ್ತದೆ.",
+                "pili-vesha": "ಪಿಲಿ ವೇಷ",
+                "pili-vesha-desc": "ಪಿಲಿ ವೇಷ, ಅಥವಾ ಹುಲಿ ನೃತ್ಯ, ಒಂದು ಶಕ್ತಿಶಾಲಿ ಜಾನಪದ ಕಲೆಯಾಗಿದೆ, ಇಲ್ಲಿ ಪ್ರದರ್ಶಕರು ಹುಲಿಗಳಂತೆ ಉಡುಗೆ ತೊಡುತ್ತಾರೆ ಮತ್ತು ತಾಳಬದ್ಧ ಡ್ರಮ್ ಬೀಟ್ಗಳಿಗೆ ನೃತ್ಯ ಮಾಡುತ್ತಾರೆ. ಈ ಕಲಾ ಪ್ರಕಾರವು ವಿಶೇಷವಾಗಿ ನವರಾತ್ರಿ ಆಚರಣೆಗಳು ಮತ್ತು ಇತರ ಹಬ್ಬಗಳ ಸಮಯದಲ್ಲಿ ಜನಪ್ರಿಯವಾಗಿದೆ.",
+                "pili-vesha-significance": "ನೃತ್ಯವು ಒಳ್ಳೆಯದರ ಮೇಲೆ ಕೆಟ್ಟದ್ದಿನ ವಿಜಯವನ್ನು ಸಂಕೇತಿಸುತ್ತದೆ ಮತ್ತು ಪ್ರದರ್ಶಕರ ಚುರುಕುತನ ಮತ್ತು ಶಕ್ತಿಯನ್ನು ಪ್ರದರ್ಶಿಸುತ್ತದೆ. ಇದು ಸಾಂಸ್ಕೃತಿಕ ಆಚರಣೆಗಳಿಗೆ ಶಕ್ತಿ ಮತ್ತು ಉತ್ಸಾಹವನ್ನು ತರುವ ಒಂದು ಪ್ರೇಕ್ಷಕ-ಪ್ರಿಯವಾಗಿದೆ.",
+                
+                // Yakshagana Kendra section
+                "yakshagana-kendra": "ಯಕ್ಷಗಾನ ಕಲಾ ಕೇಂದ್ರ",
+                "kendra-subtitle": "ಯಕ್ಷಗಾನ ಕಲಾವಿದರ ಮುಂದಿನ ಪೀಳಿಗೆಯನ್ನು ಪೋಷಿಸುವುದು",
+                "kendra-establishment": "ಯಕ್ಷಗಾನದ ವೈಭವವನ್ನು ಬಲಪಡಿಸಲು, ಶ್ರೀ ಹೆಗ್ಗಡೆ ಅವರು ಶ್ರೀ ಧರ್ಮಸ್ಥಳ ಮಂಜುನಾಥೇಶ್ವರ ಯಕ್ಷಗಾನ ಕಲಾ ಕೇಂದ್ರವನ್ನು ಸ್ಥಾಪಿಸಿದರು. ಈ ಕಲಾ ಕೇಂದ್ರವು ಯುವ ಮತ್ತು ಮಹತ್ವಾಕಾಂಕ್ಷಿ ಕಲಾವಿದರು ಈ ಪ್ರದರ್ಶನ ಕಲೆಯನ್ನು ಕಲಿಯಲು ಪ್ರೋತ್ಸಾಹಿಸುತ್ತದೆ ಮತ್ತು ಅವರಿಗೆ ಪ್ರತಿ ವರ್ಷ ಆರು ತಿಂಗಳ ತರಬೇತಿ ಕೋರ್ಸ್ ಅನ್ನು ಒದಗಿಸುತ್ತದೆ.",
+                "kendra-training": "ತರಬೇತಿ ಕಾರ್ಯಕ್ರಮವು ಅಭಿನಯ, ನೃತ್ಯ, ಗಾಯನ ಮತ್ತು ಸಾಂಪ್ರದಾಯಿಕ ವಾದ್ಯಗಳನ್ನು ನುಡಿಸುವುದು ಸೇರಿದಂತೆ ಯಕ್ಷಗಾನದ ಎಲ್ಲಾ ಅಂಶಗಳನ್ನು ಒಳಗೊಂಡಿರುತ್ತದೆ. ಈ ಪ್ರಾಚೀನ ಕಲಾ ಪ್ರಕಾರವನ್ನು ಸಂರಕ್ಷಿಸಲು ತಮ್ಮ ಜೀವನವನ್ನು ಮುಡಿಪಾಗಿಟ್ಟ ಅನುಭವಿ ಗುರುಗಳಿಂದ ವಿದ್ಯಾರ್ಥಿಗಳು ಕಲಿಯುತ್ತಾರೆ.",
+                "kendra-popularity": "ಕರ್ನಾಟಕದ ಕರಾವಳಿ ಪ್ರದೇಶದಲ್ಲಿ, ಯಕ್ಷಗಾನ ಪ್ರದರ್ಶನಕ್ಕೆ ಹಣಕಾಸು ಒದಗಿಸುವುದು ಮತ್ತು ಪ್ರಸ್ತುತಿ ನೀಡುವುದನ್ನು ಭಕ್ತರು ಭಗವಂತನು ತಮಗೆ ನೀಡಿದ ಆಶೀರ್ವಾದಕ್ಕಾಗಿ ಭಗವಾನ್ ಮಂಜುನಾಥನಿಗೆ ತಮ್ಮ ಕೃತಜ್ಞತೆಯ ಅಭಿವ್ಯಕ್ತಿಯಾಗಿ ನೋಡುತ್ತಾರೆ. ಅಂತಹ ಅನೇಕ ಭಕ್ತರು ಧರ್ಮಸ್ಥಳ ಯಕ್ಷಗಾನ ತಂಡದಿಂದ ಯಕ್ಷಗಾನ ಪ್ರದರ್ಶನವನ್ನು ಆಯೋಜಿಸುವ ಮತ್ತು ಹಣಕಾಸು ಒದಗಿಸುವ ಮೂಲಕ ಭಗವಾನ್ ಮಂಜುನಾಥನಿಗೆ ತಮ್ಮ ಕೃತಜ್ಞತೆಯನ್ನು ವ್ಯಕ್ತಪಡಿಸುತ್ತಾರೆ.",
+                "kendra-demand": "ಈ ತಂಡವು ಎಷ್ಟು ಜನಪ್ರಿಯವಾಗಿದೆ ಎಂದರೆ, ಅಂತಹ ಧಾರ್ಮಿಕ ಕೊಡುಗೆಯನ್ನು ಕೈಗೊಳ್ಳಲು ಬಯಸಿದರೆ, ವರ್ಷಗಳ ಮುಂಚಿತವಾಗಿಯೇ ತಂಡದಿಂದ ಪ್ರದರ್ಶನವನ್ನು ಕಾಯ್ದಿರಿಸಬೇಕು.",
+                
+                // Benefits section
+                "cultural-impact": "ಸಾಂಸ್ಕೃತಿಕ ಪ್ರಭಾವ",
+                "impact-subtitle": "ಪರಂಪರೆಯನ್ನು ಸಂರಕ್ಷಿಸುವುದು ಮತ್ತು ಸಮುದಾಯಗಳನ್ನು ಸಶಕ್ತಗೊಳಿಸುವುದು",
+                "impact-intro": "ಸಾಂಪ್ರದಾಯಿಕ ಕಲಾ ಪ್ರಕಾರಗಳ ಸಂರಕ್ಷಣೆ ಮತ್ತು ಪ್ರಚಾರವು ಸಾಂಸ್ಕೃತಿಕ ಸಂರಕ್ಷಣೆಯನ್ನು ಮೀರಿ ಸಾಮಾಜಿಕ ಮತ್ತು ಆರ್ಥಿಕ ಸಶಕ್ತೀಕರಣಕ್ಕೆ ವಿಸ್ತರಿಸುವ ದೂರಗಾಮಿ ಪ್ರಯೋಜನಗಳನ್ನು ಹೊಂದಿದೆ.",
+                "heritage-preservation": "ಪರಂಪರೆ ಸಂರಕ್ಷಣೆ",
+                "heritage-preservation-desc": "ಭವಿಷ್ಯದ ಪೀಳಿಗೆಗಾಗಿ ಪ್ರಾಚೀನ ಕಲಾ ಪ್ರಕಾರಗಳು ಮತ್ತು ಸಂಪ್ರದಾಯಗಳನ್ನು ರಕ್ಷಿಸುವುದು, ಸಾಂಸ್ಕೃತಿಕ ನಿರಂತರತೆ ಮತ್ತು ಗುರುತನ್ನು ನಿರ್ವಹಿಸುವುದು.",
+                "community-engagement": "ಸಮುದಾಯ ತೊಡಗಿಸಿಕೊಳ್ಳುವಿಕೆ",
+                "community-engagement-desc": "ಹಂಚಿಕೊಂಡ ಸಾಂಸ್ಕೃತಿಕ ಅನುಭವಗಳು ಮತ್ತು ಸಂಪ್ರದಾಯಗಳಲ್ಲಿ ಸಾಮೂಹಿಕ ಭಾಗವಹಿಸುವಿಕೆಯ ಮೂಲಕ ಸಮುದಾಯಗಳನ್ನು ಒಟ್ಟಿಗೆ ತರುವುದು.",
+                "skill-development": "ಕೌಶಲ್ಯ ಅಭಿವೃದ್ಧಿ",
+                "skill-development-desc": "ಕಲಾವಿದರಿಗೆ ತರಬೇತಿ ಮತ್ತು ಉದ್ಯೋಗದ ಅವಕಾಶಗಳನ್ನು ಒದಗಿಸುವುದು, ಸಾಂಪ್ರದಾಯಿಕ ಕೌಶಲ್ಯಗಳ ನಿರಂತರತೆಯನ್ನು ಖಚಿತಪಡಿಸುವುದು.",
+                "cultural-exchange": "ಸಾಂಸ್ಕೃತಿಕ ವಿನಿಮಯ",
+                "cultural-exchange-desc": "ತುಳುನಾಡಿನ ಸಮೃದ್ಧ ಪರಂಪರೆಯನ್ನು ರಾಷ್ಟ್ರೀಯ ಮತ್ತು ಅಂತರರಾಷ್ಟ್ರೀಯ ಪ್ರೇಕ್ಷಕರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳುವ ಮೂಲಕ ಅಂತರ್-ಸಾಂಸ್ಕೃತಿಕ ತಿಳುವಳಿಕೆಯನ್ನು ಉತ್ತೇಜಿಸುವುದು.",
+                
+                // CTA section
+                "cta-title": "ತುಳುನಾಡಿನ ಸಾಂಸ್ಕೃತಿಕ ಪರಂಪರೆಯನ್ನು ಅನುಭವಿಸಿ",
+                "cta-subtitle": "ನಮ್ಮ ಸಮುದಾಯದ ಗುರುತು ಮತ್ತು ಮೌಲ್ಯಗಳನ್ನು ವ್ಯಾಖ್ಯಾನಿಸುವ ಶಕ್ತಿಶಾಲಿ ಸಾಂಸ್ಕೃತಿಕ ಸಂಪ್ರದಾಯಗಳನ್ನು ಸಂರಕ್ಷಿಸಲು ಮತ್ತು ಉತ್ತೇಜಿಸಲು ನಮ್ಮೊಂದಿಗೆ ಸೇರಿಕೊಳ್ಳಿ.",
+                "attend-performance": "ಪ್ರದರ್ಶನಕ್ಕೆ ಹಾಜರಾಗಿ",
+                "support-arts": "ಕಲೆಗಳನ್ನು ಬೆಂಬಲಿಸಿ",
+                
+                // Footer
+                "quick-links": "ತ್ವರಿತ ಲಿಂಕ್ಗಳು",
+                "office-timings": "ಕಚೇರಿ ಸಮಯ",
+                "connect-with-us": "ನಮ್ಮೊಂದಿಗೆ ಸಂಪರ್ಕಿಸಿ",
+                "darshan-timings": "ದರ್ಶನ ಸಮಯ: ಬೆಳಗ್ಗೆ 6:30 - ಮಧ್ಯಾಹ್ನ 2:00, ಸಂಜೆ 5:00 - ರಾತ್ರಿ 9:00",
+                "all-rights-reserved": "ಎಲ್ಲ ಹಕ್ಕುಗಳು ಕಾಯ್ದಿರಿಸಲ್ಪಟ್ಟಿದೆ."
+            }
+        };
+
+        // DOM elements
+        const themeToggle = document.getElementById('theme-toggle');
+        const langToggle = document.getElementById('lang-toggle');
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        // Initialize the site
+        function init() {
+            // Set initial theme and language from localStorage or default
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            const savedLang = localStorage.getItem('lang') || 'en';
+            
+            setTheme(savedTheme);
+            setLanguage(savedLang);
+            
+            // Initialize event listeners
+            initEventListeners();
+            
+            // Initialize AOS
+            AOS.init({
+                duration: 1000,
+                once: true,
+                offset: 100
+            });
+        }
+
+        // Initialize event listeners
+        function initEventListeners() {
+            // Theme toggle
+            themeToggle.addEventListener('click', toggleTheme);
+            
+            // Language toggle
+            langToggle.addEventListener('click', toggleLanguage);
+            
+            // Mobile menu toggle
+            hamburger.addEventListener('click', toggleMobileMenu);
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (window.innerWidth <= 768 && 
+                    !e.target.closest('.nav-menu') && 
+                    !e.target.closest('.hamburger') &&
+                    navMenu.classList.contains('active')) {
+                    toggleMobileMenu();
+                }
+            });
+
+            // Mobile dropdown functionality
+            const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+            
+            dropdownToggles.forEach(toggle => {
+                toggle.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 768) {
+                        e.preventDefault();
+                        const dropdown = toggle.closest('.dropdown');
+                        dropdown.classList.toggle('active');
+                    }
+                });
+            });
+        }
+
+        // Theme functions
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            
+            // Update theme toggle icon
+            const icon = themeToggle.querySelector('i');
+            if (theme === 'dark') {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            setTheme(newTheme);
+        }
+
+        // Language functions
+        function setLanguage(lang) {
+            document.documentElement.setAttribute('data-lang', lang);
+            localStorage.setItem('lang', lang);
+            
+            // Update all text elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (languageData[lang] && languageData[lang][key]) {
+                    element.textContent = languageData[lang][key];
+                } else if (languageData['en'][key]) {
+                    // Fallback to English
+                    element.textContent = languageData['en'][key];
+                }
+            });
+        }
+
+        function toggleLanguage() {
+            const currentLang = document.documentElement.getAttribute('data-lang');
+            const newLang = currentLang === 'en' ? 'kn' : 'en';
+            setLanguage(newLang);
+        }
+
+        // Mobile menu functions
+        function toggleMobileMenu() {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        }
+
+        // Initialize the site when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

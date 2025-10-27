@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temple History - Shree Kshetra Dharmasthala</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;700&family=Noto+Serif:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <style>
+        /* Additional CSS for temple history page */
+        .page-hero {
+            position: relative;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('assets/dharmasthala-old1.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transform: scale(1.1);
+            transition: transform 10s ease;
+        }
+
+        .page-hero:hover .hero-image {
+            transform: scale(1);
+        }
+
+        .page-hero-content {
+            text-align: center;
+            color: white;
+            max-width: 800px;
+            margin: 0 auto;
+            z-index: 2;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            font-family: 'Noto Serif', serif;
+        }
+
+        .page-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .hero-cta {
+            margin-top: 2rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-arrow {
+            width: 30px;
+            height: 30px;
+            border-right: 2px solid white;
+            border-bottom: 2px solid white;
+            transform: rotate(45deg);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-5px) translateX(-50%);
+            }
+        }
+
+/* Timeline Section */
+.timeline-section {
+    padding: 5rem 1.5rem;
+    background: var(--bg-secondary);
+}
+
+.timeline-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    background: var(--accent-gold);
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+.timeline-item {
+    display: flex;
+    position: relative;
+    margin: 60px 0;
+    width: 100%;
+}
+
+.timeline-item:nth-child(odd) {
+    justify-content: flex-start;
+}
+
+.timeline-item:nth-child(even) {
+    justify-content: flex-end;
+}
+
+.timeline-content {
+    background: var(--bg-glass);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    width: 45%;
+    min-width: 400px;
+    transition: transform 0.3s ease;
+    position: relative;
+}
+
+.timeline-item:nth-child(odd) .timeline-content {
+    border-left: 4px solid var(--accent-gold);
+    margin-right: auto;
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+    border-right: 4px solid var(--accent-gold);
+    margin-left: auto;
+}
+
+.timeline-content:hover {
+    transform: translateY(-5px);
+}
+
+.timeline-year {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--bg-primary);
+    margin-bottom: 0.5rem;
+    font-family: 'Noto Serif', serif;
+    display: block;
+}
+
+.timeline-title {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+    font-family: 'Noto Serif', serif;
+}
+
+.timeline-description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 50%;
+    background-color: var(--bg-primary);
+    border: 4px solid var(--accent-gold);
+    top: 50%;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+/* Responsive Design for Timeline */
+@media (max-width: 1200px) {
+    .timeline-content {
+        width: 48%;
+        min-width: 350px;
+    }
+}
+
+@media (max-width: 992px) {
+    .timeline-container::before {
+        left: 30px;
+    }
+    
+    .timeline-item {
+        justify-content: flex-start !important;
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+    }
+    
+    .timeline-content {
+        width: 100%;
+        min-width: auto;
+        margin: 0 !important;
+        border-left: 4px solid var(--accent-gold) !important;
+        border-right: none !important;
+    }
+    
+    .timeline-item::after {
+        left: 21px;
+        transform: translateY(-50%);
+    }
+}
+
+@media (max-width: 768px) {
+    .timeline-section {
+        padding: 3rem 1rem;
+    }
+    
+    .timeline-container::before {
+        left: 20px;
+    }
+    
+    .timeline-item {
+        padding-left: 50px;
+        padding-right: 15px;
+    }
+    
+    .timeline-item::after {
+        left: 11px;
+        width: 16px;
+        height: 16px;
+    }
+    
+    .timeline-content {
+        padding: 1.5rem;
+    }
+    
+    .timeline-year {
+        font-size: 1.3rem;
+    }
+    
+    .timeline-title {
+        font-size: 1.2rem;
+    }
+    
+    .timeline-description {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .timeline-container::before {
+        left: 15px;
+    }
+    
+    .timeline-item {
+        padding-left: 40px;
+        padding-right: 10px;
+    }
+    
+    .timeline-item::after {
+        left: 7px;
+        width: 14px;
+        height: 14px;
+    }
+    
+    .timeline-content {
+        padding: 1.2rem;
+    }
+}
+
+        /* Historical Significance Section */
+        .significance-section {
+            padding: 5rem 1.5rem;
+        }
+
+        .significance-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .significance-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .significance-image {
+            position: relative;
+        }
+
+        .image-container {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--accent-gold) 0%, transparent 100%);
+            opacity: 0.3;
+            transition: opacity 0.3s ease;
+        }
+
+        .image-container:hover .image-overlay {
+            opacity: 0.1;
+        }
+
+        /* Legacy Section */
+        .legacy-section {
+            padding: 5rem 1.5rem;
+            background: var(--bg-secondary);
+        }
+
+        .legacy-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .legacy-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .legacy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .legacy-card {
+            background: var(--bg-glass);
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+            border-top: 4px solid var(--accent-gold);
+        }
+
+        .legacy-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .legacy-icon {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        .legacy-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            font-family: 'Noto Serif', serif;
+        }
+
+        .legacy-description {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 1.5rem;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-maroon) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Noto Serif', serif;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button.primary {
+            background: white;
+            color: var(--accent-maroon);
+            border: none;
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta-button.primary:hover {
+            background: var(--bg-glass);
+            color: white;
+        }
+
+        .cta-button.secondary:hover {
+            background: white;
+            color: var(--accent-maroon);
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-family: 'Noto Serif', serif;
+            font-size: 2.5rem;
+            color: var(--text-primary);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-gold);
+        }
+
+        .section-subtitle {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .page-title {
+                font-size: 2.8rem;
+            }
+            
+            .significance-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero {
+                height: 60vh;
+                margin-top: 70px;
+            }
+            
+            .page-title {
+                font-size: 2.2rem;
+            }
+            
+            .page-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .timeline-container::before {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                margin-left: 0;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+                right: auto;
+            }
+            
+            .timeline-item:nth-child(even)::after {
+                left: 21px;
+            }
+            
+            .legacy-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .timeline-content {
+                padding: 1.5rem;
+            }
+            
+            .legacy-card {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Base styles for the page */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Light theme colors */
+            --bg-primary: #f8f4e9;
+            --bg-secondary: #f1e9d9;
+            --bg-glass: rgba(255, 255, 255, 0.7);
+            --bg-glass-dark: rgba(0, 0, 0, 0.05);
+            --text-primary: #2c1810;
+            --text-secondary: #5a3928;
+            --accent-gold: #b8860b;
+            --accent-maroon: #8b0000;
+            --border-gold: rgba(184, 134, 11, 0.3);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --inner-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+            
+            /* Fonts */
+            --font-heading: 'Noto Serif', serif;
+            --font-body: 'Inter', sans-serif;
+            --font-kannada: 'Noto Sans Kannada', sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1a1208;
+            --bg-secondary: #2a1f10;
+            --bg-glass: rgba(30, 25, 15, 0.7);
+            --bg-glass-dark: rgba(255, 255, 255, 0.05);
+            --text-primary: #f1e9d9;
+            --text-secondary: #d4c8b0;
+            --accent-gold: #daa520;
+            --accent-maroon: #c41e3a;
+            --border-gold: rgba(218, 165, 32, 0.4);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --inner-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-padding {
+            padding: 5rem 1.5rem;
+        }
+
+        /* Glassmorphism effect */
+        .glass-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-gold);
+            border-radius: 10px;
+            box-shadow: var(--shadow), var(--inner-shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15), var(--inner-shadow);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-gold);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+        }
+
+        .nav-logo a {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-primary);
+            text-decoration: none;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--accent-gold);
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle, .lang-toggle {
+            background: var(--bg-glass-dark);
+            border: 1px solid var(--border-gold);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-primary);
+        }
+
+        .theme-toggle:hover, .lang-toggle:hover {
+            background: var(--bg-glass);
+            transform: scale(1.05);
+        }
+
+        .lang-toggle {
+            border-radius: 20px;
+            width: auto;
+            padding: 0 0.75rem;
+            gap: 0.5rem;
+        }
+
+        .lang-kn {
+            display: none;
+        }
+
+        [data-lang="kn"] .lang-en {
+            display: none;
+        }
+
+        [data-lang="kn"] .lang-kn {
+            display: inline;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .bar {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-primary);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Dropdown Styles */
+        .nav-item.dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dropdown-toggle i {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item.dropdown:hover .dropdown-toggle i {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--border-gold);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 0.5rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .nav-item.dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu li {
+            list-style: none;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-menu a:hover {
+            background: var(--bg-glass-dark);
+            color: var(--accent-gold);
+            border-left-color: var(--accent-gold);
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--accent-gold);
+            color: white;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .cta-button:hover {
+            background-color: var(--accent-maroon);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-gold);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 1.5rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .footer-title {
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+            font-family: 'Noto Serif', serif;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent-gold);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-glass-dark);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-gold);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-gold);
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+
+        /* Mobile Nav */
+        .mobile-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border-gold);
+            display: none;
+            justify-content: space-around;
+            padding: 0.5rem 0;
+            z-index: 999;
+        }
+
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            transition: color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .mobile-nav-item.active {
+            color: var(--accent-gold);
+        }
+
+        .mobile-nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Responsive Navigation */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 72px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 72px);
+                background: var(--bg-glass);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+                padding: 2rem;
+                transition: left 0.3s ease;
+                border-right: 1px solid var(--border-gold);
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-list {
+                flex-direction: column;
+                width: 100%;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .nav-controls {
+                margin-top: 2rem;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hamburger.active .bar:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active .bar:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+            
+            .mobile-nav {
+                display: flex;
+            }
+            
+            /* Mobile dropdown styles */
+            .nav-item.dropdown .dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                background: transparent;
+                border: none;
+                box-shadow: none;
+                padding-left: 1.5rem;
+                display: none;
+            }
+            
+            .nav-item.dropdown.active .dropdown-menu {
+                display: block;
+            }
+            
+            .dropdown-toggle i {
+                transform: rotate(0deg);
+            }
+            
+            .nav-item.dropdown.active .dropdown-toggle i {
+                transform: rotate(180deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <img src="assets/logo.png" alt="Shree Kshetra Dharmasthala Logo" style="height: 40px; width: auto;">
+                    <span class="logo-text">Shree Kshetra Dharmasthala</span>
+                </a>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link" data-i18n="home">Home</a></li>
+                    
+                    <!-- Social Services Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a href="education.html" class="nav-link dropdown-toggle" data-i18n="social-services">
+                            Social Services <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="education.html" data-i18n="education">Education</a></li>
+                            <li><a href="healthcare.html" data-i18n="healthcare">Healthcare</a></li>
+                            <li><a href="societal-upliftment.html" data-i18n="societal-upliftment">Societal Upliftment</a></li>
+                            <li><a href="self-employment.html" data-i18n="self-employment">Self Employment</a></li>
+                            <li><a href="rural-development.html" data-i18n="rural-development">Rural Development</a></li>
+                            <li><a href="religious-edification.html" data-i18n="religious-edification">Religious Edification</a></li>
+                            <li><a href="moral-education-yoga.html" data-i18n="moral-education-yoga">Moral Education & Yoga</a></li>
+                            <li><a href="cultural-development.html" data-i18n="cultural-development">Cultural Development</a></li>
+                            <li><a href="gurukul.html" data-i18n="gurukul">Gurukul</a></li>
+                            <li><a href="moral-education-yoga.html" data-i18n="yoga">Yoga</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- About Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a href="temple-history.html" class="nav-link dropdown-toggle active" data-i18n="about">
+                            About <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="temple-history.html" data-i18n="temple-history" class="active">Temple History</a></li>
+                            <li><a href="shri-dr-d-veerendra-heggade-dharmadhikari.html " data-i18n="shri-dr-d-veerendra-heggade">Shri Dr. D. Veerendra Heggade</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Dharmadhikari Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" class="nav-link dropdown-toggle" data-i18n="dharmadhikari">
+                            Dharmadhikari <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="heggade.html" data-i18n="heggade">Heggade</a></li>
+                            <li><a href="chaturdanas.html" data-i18n="chaturdanas">Chaturdanas</a></li>
+                            <li><a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" data-i18n="shri-dr-d-veerendra-heggade">Shri Dr. D. Veerendra Heggade</a></li>
+                            <li><a href="past-heggades.html" data-i18n="past-heggades">The Past Heggade's</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="nav-controls">
+                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="lang-toggle" id="lang-toggle" aria-label="Toggle language">
+                        <span class="lang-en">EN</span>
+                        <span class="lang-kn">ಕನ್ನಡ</span>
+                    </button>
+                </div>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero Section -->
+    <section class="page-hero">
+        <div class="hero-background">
+            <div class="hero-image"></div>
+        </div>
+        <div class="container">
+            <div class="page-hero-content" data-aos="fade-up" data-aos-duration="1000">
+                <h1 class="page-title" data-i18n="temple-history">Temple History</h1>
+                <p class="page-subtitle" data-i18n="temple-history-subtitle">800 years of divine legacy and spiritual heritage</p>
+                <div class="hero-cta">
+                    <a href="#timeline" class="cta-button" data-i18n="explore-history">Explore History</a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="timeline-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-i18n="historical-journey">Historical Journey</h2>
+                <p class="section-subtitle" data-i18n="journey-subtitle">The divine timeline of Shree Kshetra Dharmasthala</p>
+            </div>
+            <div class="timeline-container">
+                <!-- Timeline Item 1 -->
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-content">
+                        <div class="timeline-year" data-i18n="year-800">800 Years Ago</div>
+                        <h3 class="timeline-title" data-i18n="kuduma-era">The Kuduma Era</h3>
+                        <div class="timeline-description">
+                            <p data-i18n="kuduma-desc">800 years ago, Dharmasthala was known as Kuduma in Mallarmadi, a then village in South Kanara. Here lived the Jain Chieftain Birmanna Pergade and his wife Ammu Ballalthi in a house called Nelyadi Beedu. Simple, pious and affectionate people; the Pergade family was known for its generosity and hospitality to all.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-content">
+                        <div class="timeline-year" data-i18n="divine-visitation">Divine Visitation</div>
+                        <h3 class="timeline-title" data-i18n="dharma-daivas">The Dharma Daivas</h3>
+                        <div class="timeline-description">
+                            <p data-i18n="daivas-desc">According to legend, the guardian angels of Dharma assumed human forms and arrived at Pergade's abode in search of a place where Dharma was being practiced and could be continued and propagated. As was their habit, the Pergade couple hosted these illustrious visitors with all their wherewithal and great respect.</p>
+                            <p data-i18n="daivas-instruction">Pleased by their sincerity and generosity, that night the Dharma Daivas appeared in the dreams of Shri Birmanna Pergade. They explained the purpose of their visit to him and instructed him to vacate his house for the worship of the Daivas and dedicate his life to the propagation of Dharma.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-content">
+                        <div class="timeline-year" data-i18n="first-shrines">First Shrines</div>
+                        <h3 class="timeline-title" data-i18n="four-daivas">Four Dharma Daivas</h3>
+                        <div class="timeline-description">
+                            <p data-i18n="shrines-desc">As they continued their worship and their practice of hospitality, the Dharma Daivas again appeared before Shri Birmanna Pergade to build separate shrines dedicated to the four Dharma Daivas – Kalarahu, Kalarkai, Kumaraswamy and Kanyakumari.</p>
+                            <p data-i18n="shrines-instruction">Also, Pergade was instructed to choose two persons of noble birth to act as the Daivas' oracles and four worthy persons to assist Shri Pergade in his duties as the Executive Head of the shrines. In return, the Daivas promised Shri Pergade family protection, abundance of charity and renown for the 'Shri Kshetra'.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-content">
+                        <div class="timeline-year" data-i18n="manjunatha">Lord Manjunatha</div>
+                        <h3 class="timeline-title" data-i18n="shiva-linga">The Shiva Linga</h3>
+                        <div class="timeline-description">
+                            <p data-i18n="shiva-desc">As ordained, Shri Pergade built the shrines and invited Brahmin priests to perform the rituals. These priests requested Pergade to also install a Shivlinga beside the native Daivas. The Daivas then sent their vassal Annappa Swamy to procure the Idol of Lord Manjunatheshwara from Kadri, near Mangalore.</p>
+                            <p data-i18n="temple-built">Subsequently Shree Manjunatha Swamy temple was built around this idol.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 5 -->
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-content">
+                        <div class="timeline-year" data-i18n="16th-century">16th Century</div>
+                        <h3 class="timeline-title" data-i18n="dharmasthala-name">The Name Dharmasthala</h3>
+                        <div class="timeline-description">
+                            <p data-i18n="vadiraja-visit">Around the 16th Century, Shri Devaraja Heggade invited Shri Vadiraja Swami of Udupi to visit the shrine. The Swamiji gladly came but refused to accept Bhiksha (food offering) because the idol of Lord Manjunatha had not been consecrated according to the vedic rites.</p>
+                            <p data-i18n="consecration">Shri Heggade then requested the Swamiji to re-consecrate the shiva linga himself. Pleased by the observance of the vedic rites and Heggade's charity to all, the Swamiji named the place Dharmasthala the abode of religion and charity.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Historical Significance Section -->
+    <section class="significance-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-i18n="historical-significance">Historical Significance</h2>
+                <p class="section-subtitle" data-i18n="significance-subtitle">The enduring legacy of faith and service</p>
+            </div>
+            <div class="significance-content">
+                <div class="significance-text" data-aos="fade-right" data-aos-delay="200">
+                    <p data-i18n="significance-intro">Thus, the roots of charity and religious tolerance established by the Pergades 800 years ago have been nurtured and strengthened by twenty one generations of the Heggade family, (Heggade being a derivative from Pergade).</p>
+                    <p data-i18n="significance-legacy">Today's Dharmasthala blossoms with the fruit of this selfless dedication. The temple stands not just as a place of worship but as a living testament to the power of faith, charity, and religious harmony.</p>
+                    <p data-i18n="significance-unique">What makes Dharmasthala unique is its remarkable synthesis of diverse religious traditions. A Jain family administers a Hindu temple where the priests are Vaishnavite Brahmins, and the guardians are Daivas worshipped by the local community.</p>
+                </div>
+                <div class="significance-image" data-aos="fade-left" data-aos-delay="400">
+                    <div class="image-container">
+                        <img src="assets/nelyadibeedu.jpg" alt="Temple Significance" style="width: 100%; height: 400px; object-fit: cover;">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legacy Section -->
+    <section class="legacy-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-i18n="enduring-legacy">Enduring Legacy</h2>
+                <p class="section-subtitle" data-i18n="legacy-subtitle">The timeless values that define Dharmasthala</p>
+            </div>
+            <div class="legacy-content">
+                <p data-i18n="legacy-intro">For eight centuries, Dharmasthala has stood as a beacon of spiritual enlightenment and social service, embodying values that transcend time and religious boundaries.</p>
+                
+                <div class="legacy-grid">
+                    <div class="legacy-card" data-aos="zoom-in" data-a18n-delay="100">
+                        <div class="legacy-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h3 class="legacy-title" data-i18n="charity">Charity</h3>
+                        <p class="legacy-description" data-i18n="charity-desc">The tradition of selfless giving and hospitality established by the Pergades continues to this day through various social initiatives.</p>
+                    </div>
+                    
+                    <div class="legacy-card" data-aos="zoom-in" data-a18n-delay="200">
+                        <div class="legacy-icon">
+                            <i class="fas fa-universal-access"></i>
+                        </div>
+                        <h3 class="legacy-title" data-i18n="religious-tolerance">Religious Tolerance</h3>
+                        <p class="legacy-description" data-i18n="tolerance-desc">A unique example of harmony where different faiths coexist and complement each other in spiritual practice.</p>
+                    </div>
+                    
+                    <div class="legacy-card" data-aos="zoom-in" data-a18n-delay="300">
+                        <div class="legacy-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h3 class="legacy-title" data-i18n="continuity">Continuity</h3>
+                        <p class="legacy-description" data-i18n="continuity-desc">Twenty-one generations of the Heggade family have preserved and enhanced the spiritual legacy of Dharmasthala.</p>
+                    </div>
+                    
+                    <div class="legacy-card" data-aos="zoom-in" data-a18n-delay="400">
+                        <div class="legacy-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h3 class="legacy-title" data-i18n="growth">Growth</h3>
+                        <p class="legacy-description" data-i18n="growth-desc">From a small village shrine to a major spiritual center, Dharmasthala has grown while staying true to its core values.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="cta-section section-padding">
+        <div class="container">
+            <div class="cta-content" data-aos="zoom-in">
+                <h2 data-i18n="cta-title">Experience the Divine Legacy</h2>
+                <p data-i18n="cta-subtitle">Visit Shree Kshetra Dharmasthala and become part of its 800-year journey of faith, service, and spiritual enlightenment.</p>
+                <div class="cta-buttons">
+                    <a href="#" class="cta-button primary" data-i18n="plan-visit">Plan Your Visit</a>
+                    <a href="#" class="cta-button secondary" data-i18n="learn-more">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="assets/logo.png" alt="Shree Kshetra Dharmasthala Logo" style="height: 40px; width: auto;">
+                        <h3>Shree Kshetra Dharmasthala</h3>
+                    </div>
+                    <p class="footer-text">Dharmasthala, Karnataka 574216, India</p>
+                    <p class="footer-text">Phone: +91 8254 273737</p>
+                    <p class="footer-text">Email: info@dharmasthala.org</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="quick-links">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html" data-i18n="home">Home</a></li>
+                        <li><a href="education.html" data-i18n="social-services">Social Services</a></li>
+                        <li><a href="temple-history.html" data-i18n="about">About</a></li>
+                        <li><a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" data-i18n="dharmadhikari">Dharmadhikari</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="office-timings">Office Timings</h4>
+                    <p class="footer-text">Monday - Sunday: 6:00 AM - 9:00 PM</p>
+                    <p class="footer-text" data-i18n="darshan-timings">Darshan Timings: 6:30 AM - 2:00 PM, 5:00 PM - 9:00 PM</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="connect-with-us">Connect With Us</h4>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/Sri.Kshetra.Dharmasthala.Manjunatha/" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/SKDMTemple" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/sridharmasthala/?hl=en" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/c/srikshetradharmasthalamanjunatha" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Shree Kshetra Dharmasthala. Developed with ❤️ Manvith G K<span data-i18n="all-rights-reserved">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Nav -->
+    <div class="mobile-nav">
+        <a href="index.html" class="mobile-nav-item">
+            <i class="fas fa-home"></i>
+            <span data-i18n="home">Home</span>
+        </a>
+        <a href="education.html" class="mobile-nav-item">
+            <i class="fas fa-hands-helping"></i>
+            <span data-i18n="social-services">Services</span>
+        </a>
+        <a href="temple-history.html" class="mobile-nav-item active">
+            <i class="fas fa-info-circle"></i>
+            <span data-i18n="about">About</span>
+        </a>
+        <a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" class="mobile-nav-item">
+            <i class="fas fa-user-tie"></i>
+            <span data-i18n="dharmadhikari">Dharmadhikari</span>
+        </a>
+    </div>
+
+    <script>
+        // Language data for temple history page
+        const languageData = {
+            en: {
+                // Navigation
+                "home": "Home",
+                "social-services": "Social Services",
+                "about": "About",
+                "dharmadhikari": "Dharmadhikari",
+                "education": "Education",
+                "healthcare": "Healthcare",
+                "societal-upliftment": "Societal Upliftment",
+                "self-employment": "Self Employment",
+                "rural-development": "Rural Development",
+                "religious-edification": "Religious Edification",
+                "moral-education-yoga": "Moral Education & Yoga",
+                "cultural-development": "Cultural Development",
+                "gurukul": "Gurukul",
+                "yoga": "Yoga",
+                "temple-history": "Temple History",
+                "shri-dr-d-veerendra-heggade": "Shri Dr. D. Veerendra Heggade",
+                "heggade": "Heggade",
+                "chaturdanas": "Chaturdanas",
+                "past-heggades": "The Past Heggade's",
+                
+                // Hero section
+                "temple-history-subtitle": "800 years of divine legacy and spiritual heritage",
+                "explore-history": "Explore History",
+                
+                // Timeline section
+                "historical-journey": "Historical Journey",
+                "journey-subtitle": "The divine timeline of Shree Kshetra Dharmasthala",
+                "year-800": "800 Years Ago",
+                "kuduma-era": "The Kuduma Era",
+                "kuduma-desc": "800 years ago, Dharmasthala was known as Kuduma in Mallarmadi, a then village in South Kanara. Here lived the Jain Chieftain Birmanna Pergade and his wife Ammu Ballalthi in a house called Nelyadi Beedu. Simple, pious and affectionate people; the Pergade family was known for its generosity and hospitality to all.",
+                "divine-visitation": "Divine Visitation",
+                "dharma-daivas": "The Dharma Daivas",
+                "daivas-desc": "According to legend, the guardian angels of Dharma assumed human forms and arrived at Pergade's abode in search of a place where Dharma was being practiced and could be continued and propagated. As was their habit, the Pergade couple hosted these illustrious visitors with all their wherewithal and great respect.",
+                "daivas-instruction": "Pleased by their sincerity and generosity, that night the Dharma Daivas appeared in the dreams of Shri Birmanna Pergade. They explained the purpose of their visit to him and instructed him to vacate his house for the worship of the Daivas and dedicate his life to the propagation of Dharma.",
+                "first-shrines": "First Shrines",
+                "four-daivas": "Four Dharma Daivas",
+                "shrines-desc": "As they continued their worship and their practice of hospitality, the Dharma Daivas again appeared before Shri Birmanna Pergade to build separate shrines dedicated to the four Dharma Daivas – Kalarahu, Kalarkai, Kumaraswamy and Kanyakumari.",
+                "shrines-instruction": "Also, Pergade was instructed to choose two persons of noble birth to act as the Daivas' oracles and four worthy persons to assist Shri Pergade in his duties as the Executive Head of the shrines. In return, the Daivas promised Shri Pergade family protection, abundance of charity and renown for the 'Shri Kshetra'.",
+                "manjunatha": "Lord Manjunatha",
+                "shiva-linga": "The Shiva Linga",
+                "shiva-desc": "As ordained, Shri Pergade built the shrines and invited Brahmin priests to perform the rituals. These priests requested Pergade to also install a Shivlinga beside the native Daivas. The Daivas then sent their vassal Annappa Swamy to procure the Idol of Lord Manjunatheshwara from Kadri, near Mangalore.",
+                "temple-built": "Subsequently Shree Manjunatha Swamy temple was built around this idol.",
+                "16th-century": "16th Century",
+                "dharmasthala-name": "The Name Dharmasthala",
+                "vadiraja-visit": "Around the 16th Century, Shri Devaraja Heggade invited Shri Vadiraja Swami of Udupi to visit the shrine. The Swamiji gladly came but refused to accept Bhiksha (food offering) because the idol of Lord Manjunatha had not been consecrated according to the vedic rites.",
+                "consecration": "Shri Heggade then requested the Swamiji to re-consecrate the shiva linga himself. Pleased by the observance of the vedic rites and Heggade's charity to all, the Swamiji named the place Dharmasthala the abode of religion and charity.",
+                
+                // Significance section
+                "historical-significance": "Historical Significance",
+                "significance-subtitle": "The enduring legacy of faith and service",
+                "significance-intro": "Thus, the roots of charity and religious tolerance established by the Pergades 800 years ago have been nurtured and strengthened by twenty one generations of the Heggade family, (Heggade being a derivative from Pergade).",
+                "significance-legacy": "Today's Dharmasthala blossoms with the fruit of this selfless dedication. The temple stands not just as a place of worship but as a living testament to the power of faith, charity, and religious harmony.",
+                "significance-unique": "What makes Dharmasthala unique is its remarkable synthesis of diverse religious traditions. A Jain family administers a Hindu temple where the priests are Vaishnavite Brahmins, and the guardians are Daivas worshipped by the local community.",
+                
+                // Legacy section
+                "enduring-legacy": "Enduring Legacy",
+                "legacy-subtitle": "The timeless values that define Dharmasthala",
+                "legacy-intro": "For eight centuries, Dharmasthala has stood as a beacon of spiritual enlightenment and social service, embodying values that transcend time and religious boundaries.",
+                "charity": "Charity",
+                "charity-desc": "The tradition of selfless giving and hospitality established by the Pergades continues to this day through various social initiatives.",
+                "religious-tolerance": "Religious Tolerance",
+                "tolerance-desc": "A unique example of harmony where different faiths coexist and complement each other in spiritual practice.",
+                "continuity": "Continuity",
+                "continuity-desc": "Twenty-one generations of the Heggade family have preserved and enhanced the spiritual legacy of Dharmasthala.",
+                "growth": "Growth",
+                "growth-desc": "From a small village shrine to a major spiritual center, Dharmasthala has grown while staying true to its core values.",
+                
+                // CTA section
+                "cta-title": "Experience the Divine Legacy",
+                "cta-subtitle": "Visit Shree Kshetra Dharmasthala and become part of its 800-year journey of faith, service, and spiritual enlightenment.",
+                "plan-visit": "Plan Your Visit",
+                "learn-more": "Learn More",
+                
+                // Footer
+                "quick-links": "Quick Links",
+                "office-timings": "Office Timings",
+                "connect-with-us": "Connect With Us",
+                "darshan-timings": "Darshan Timings: 6:30 AM - 2:00 PM, 5:00 PM - 9:00 PM",
+                "all-rights-reserved": "All rights reserved."
+            },
+            kn: {
+                // Navigation
+                "home": "ಮುಖಪುಟ",
+                "social-services": "ಸಾಮಾಜಿಕ ಸೇವೆಗಳು",
+                "about": "ಬಗ್ಗೆ",
+                "dharmadhikari": "ಧರ್ಮಾಧಿಕಾರಿ",
+                "education": "ಶಿಕ್ಷಣ",
+                "healthcare": "ಆರೋಗ್ಯಸೇವೆ",
+                "societal-upliftment": "ಸಾಮಾಜಿಕ ಉನ್ನತಿ",
+                "self-employment": "ಸ್ವಯಂ ಉದ್ಯೋಗ",
+                "rural-development": "ಗ್ರಾಮೀಣ ಅಭಿವೃದ್ಧಿ",
+                "religious-edification": "ಧಾರ್ಮಿಕ ಶಿಕ್ಷಣ",
+                "moral-education-yoga": "ನೈತಿಕ ಶಿಕ್ಷಣ ಮತ್ತು ಯೋಗ",
+                "cultural-development": "ಸಾಂಸ್ಕೃತಿಕ ಅಭಿವೃದ್ಧಿ",
+                "gurukul": "ಗುರುಕುಲ",
+                "yoga": "ಯೋಗ",
+                "temple-history": "ಮಂದಿರದ ಇತಿಹಾಸ",
+                "shri-dr-d-veerendra-heggade": "ಶ್ರೀ ಡಾ. ಡಿ. ವೀರೇಂದ್ರ ಹೆಗ್ಗಡೆ",
+                "heggade": "ಹೆಗ್ಗಡೆ",
+                "chaturdanas": "ಚತುರ್ದಾನಗಳು",
+                "past-heggades": "ಹಿಂದಿನ ಹೆಗ್ಗಡೆಯವರು",
+                
+                // Hero section
+                "temple-history-subtitle": "800 ವರ್ಷಗಳ ದೈವಿಕ ಪರಂಪರೆ ಮತ್ತು ಆಧ್ಯಾತ್ಮಿಕ ಪರಂಪರೆ",
+                "explore-history": "ಇತಿಹಾಸವನ್ನು ಅನ್ವೇಷಿಸಿ",
+                
+                // Timeline section
+                "historical-journey": "ಐತಿಹಾಸಿಕ ಪ್ರಯಾಣ",
+                "journey-subtitle": "ಶ್ರೀ ಕ್ಷೇತ್ರ ಧರ್ಮಸ್ಥಳದ ದೈವಿಕ ಕಾಲರೇಖೆ",
+                "year-800": "800 ವರ್ಷಗಳ ಹಿಂದೆ",
+                "kuduma-era": "ಕುಡುಮ ಯುಗ",
+                "kuduma-desc": "800 ವರ್ಷಗಳ ಹಿಂದೆ, ದಕ್ಷಿಣ ಕನ್ನಡದ ಆಗಿನ ಗ್ರಾಮವಾದ ಮಲ್ಲರ್ಮಾಡಿಯಲ್ಲಿ ಧರ್ಮಸ್ಥಳವನ್ನು ಕುಡುಮ ಎಂದು ಕರೆಯಲಾಗುತ್ತಿತ್ತು. ಇಲ್ಲಿ ಜೈನ ಮುಖ್ಯಸ್ಥ ಬಿರ್ಮಣ್ಣ ಪೆರ್ಗಡೆ ಮತ್ತು ಅವರ ಪತ್ನಿ ಅಮ್ಮು ಬಲ್ಲಾಳ್ತಿ ನೆಲ್ಯಾಡಿ ಬೀಡು ಎಂಬ ಮನೆಯಲ್ಲಿ ವಾಸಿಸುತ್ತಿದ್ದರು. ಸರಳ, ಧರ್ಮನಿಷ್ಠ ಮತ್ತು ಪ್ರೀತಿಯ ಜನರು; ಪೆರ್ಗಡೆ ಕುಟುಂಬವು ಎಲ್ಲರಿಗೂ ಔದಾರ್ಯ ಮತ್ತು ಆತಿಥ್ಯಕ್ಕೆ ಹೆಸರುವಾಸಿಯಾಗಿತ್ತು.",
+                "divine-visitation": "ದೈವಿಕ ಭೇಟಿ",
+                "dharma-daivas": "ಧರ್ಮ ದೈವಗಳು",
+                "daivas-desc": "ದಂತಕಥೆಯ ಪ್ರಕಾರ, ಧರ್ಮದ ರಕ್ಷಕ ದೇವತೆಗಳು ಮಾನವ ರೂಪಗಳನ್ನು ಧರಿಸಿ ಧರ್ಮವನ್ನು ಆಚರಿಸಲಾಗುತ್ತಿರುವ ಮತ್ತು ಮುಂದುವರಿಸಬಹುದಾದ ಮತ್ತು ಪ್ರಚಾರ ಮಾಡಬಹುದಾದ ಸ್ಥಳವನ್ನು ಹುಡುಕುತ್ತಾ ಪೆರ್ಗಡೆಯವರ ನಿವಾಸಕ್ಕೆ ಬಂದರು. ಅವರ ಅಭ್ಯಾಸದಂತೆ, ಪೆರ್ಗಡೆ ದಂಪತಿಗಳು ಈ ಪ್ರಸಿದ್ಧ ಸಂದರ್ಶಕರನ್ನು ತಮ್ಮ ಎಲ್ಲಾ ಸಂಪತ್ತು ಮತ್ತು ಗೌರವದಿಂದ ಆತಿಥ್ಯ ವಹಿಸಿದರು.",
+                "daivas-instruction": "ಅವರ ಪ್ರಾಮಾಣಿಕತೆ ಮತ್ತು ಔದಾರ್ಯದಿಂದ ಸಂತೋಷಗೊಂಡ ಆ ರಾತ್ರಿ ಧರ್ಮ ದೈವಗಳು ಶ್ರೀ ಬಿರ್ಮಣ್ಣ ಪೆರ್ಗಡೆಯವರ ಕನಸಿನಲ್ಲಿ ಕಾಣಿಸಿಕೊಂಡರು. ಅವರು ತಮ್ಮ ಭೇಟಿಯ ಉದ್ದೇಶವನ್ನು ಅವರಿಗೆ ವಿವರಿಸಿದರು ಮತ್ತು ದೈವಗಳ ಆರಾಧನೆಗಾಗಿ ತಮ್ಮ ಮನೆಯನ್ನು ಖಾಲಿ ಮಾಡಲು ಮತ್ತು ಧರ್ಮದ ಪ್ರಚಾರಕ್ಕಾಗಿ ತಮ್ಮ ಜೀವನವನ್ನು ಮುಡಿಪಾಗಿಡಲು ಸೂಚಿಸಿದರು.",
+                "first-shrines": "ಮೊದಲ ದೇವಾಲಯಗಳು",
+                "four-daivas": "ನಾಲ್ಕು ಧರ್ಮ ದೈವಗಳು",
+                "shrines-desc": "ಅವರು ತಮ್ಮ ಪೂಜೆ ಮತ್ತು ಆತಿಥ್ಯದ ಅಭ್ಯಾಸವನ್ನು ಮುಂದುವರಿಸುತ್ತಿದ್ದಂತೆ, ಧರ್ಮ ದೈವಗಳು ಮತ್ತೆ ಶ್ರೀ ಬಿರ್ಮನ್ನ ಪೆರ್ಗಡೆ ಅವರ ಮುಂದೆ ಕಾಣಿಸಿಕೊಂಡರು - ಕಲರಾಹು, ಕಲರ್ಕೈ, ಕುಮಾರಸ್ವಾಮಿ ಮತ್ತು ಕನ್ಯಾಕುಮಾರಿ ಎಂಬ ನಾಲ್ಕು ಧರ್ಮ ದೈವಗಳಿಗೆ ಮೀಸಲಾದ ಪ್ರತ್ಯೇಕ ದೇವಾಲಯಗಳನ್ನು ನಿರ್ಮಿಸಲು.",
+                "shrines-instruction": "ಅಲ್ಲದೆ, ದೈವಗಳ ದೇವತಾಶಾಸ್ತ್ರಜ್ಞರಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸಲು ಇಬ್ಬರು ಉದಾತ್ತ ವ್ಯಕ್ತಿಗಳನ್ನು ಮತ್ತು ದೇವಾಲಯಗಳ ಕಾರ್ಯನಿರ್ವಾಹಕ ಮುಖ್ಯಸ್ಥರಾಗಿ ಶ್ರೀ ಪೆರ್ಗಡೆ ಅವರಿಗೆ ಸಹಾಯ ಮಾಡಲು ನಾಲ್ಕು ಯೋಗ್ಯ ವ್ಯಕ್ತಿಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಲು ಪೆರ್ಗಡೆಗೆ ಸೂಚಿಸಲಾಯಿತು. ಪ್ರತಿಯಾಗಿ, ದೈವಗಳು ಶ್ರೀ ಪೆರ್ಗಡೆ ಕುಟುಂಬದ ರಕ್ಷಣೆ, ಹೇರಳವಾದ ದಾನ ಮತ್ತು 'ಶ್ರೀ ಕ್ಷೇತ್ರ'ಕ್ಕೆ ಖ್ಯಾತಿಯನ್ನು ಭರವಸೆ ನೀಡಿದರು.",
+                "manjunatha": "ಮಂಜುನಾಥ ದೇವರು",
+                "shiva-linga": "ಶಿವಲಿಂಗ",
+                "shiva-desc": "ವಿಧಿವಿಧಾನದಂತೆ, ಶ್ರೀ ಪೆರ್ಗಡೆಯವರು ದೇವಾಲಯಗಳನ್ನು ನಿರ್ಮಿಸಿದರು ಮತ್ತು ಆಚರಣೆಗಳನ್ನು ನಿರ್ವಹಿಸಲು ಬ್ರಾಹ್ಮಣ ಪುರೋಹಿತರನ್ನು ಆಹ್ವಾನಿಸಿದರು. ಈ ಪುರೋಹಿತರು ಪೆರ್ಗಡೆಯವರನ್ನು ಸ್ಥಳೀಯ ದೈವಗಳ ಪಕ್ಕದಲ್ಲಿ ಶಿವಲಿಂಗವನ್ನು ಸ್ಥಾಪಿಸಲು ಕೇಳಿಕೊಂಡರು. ನಂತರ ದೈವಗಳು ತಮ್ಮ ಸಾಮಂತ ಅಣ್ಣಪ್ಪ ಸ್ವಾಮಿಯನ್ನು ಮಂಗಳೂರಿನ ಬಳಿಯ ಕದ್ರಿಯಿಂದ ಮಂಜುನಾಥೇಶ್ವರ ದೇವರ ವಿಗ್ರಹವನ್ನು ತರಲು ಕಳುಹಿಸಿದರು.",
+                "temple-built": "ತರುವಾಯ ಈ ವಿಗ್ರಹದ ಸುತ್ತಲೂ ಶ್ರೀ ಮಂಜುನಾಥ ಸ್ವಾಮಿ ದೇವಾಲಯವನ್ನು ನಿರ್ಮಿಸಲಾಯಿತು.",
+                "16th-century": "16 ನೇ ಶತಮಾನ",
+                "dharmasthala-name": "ಧರ್ಮಸ್ಥಳ ಎಂಬ ಹೆಸರು",
+                "vadiraja-visit": "16 ನೇ ಶತಮಾನದ ಸುಮಾರಿಗೆ, ಶ್ರೀ ದೇವರಾಜ ಹೆಗ್ಗಡೆಯವರು ಉಡುಪಿಯ ಶ್ರೀ ವಾದಿರಾಜ ಸ್ವಾಮಿಗಳನ್ನು ದೇವಾಲಯಕ್ಕೆ ಭೇಟಿ ನೀಡಲು ಆಹ್ವಾನಿಸಿದರು. ಸ್ವಾಮೀಜಿ ಸಂತೋಷದಿಂದ ಬಂದರು ಆದರೆ ಮಂಜುನಾಥ ದೇವರ ವಿಗ್ರಹವನ್ನು ವೈದಿಕ ವಿಧಿಗಳ ಪ್ರಕಾರ ಪ್ರತಿಷ್ಠಾಪಿಸದ ಕಾರಣ ಭಿಕ್ಷೆ (ಅನ್ನದಾನ) ಸ್ವೀಕರಿಸಲು ನಿರಾಕರಿಸಿದರು.",
+                "consecration": "ನಂತರ ಶ್ರೀ ಹೆಗ್ಗಡೆಯವರು ಶಿವಲಿಂಗವನ್ನು ಸ್ವತಃ ಪ್ರತಿಷ್ಠಾಪಿಸುವಂತೆ ಸ್ವಾಮೀಜಿಯನ್ನು ವಿನಂತಿಸಿದರು. ವೈದಿಕ ವಿಧಿಗಳ ಆಚರಣೆ ಮತ್ತು ಹೆಗ್ಗಡೆಯವರ ಎಲ್ಲರಿಗೂ ದಾನ ಮಾಡುವುದರಿಂದ ಸಂತೋಷಗೊಂಡ ಸ್ವಾಮೀಜಿಯವರು ಈ ಸ್ಥಳಕ್ಕೆ ಧರ್ಮ ಮತ್ತು ದಾನದ ವಾಸಸ್ಥಾನ ಎಂದು ಹೆಸರಿಸಿದರು.",
+                
+                // Significance section
+                "historical-significance": "ಐತಿಹಾಸಿಕ ಮಹತ್ವ",
+                "significance-subtitle": "ನಂಬಿಕೆ ಮತ್ತು ಸೇವೆಯ ಕಾಲಜಯಂತ ಪರಂಪರೆ",
+                "significance-intro": "ಹೀಗಾಗಿ, 800 ವರ್ಷಗಳ ಹಿಂದೆ ಪೆರ್ಗೇಡ್ಸ್ ಸ್ಥಾಪಿಸಿದ ದಾನ ಮತ್ತು ಧಾರ್ಮಿಕ ಸಹಿಷ್ಣುತೆಯ ಬೇರುಗಳನ್ನು ಹೆಗ್ಗಡೆ ಕುಟುಂಬದ ಇಪ್ಪತ್ತೊಂದು ತಲೆಮಾರುಗಳು ಪೋಷಿಸಿ ಬಲಪಡಿಸಿವೆ (ಹೆಗ್ಗಡೆ ಪೆರ್ಗಡೆಯಿಂದ ಬಂದವರು).",
+                "significance-legacy": "ಇಂದಿನ ಧರ್ಮಸ್ಥಳವು ಈ ನಿಸ್ವಾರ್ಥ ಸಮರ್ಪಣೆಯ ಫಲದಿಂದ ಅರಳುತ್ತದೆ. ದೇವಾಲಯವು ಕೇವಲ ಪೂಜೆಯ ಸ್ಥಳವಾಗಿ ಮಾತ್ರವಲ್ಲದೆ ನಂಬಿಕೆ, ದಾನ ಮತ್ತು ಧಾರ್ಮಿಕ ಸಾಮರಸ್ಯದ ಶಕ್ತಿಯ ಜೀವಂತ ಸಾಕ್ಷಿಯಾಗಿ ನಿಂತಿದೆ.",
+                "significance-unique": "ಧರ್ಮಸ್ಥಳವನ್ನು ಅನನ್ಯವಾಗಿಸುವುದು ವೈವಿಧ್ಯಮಯ ಧಾರ್ಮಿಕ ಸಂಪ್ರದಾಯಗಳ ಅದ್ಭುತ ಸಂಶ್ಲೇಷಣೆಯಾಗಿದೆ. ಜೈನ ಕುಟುಂಬವು ಹಿಂದೂ ದೇವಾಲಯವನ್ನು ನಿರ್ವಹಿಸುತ್ತದೆ, ಅಲ್ಲಿ ಪುರೋಹಿತರು ವೈಷ್ಣವ ಬ್ರಾಹ್ಮಣರು, ಮತ್ತು ರಕ್ಷಕರು ಸ್ಥಳೀಯ ಸಮುದಾಯದಿಂದ ಪೂಜಿಸಲ್ಪಡುವ ದೈವಗಳು.",
+                
+                // Legacy section
+                "enduring-legacy": "ಕಾಲಜಯಂತ ಪರಂಪರೆ",
+                "legacy-subtitle": "ಧರ್ಮಸ್ಥಳವನ್ನು ವ್ಯಾಖ್ಯಾನಿಸುವ ಕಾಲಾತೀತ ಮೌಲ್ಯಗಳು",
+                "legacy-intro": "ಎಂಟು ಶತಮಾನಗಳ ಕಾಲ, ಧರ್ಮಸ್ಥಳವು ಆಧ್ಯಾತ್ಮಿಕ ಜ್ಞಾನೋದಯ ಮತ್ತು ಸಾಮಾಜಿಕ ಸೇವೆಯ ದೀಪಸ್ತಂಭವಾಗಿ ನಿಂತಿದೆ, ಕಾಲ ಮತ್ತು ಧಾರ್ಮಿಕ ಗಡಿಗಳನ್ನು ಮೀರಿದ ಮೌಲ್ಯಗಳನ್ನು ಮೂರ್ತೀಕರಿಸುತ್ತದೆ.",
+                "charity": "ದಾನ",
+                "charity-desc": "ಪೆರ್ಗೇಡ್ಸ್ ಸ್ಥಾಪಿಸಿದ ನಿಸ್ವಾರ್ಥ ನೀಡುವಿಕೆ ಮತ್ತು ಆತಿಥ್ಯದ ಸಂಪ್ರದಾಯವು ವಿವಿಧ ಸಾಮಾಜಿಕ ಉಪಕ್ರಮಗಳ ಮೂಲಕ ಇಂದಿನವರೆಗೂ ಮುಂದುವರಿದಿದೆ.",
+                "religious-tolerance": "ಧಾರ್ಮಿಕ ಸಹಿಷ್ಣುತೆ",
+                "tolerance-desc": "ವಿಭಿನ್ನ ನಂಬಿಕೆಗಳು ಸಹಬಾಳ್ವೆ ನಡೆಸುವ ಮತ್ತು ಆಧ್ಯಾತ್ಮಿಕ ಅಭ್ಯಾಸದಲ್ಲಿ ಪರಸ್ಪರ ಪೂರಕವಾಗಿರುವ ಸಾಮರಸ್ಯದ ಅನನ್ಯ ಉದಾಹರಣೆ.",
+                "continuity": "ನಿರಂತರತೆ",
+                "continuity-desc": "ಹೆಗ್ಗಡೆ ಕುಟುಂಬದ ಇಪ್ಪತ್ತೊಂದು ತಲೆಮಾರುಗಳು ಧರ್ಮಸ್ಥಳದ ಆಧ್ಯಾತ್ಮಿಕ ಪರಂಪರೆಯನ್ನು ಸಂರಕ್ಷಿಸಿವೆ ಮತ್ತು ವರ್ಧಿಸಿವೆ.",
+                "growth": "ಬೆಳವಣಿಗೆ",
+                "growth-desc": "ಚಿಕ್ಕ ಗ್ರಾಮದ ದೇವಾಲಯದಿಂದ ಪ್ರಮುಖ ಆಧ್ಯಾತ್ಮಿಕ ಕೇಂದ್ರಕ್ಕೆ, ಧರ್ಮಸ್ಥಳವು ಅದರ ಮೂಲ ಮೌಲ್ಯಗಳಿಗೆ ನಿಷ್ಠೆಯಿಂದ ಉಳಿದುಕೊಂಡು ಬೆಳೆದಿದೆ.",
+                
+                // CTA section
+                "cta-title": "ದೈವಿಕ ಪರಂಪರೆಯನ್ನು ಅನುಭವಿಸಿ",
+                "cta-subtitle": "ಶ್ರೀ ಕ್ಷೇತ್ರ ಧರ್ಮಸ್ಥಳವನ್ನು ಭೇಟಿ ಮಾಡಿ ಮತ್ತು ಅದರ 800-ವರ್ಷದ ನಂಬಿಕೆ, ಸೇವೆ ಮತ್ತು ಆಧ್ಯಾತ್ಮಿಕ ಜ್ಞಾನೋದಯದ ಪ್ರಯಾಣದ ಭಾಗವಾಗಿ.",
+                "plan-visit": "ನಿಮ್ಮ ಭೇಟಿಯನ್ನು ಯೋಜಿಸಿ",
+                "learn-more": "ಹೆಚ್ಚು ತಿಳಿಯಿರಿ",
+                
+                // Footer
+                "quick-links": "ತ್ವರಿತ ಲಿಂಕ್ಗಳು",
+                "office-timings": "ಕಚೇರಿ ಸಮಯ",
+                "connect-with-us": "ನಮ್ಮೊಂದಿಗೆ ಸಂಪರ್ಕಿಸಿ",
+                "darshan-timings": "ದರ್ಶನ ಸಮಯ: ಬೆಳಗ್ಗೆ 6:30 - ಮಧ್ಯಾಹ್ನ 2:00, ಸಂಜೆ 5:00 - ರಾತ್ರಿ 9:00",
+                "all-rights-reserved": "ಎಲ್ಲ ಹಕ್ಕುಗಳು ಕಾಯ್ದಿರಿಸಲ್ಪಟ್ಟಿದೆ."
+            }
+        };
+
+        // DOM elements
+        const themeToggle = document.getElementById('theme-toggle');
+        const langToggle = document.getElementById('lang-toggle');
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        // Initialize the site
+        function init() {
+            // Set initial theme and language from localStorage or default
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            const savedLang = localStorage.getItem('lang') || 'en';
+            
+            setTheme(savedTheme);
+            setLanguage(savedLang);
+            
+            // Initialize event listeners
+            initEventListeners();
+            
+            // Initialize AOS
+            AOS.init({
+                duration: 1000,
+                once: true,
+                offset: 100
+            });
+        }
+
+        // Initialize event listeners
+        function initEventListeners() {
+            // Theme toggle
+            themeToggle.addEventListener('click', toggleTheme);
+            
+            // Language toggle
+            langToggle.addEventListener('click', toggleLanguage);
+            
+            // Mobile menu toggle
+            hamburger.addEventListener('click', toggleMobileMenu);
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (window.innerWidth <= 768 && 
+                    !e.target.closest('.nav-menu') && 
+                    !e.target.closest('.hamburger') &&
+                    navMenu.classList.contains('active')) {
+                    toggleMobileMenu();
+                }
+            });
+
+            // Mobile dropdown functionality
+            const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+            
+            dropdownToggles.forEach(toggle => {
+                toggle.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 768) {
+                        e.preventDefault();
+                        const dropdown = toggle.closest('.dropdown');
+                        dropdown.classList.toggle('active');
+                    }
+                });
+            });
+        }
+
+        // Theme functions
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            
+            // Update theme toggle icon
+            const icon = themeToggle.querySelector('i');
+            if (theme === 'dark') {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            setTheme(newTheme);
+        }
+
+        // Language functions
+        function setLanguage(lang) {
+            document.documentElement.setAttribute('data-lang', lang);
+            localStorage.setItem('lang', lang);
+            
+            // Update all text elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (languageData[lang] && languageData[lang][key]) {
+                    element.textContent = languageData[lang][key];
+                } else if (languageData['en'][key]) {
+                    // Fallback to English
+                    element.textContent = languageData['en'][key];
+                }
+            });
+        }
+
+        function toggleLanguage() {
+            const currentLang = document.documentElement.getAttribute('data-lang');
+            const newLang = currentLang === 'en' ? 'kn' : 'en';
+            setLanguage(newLang);
+        }
+
+        // Mobile menu functions
+        function toggleMobileMenu() {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        }
+
+        // Initialize the site when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

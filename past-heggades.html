@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Past Heggades - Shree Kshetra Dharmasthala</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;700&family=Noto+Serif:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <style>
+        /* Additional CSS for Past Heggades page */
+        .page-hero {
+            position: relative;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('assets/pastheggades.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transform: scale(1.1);
+            transition: transform 10s ease;
+        }
+
+        .page-hero:hover .hero-image {
+            transform: scale(1);
+        }
+
+        .page-hero-content {
+            text-align: center;
+            color: white;
+            max-width: 900px;
+            margin: 0 auto;
+            z-index: 2;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+            font-family: 'Noto Serif', serif;
+            line-height: 1.2;
+        }
+
+        .page-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            font-weight: 300;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-tag {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-cta {
+            margin-top: 2rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-arrow {
+            width: 30px;
+            height: 30px;
+            border-right: 2px solid white;
+            border-bottom: 2px solid white;
+            transform: rotate(45deg);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-5px) translateX(-50%);
+            }
+        }
+
+        /* Introduction Section */
+        .intro-section {
+            padding: 5rem 1.5rem;
+            background: var(--bg-secondary);
+        }
+
+        .intro-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .intro-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .intro-image {
+            position: relative;
+        }
+
+        .image-container {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--accent-gold) 0%, transparent 100%);
+            opacity: 0.3;
+            transition: opacity 0.3s ease;
+        }
+
+        .image-container:hover .image-overlay {
+            opacity: 0.1;
+        }
+
+        /* Legacy Section */
+        .legacy-section {
+            padding: 5rem 1.5rem;
+        }
+
+        .legacy-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .legacy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .legacy-card {
+            background: var(--bg-glass);
+            padding: 2.5rem 2rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border-top: 4px solid var(--accent-gold);
+            text-align: center;
+            height: 100%;
+        }
+
+        .legacy-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .legacy-icon {
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .legacy-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            font-family: 'Noto Serif', serif;
+        }
+
+        .legacy-description {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            padding: 5rem 1.5rem;
+            background: var(--bg-secondary);
+        }
+
+        .timeline-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            background: var(--accent-gold);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            width: 100%;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+            padding-left: 3rem;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-right: auto;
+            padding-right: 3rem;
+            text-align: right;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 1.5rem;
+            background: var(--bg-glass);
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .timeline-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-family: 'Noto Serif', serif;
+        }
+
+        .timeline-period {
+            font-size: 0.9rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .timeline-description {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Notable Heggades Section */
+        .notable-heggades-section {
+            padding: 5rem 1.5rem;
+        }
+
+        .notable-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .notable-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .notable-image {
+            position: relative;
+        }
+
+        /* Heggades List Section */
+        .heggades-list-section {
+            padding: 5rem 1.5rem;
+            background: var(--bg-secondary);
+        }
+
+        .heggades-list-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .heggades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .heggade-card {
+            background: var(--bg-glass);
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+            border-top: 4px solid var(--accent-gold);
+        }
+
+        .heggade-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .heggade-icon {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        .heggade-name {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-family: 'Noto Serif', serif;
+        }
+
+        .heggade-generation {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 1.5rem;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-maroon) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Noto Serif', serif;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button.primary {
+            background: white;
+            color: var(--accent-maroon);
+            border: none;
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta-button.primary:hover {
+            background: var(--bg-glass);
+            color: white;
+        }
+
+        .cta-button.secondary:hover {
+            background: white;
+            color: var(--accent-maroon);
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-family: 'Noto Serif', serif;
+            font-size: 2.5rem;
+            color: var(--text-primary);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-gold);
+        }
+
+        .section-subtitle {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .page-title {
+                font-size: 2.8rem;
+            }
+            
+            .intro-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .notable-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 80px;
+                padding-left: 2rem;
+                text-align: left;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero {
+                height: 70vh;
+                margin-top: 70px;
+            }
+            
+            .page-title {
+                font-size: 2.2rem;
+            }
+            
+            .page-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .hero-tags {
+                gap: 0.5rem;
+            }
+            
+            .hero-tag {
+                padding: 0.4rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .legacy-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .heggades-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .page-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .legacy-card {
+                padding: 1.5rem;
+            }
+            
+            .heggade-card {
+                padding: 1.5rem;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: 60px;
+                padding-left: 1.5rem;
+            }
+
+            .timeline-dot {
+                left: 10px;
+            }
+        }
+
+        /* Base styles for the page */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Light theme colors */
+            --bg-primary: #f8f4e9;
+            --bg-secondary: #f1e9d9;
+            --bg-glass: rgba(255, 255, 255, 0.7);
+            --bg-glass-dark: rgba(0, 0, 0, 0.05);
+            --text-primary: #2c1810;
+            --text-secondary: #5a3928;
+            --accent-gold: #b8860b;
+            --accent-maroon: #8b0000;
+            --border-gold: rgba(184, 134, 11, 0.3);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --inner-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+            
+            /* Fonts */
+            --font-heading: 'Noto Serif', serif;
+            --font-body: 'Inter', sans-serif;
+            --font-kannada: 'Noto Sans Kannada', sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1a1208;
+            --bg-secondary: #2a1f10;
+            --bg-glass: rgba(30, 25, 15, 0.7);
+            --bg-glass-dark: rgba(255, 255, 255, 0.05);
+            --text-primary: #f1e9d9;
+            --text-secondary: #d4c8b0;
+            --accent-gold: #daa520;
+            --accent-maroon: #c41e3a;
+            --border-gold: rgba(218, 165, 32, 0.4);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --inner-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-padding {
+            padding: 5rem 1.5rem;
+        }
+
+        /* Glassmorphism effect */
+        .glass-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-gold);
+            border-radius: 10px;
+            box-shadow: var(--shadow), var(--inner-shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15), var(--inner-shadow);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-gold);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+        }
+
+        .nav-logo a {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-primary);
+            text-decoration: none;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--accent-gold);
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle, .lang-toggle {
+            background: var(--bg-glass-dark);
+            border: 1px solid var(--border-gold);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-primary);
+        }
+
+        .theme-toggle:hover, .lang-toggle:hover {
+            background: var(--bg-glass);
+            transform: scale(1.05);
+        }
+
+        .lang-toggle {
+            border-radius: 20px;
+            width: auto;
+            padding: 0 0.75rem;
+            gap: 0.5rem;
+        }
+
+        .lang-kn {
+            display: none;
+        }
+
+        [data-lang="kn"] .lang-en {
+            display: none;
+        }
+
+        [data-lang="kn"] .lang-kn {
+            display: inline;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .bar {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-primary);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Dropdown Styles */
+        .nav-item.dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dropdown-toggle i {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item.dropdown:hover .dropdown-toggle i {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--border-gold);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 0.5rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .nav-item.dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu li {
+            list-style: none;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-menu a:hover {
+            background: var(--bg-glass-dark);
+            color: var(--accent-gold);
+            border-left-color: var(--accent-gold);
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--accent-gold);
+            color: white;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .cta-button:hover {
+            background-color: var(--accent-maroon);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-gold);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 1.5rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .footer-title {
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+            font-family: 'Noto Serif', serif;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent-gold);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-glass-dark);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-gold);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-gold);
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+
+        /* Mobile Nav */
+        .mobile-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border-gold);
+            display: none;
+            justify-content: space-around;
+            padding: 0.5rem 0;
+            z-index: 999;
+        }
+
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            transition: color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .mobile-nav-item.active {
+            color: var(--accent-gold);
+        }
+
+        .mobile-nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Responsive Navigation */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 72px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 72px);
+                background: var(--bg-glass);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+                padding: 2rem;
+                transition: left 0.3s ease;
+                border-right: 1px solid var(--border-gold);
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-list {
+                flex-direction: column;
+                width: 100%;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .nav-controls {
+                margin-top: 2rem;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hamburger.active .bar:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active .bar:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+            
+            .mobile-nav {
+                display: flex;
+            }
+            
+            /* Mobile dropdown styles */
+            .nav-item.dropdown .dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                background: transparent;
+                border: none;
+                box-shadow: none;
+                padding-left: 1.5rem;
+                display: none;
+            }
+            
+            .nav-item.dropdown.active .dropdown-menu {
+                display: block;
+            }
+            
+            .dropdown-toggle i {
+                transform: rotate(0deg);
+            }
+            
+            .nav-item.dropdown.active .dropdown-toggle i {
+                transform: rotate(180deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <img src="assets/logo.png" alt="Shree Kshetra Dharmasthala Logo" style="height: 40px; width: auto;">
+                    <span class="logo-text">Shree Kshetra Dharmasthala</span>
+                </a>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link" data-i18n="home">Home</a></li>
+                    
+                    <!-- Social Services Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a href="education.html" class="nav-link dropdown-toggle" data-i18n="social-services">
+                            Social Services <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="education.html" data-i18n="education">Education</a></li>
+                            <li><a href="healthcare.html" data-i18n="healthcare">Healthcare</a></li>
+                            <li><a href="societal-upliftment.html" data-i18n="societal-upliftment">Societal Upliftment</a></li>
+                            <li><a href="self-employment.html" data-i18n="self-employment">Self Employment</a></li>
+                            <li><a href="rural-development.html" data-i18n="rural-development">Rural Development</a></li>
+                            <li><a href="religious-edification.html" data-i18n="religious-edification">Religious Edification</a></li>
+                            <li><a href="moral-education-yoga.html" data-i18n="moral-education-yoga">Moral Education & Yoga</a></li>
+                            <li><a href="cultural-development.html" data-i18n="cultural-development">Cultural Development</a></li>
+                            <li><a href="gurukul.html" data-i18n="gurukul">Gurukul</a></li>
+                            <li><a href="moral-education-yoga.html" data-i18n="yoga">Yoga</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- About Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a href="temple-history.html" class="nav-link dropdown-toggle" data-i18n="about">
+                            About <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="temple-history.html" data-i18n="temple-history">Temple History</a></li>
+                            <li><a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" data-i18n="shri-dr-d-veerendra-heggade">Shri Dr. D. Veerendra Heggade</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Dharmadhikari Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" class="nav-link dropdown-toggle active" data-i18n="dharmadhikari">
+                            Dharmadhikari <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="heggade.html" data-i18n="heggade">Heggade</a></li>
+                            <li><a href="chaturdanas.html" data-i18n="chaturdanas">Chaturdanas</a></li>
+                            <li><a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" data-i18n="shri-dr-d-veerendra-heggade">Shri Dr. D. Veerendra Heggade</a></li>
+                            <li><a href="past-heggades.html" data-i18n="past-heggades" class="active">The Past Heggade's</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="nav-controls">
+                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="lang-toggle" id="lang-toggle" aria-label="Toggle language">
+                        <span class="lang-en">EN</span>
+                        <span class="lang-kn">ಕನ್ನಡ</span>
+                    </button>
+                </div>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero Section -->
+    <section class="page-hero">
+        <div class="hero-background">
+            <div class="hero-image"></div>
+        </div>
+        <div class="container">
+            <div class="page-hero-content" data-aos="fade-up" data-aos-duration="1000">
+                <h1 class="page-title" data-i18n="past-heggades-title">THE PAST HEGGADES</h1>
+                <p class="page-subtitle" data-i18n="past-heggades-subtitle">Eight Centuries of Unbroken Spiritual Leadership</p>
+                <div class="hero-tags">
+                    <div class="hero-tag" data-i18n="centuries-tag">8 CENTURIES</div>
+                    <div class="hero-tag" data-i18n="generations-tag">21 GENERATIONS</div>
+                    <div class="hero-tag" data-i18n="legacy-tag">UNBROKEN LEGACY</div>
+                    <div class="hero-tag" data-i18n="dharma-tag">DHARMA PROPAGATION</div>
+                </div>
+                <div class="hero-cta">
+                    <a href="#timeline" class="cta-button" data-i18n="explore-lineage">Explore the Lineage</a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="intro-section section-padding">
+        <div class="container">
+            <div class="intro-content">
+                <div class="intro-text" data-aos="fade-right" data-aos-delay="200">
+                    <p data-i18n="intro-para1">For over 8 centuries, an unbroken line of 21 generations of Heggades have guided the growth and goals of Dharmasthala. Ever since the Dharma Daivas (guardian angels) asked Shri Barmanna Heggade over 6 centuries ago, to devote his life to the propagation of dharma and use the money offered by the devotees for the development of the society, his successors down the centuries have implicitly obeyed the command.</p>
+                    <p data-i18n="intro-para2">All the descendants of Shri Barmanna Pergade (now known as Heggade) have devoted their lives to the development of the Shree Kshetra, Dharmasthala and have served the society with unflinching dedication.</p>
+                    <p data-i18n="intro-para3">The significant architects of the modern Dharmasthala were the two illustrious predecessors of the present Heggade. Late Shri Manjayya Heggade and Late Shri Ratnavarma Heggade. Their zealous efforts have not only been responsible for putting Dharmasthala on the pilgrim's map prominently but also for enhancing the amenities to make the pilgrims comfortable.</p>
+                </div>
+                <div class="intro-image" data-aos="fade-left" data-aos-delay="400">
+                    <div class="image-container">
+                        <img src="assets/pastheggades.jpg" alt="Past Heggades Lineage" style="width: 100%; height: 400px; object-fit: cover;">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legacy Section -->
+    <section class="legacy-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-i18n="legacy-title">An Enduring Legacy</h2>
+                <p class="section-subtitle" data-i18n="legacy-subtitle">Centuries of service and spiritual guidance</p>
+            </div>
+            <div class="legacy-grid">
+                <div class="legacy-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="legacy-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3 class="legacy-title" data-i18n="centuries-title">Eight Centuries</h3>
+                    <p class="legacy-description" data-i18n="centuries-desc">An unbroken spiritual lineage spanning over 800 years, guiding Dharmasthala through changing times while preserving its core values.</p>
+                </div>
+                
+                <div class="legacy-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="legacy-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="legacy-title" data-i18n="generations-title">21 Generations</h3>
+                    <p class="legacy-description" data-i18n="generations-desc">From Shri Barmanna Heggade to the present, each generation has carried forward the sacred responsibility with devotion.</p>
+                </div>
+                
+                <div class="legacy-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="legacy-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3 class="legacy-title" data-i18n="service-title">Selfless Service</h3>
+                    <p class="legacy-description" data-i18n="service-desc">Each Heggade has devoted their life to Dharma propagation and social development, using temple resources for public welfare.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notable Heggades Section -->
+    <section class="notable-heggades-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-i18n="notable-title">Architects of Modern Dharmasthala</h2>
+                <p class="section-subtitle" data-i18n="notable-subtitle">Visionary leaders who transformed Dharmasthala</p>
+            </div>
+            <div class="notable-content">
+                <div class="notable-text" data-aos="fade-right" data-aos-delay="200">
+                    <p data-i18n="notable-para1">Manjayya Heggade, who was the Heggade for 37 years from 1918 to 1955, has gone down in history as a truly liberated man. It was he who started the Sarva Dharma Sammelana to emphasize the oneness of all religions and propagate religious tolerance.</p>
+                    <p data-i18n="notable-para2">Besides bridging religious differences, this poet, philosopher, artist and educationist also built the causeway across the river Netravathi to make the journey to Dharmasthala easier.</p>
+                    <p data-i18n="notable-para3">Following in his footsteps, Shri Ratnavarma Heggade continued the modernization of Dharmasthala, building better roads, guesthouses, dining halls and choultries, while initiating large-scale welfare activities for the benefit of a larger section of the poor people.</p>
+                </div>
+                <div class="notable-image" data-aos="fade-left" data-aos-delay="400">
+                    <div class="image-container">
+                        <img src="assets/Ratnavarma_Heggade.jpeg" alt="Notable Heggades" style="width: 100%; height: 400px; object-fit: cover;">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="timeline-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-i18n="timeline-title">The Heggade Lineage</h2>
+                <p class="section-subtitle" data-i18n="timeline-subtitle">Chronological list of all administering Heggades of Dharmasthala</p>
+            </div>
+            <div class="timeline-content">
+                <div class="timeline" data-aos="fade-up">
+                    <!-- Timeline items would be dynamically generated in a real implementation -->
+                    <!-- For this example, we'll show a few representative items -->
+                    <div class="timeline-item" data-aos="fade-right">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-name" data-i18n="barmanna-name">Barmanna Heggade</h3>
+                            <p class="timeline-period" data-i18n="barmanna-period">Founder (12th Century)</p>
+                            <p class="timeline-description" data-i18n="barmanna-desc">The first Heggade who established the tradition after being commanded by the Dharma Daivas to propagate Dharma.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item" data-aos="fade-left">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-name" data-i18n="manjayya-name">Manjayya Heggade</h3>
+                            <p class="timeline-period" data-i18n="manjayya-period">1918-1955 (37 years)</p>
+                            <p class="timeline-description" data-i18n="manjayya-desc">Started Sarva Dharma Sammelana, built the Netravathi causeway, and emphasized religious tolerance.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item" data-aos="fade-right">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-name" data-i18n="ratnavarma-name">Ratnavarma Heggade</h3>
+                            <p class="timeline-period" data-i18n="ratnavarma-period">1955-1968</p>
+                            <p class="timeline-description" data-i18n="ratnavarma-desc">Modernized infrastructure with roads, guesthouses, and initiated large-scale welfare activities.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Heggades List Section -->
+    <section class="heggades-list-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-i18n="complete-list-title">Complete Lineage of Heggades</h2>
+                <p class="section-subtitle" data-i18n="complete-list-subtitle">All 21 generations of spiritual leaders</p>
+            </div>
+            <div class="heggades-list-content">
+                <div class="heggades-grid">
+                    <div class="heggade-card" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="heggade-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 class="heggade-name" data-i18n="heggade1">Barmanna Heggade</h3>
+                        <p class="heggade-generation" data-i18n="generation1">1st Generation</p>
+                    </div>
+                    
+                    <div class="heggade-card" data-aos="zoom-in" data-aos-delay="150">
+                        <div class="heggade-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 class="heggade-name" data-i18n="heggade2">Padmayya Heggade</h3>
+                        <p class="heggade-generation" data-i18n="generation2">2nd Generation</p>
+                    </div>
+                    
+                    <div class="heggade-card" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="heggade-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 class="heggade-name" data-i18n="heggade3">Chandayya Heggade</h3>
+                        <p class="heggade-generation" data-i18n="generation3">3rd Generation</p>
+                    </div>
+                    
+                    <div class="heggade-card" data-aos="zoom-in" data-aos-delay="250">
+                        <div class="heggade-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 class="heggade-name" data-i18n="heggade4">Devaraja Heggade</h3>
+                        <p class="heggade-generation" data-i18n="generation4">4th Generation</p>
+                    </div>
+                    
+                    <div class="heggade-card" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="heggade-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 class="heggade-name" data-i18n="heggade5">Manjayya Heggade</h3>
+                        <p class="heggade-generation" data-i18n="generation5">5th Generation</p>
+                    </div>
+                    
+                    <div class="heggade-card" data-aos="zoom-in" data-aos-delay="350">
+                        <div class="heggade-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 class="heggade-name" data-i18n="heggade6">Jinnappa Heggade</h3>
+                        <p class="heggade-generation" data-i18n="generation6">6th Generation</p>
+                    </div>
+                    
+                    <!-- Additional Heggade cards would continue here in a full implementation -->
+                    <!-- For brevity, showing only first 6 as example -->
+                    
+                    <div class="heggade-card" data-aos="zoom-in" data-aos-delay="400">
+                        <div class="heggade-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 class="heggade-name" data-i18n="heggade19">Manjayya Heggade</h3>
+                        <p class="heggade-generation" data-i18n="generation19">19th Generation</p>
+                    </div>
+                    
+                    <div class="heggade-card" data-aos="zoom-in" data-aos-delay="450">
+                        <div class="heggade-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 class="heggade-name" data-i18n="heggade20">Rathnavarma Heggade</h3>
+                        <p class="heggade-generation" data-i18n="generation20">20th Generation</p>
+                    </div>
+                    
+                    <div class="heggade-card" data-aos="zoom-in" data-aos-delay="500">
+                        <div class="heggade-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 class="heggade-name" data-i18n="heggade21">Dr. D. Veerendra Heggade</h3>
+                        <p class="heggade-generation" data-i18n="generation21">21st Generation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="cta-section section-padding">
+        <div class="container">
+            <div class="cta-content" data-aos="zoom-in">
+                <h2 data-i18n="cta-title">Continue the Journey</h2>
+                <p data-i18n="cta-subtitle">Discover how this remarkable lineage continues to serve humanity through the current Dharmadhikari.</p>
+                <div class="cta-buttons">
+                    <a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" class="cta-button primary" data-i18n="current-heggade">Current Heggade</a>
+                    <a href="temple-history.html" class="cta-button secondary" data-i18n="temple-history">Temple History</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="assets/logo.png" alt="Shree Kshetra Dharmasthala Logo" style="height: 40px; width: auto;">
+                        <h3>Shree Kshetra Dharmasthala</h3>
+                    </div>
+                    <p class="footer-text">Dharmasthala, Karnataka 574216, India</p>
+                    <p class="footer-text">Phone: +91 8254 273737</p>
+                    <p class="footer-text">Email: info@dharmasthala.org</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="quick-links">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html" data-i18n="home">Home</a></li>
+                        <li><a href="education.html" data-i18n="social-services">Social Services</a></li>
+                        <li><a href="temple-history.html" data-i18n="about">About</a></li>
+                        <li><a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" data-i18n="dharmadhikari">Dharmadhikari</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="office-timings">Office Timings</h4>
+                    <p class="footer-text">Monday - Sunday: 6:00 AM - 9:00 PM</p>
+                    <p class="footer-text" data-i18n="darshan-timings">Darshan Timings: 6:30 AM - 2:00 PM, 5:00 PM - 9:00 PM</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="connect-with-us">Connect With Us</h4>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/Sri.Kshetra.Dharmasthala.Manjunatha/" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/SKDMTemple" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/sridharmasthala/?hl=en" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/c/srikshetradharmasthalamanjunatha" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Shree Kshetra Dharmasthala. Developed with ❤️ Manvith G K<span data-i18n="all-rights-reserved">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Nav -->
+    <div class="mobile-nav">
+        <a href="index.html" class="mobile-nav-item">
+            <i class="fas fa-home"></i>
+            <span data-i18n="home">Home</span>
+        </a>
+        <a href="education.html" class="mobile-nav-item">
+            <i class="fas fa-hands-helping"></i>
+            <span data-i18n="social-services">Services</span>
+        </a>
+        <a href="temple-history.html" class="mobile-nav-item">
+            <i class="fas fa-info-circle"></i>
+            <span data-i18n="about">About</span>
+        </a>
+        <a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" class="mobile-nav-item">
+            <i class="fas fa-user-tie"></i>
+            <span data-i18n="dharmadhikari">Dharmadhikari</span>
+        </a>
+    </div>
+
+    <script>
+        // Language data for Past Heggades page
+        const languageData = {
+            en: {
+                // Navigation
+                "home": "Home",
+                "social-services": "Social Services",
+                "about": "About",
+                "dharmadhikari": "Dharmadhikari",
+                "education": "Education",
+                "healthcare": "Healthcare",
+                "societal-upliftment": "Societal Upliftment",
+                "self-employment": "Self Employment",
+                "rural-development": "Rural Development",
+                "religious-edification": "Religious Edification",
+                "moral-education-yoga": "Moral Education & Yoga",
+                "cultural-development": "Cultural Development",
+                "gurukul": "Gurukul",
+                "yoga": "Yoga",
+                "temple-history": "Temple History",
+                "shri-dr-d-veerendra-heggade": "Shri Dr. D. Veerendra Heggade",
+                "heggade": "Heggade",
+                "chaturdanas": "Chaturdanas",
+                "past-heggades": "The Past Heggade's",
+                
+                // Hero section
+                "past-heggades-title": "THE PAST HEGGADES",
+                "past-heggades-subtitle": "Eight Centuries of Unbroken Spiritual Leadership",
+                "centuries-tag": "8 CENTURIES",
+                "generations-tag": "21 GENERATIONS",
+                "legacy-tag": "UNBROKEN LEGACY",
+                "dharma-tag": "DHARMA PROPAGATION",
+                "explore-lineage": "Explore the Lineage",
+                
+                // Introduction section
+                "intro-para1": "For over 8 centuries, an unbroken line of 21 generations of Heggades have guided the growth and goals of Dharmasthala. Ever since the Dharma Daivas (guardian angels) asked Shri Barmanna Heggade over 6 centuries ago, to devote his life to the propagation of dharma and use the money offered by the devotees for the development of the society, his successors down the centuries have implicitly obeyed the command.",
+                "intro-para2": "All the descendants of Shri Barmanna Pergade (now known as Heggade) have devoted their lives to the development of the Shree Kshetra, Dharmasthala and have served the society with unflinching dedication.",
+                "intro-para3": "The significant architects of the modern Dharmasthala were the two illustrious predecessors of the present Heggade. Late Shri Manjayya Heggade and Late Shri Ratnavarma Heggade. Their zealous efforts have not only been responsible for putting Dharmasthala on the pilgrim's map prominently but also for enhancing the amenities to make the pilgrims comfortable.",
+                
+                // Legacy section
+                "legacy-title": "An Enduring Legacy",
+                "legacy-subtitle": "Centuries of service and spiritual guidance",
+                "centuries-title": "Eight Centuries",
+                "centuries-desc": "An unbroken spiritual lineage spanning over 800 years, guiding Dharmasthala through changing times while preserving its core values.",
+                "generations-title": "21 Generations",
+                "generations-desc": "From Shri Barmanna Heggade to the present, each generation has carried forward the sacred responsibility with devotion.",
+                "service-title": "Selfless Service",
+                "service-desc": "Each Heggade has devoted their life to Dharma propagation and social development, using temple resources for public welfare.",
+                
+                // Notable Heggades section
+                "notable-title": "Architects of Modern Dharmasthala",
+                "notable-subtitle": "Visionary leaders who transformed Dharmasthala",
+                "notable-para1": "Manjayya Heggade, who was the Heggade for 37 years from 1918 to 1955, has gone down in history as a truly liberated man. It was he who started the Sarva Dharma Sammelana to emphasize the oneness of all religions and propagate religious tolerance.",
+                "notable-para2": "Besides bridging religious differences, this poet, philosopher, artist and educationist also built the causeway across the river Netravathi to make the journey to Dharmasthala easier.",
+                "notable-para3": "Following in his footsteps, Shri Ratnavarma Heggade continued the modernization of Dharmasthala, building better roads, guesthouses, dining halls and choultries, while initiating large-scale welfare activities for the benefit of a larger section of the poor people.",
+                
+                // Timeline section
+                "timeline-title": "The Heggade Lineage",
+                "timeline-subtitle": "Chronological list of all administering Heggades of Dharmasthala",
+                "barmanna-name": "Barmanna Heggade",
+                "barmanna-period": "Founder (12th Century)",
+                "barmanna-desc": "The first Heggade who established the tradition after being commanded by the Dharma Daivas to propagate Dharma.",
+                "manjayya-name": "Manjayya Heggade",
+                "manjayya-period": "1918-1955 (37 years)",
+                "manjayya-desc": "Started Sarva Dharma Sammelana, built the Netravathi causeway, and emphasized religious tolerance.",
+                "ratnavarma-name": "Ratnavarma Heggade",
+                "ratnavarma-period": "1955-1968",
+                "ratnavarma-desc": "Modernized infrastructure with roads, guesthouses, and initiated large-scale welfare activities.",
+                
+                // Heggades list section
+                "complete-list-title": "Complete Lineage of Heggades",
+                "complete-list-subtitle": "All 21 generations of spiritual leaders",
+                "heggade1": "Barmanna Heggade",
+                "generation1": "1st Generation",
+                "heggade2": "Padmayya Heggade",
+                "generation2": "2nd Generation",
+                "heggade3": "Chandayya Heggade",
+                "generation3": "3rd Generation",
+                "heggade4": "Devaraja Heggade",
+                "generation4": "4th Generation",
+                "heggade5": "Manjayya Heggade",
+                "generation5": "5th Generation",
+                "heggade6": "Jinnappa Heggade",
+                "generation6": "6th Generation",
+                "heggade19": "Manjayya Heggade",
+                "generation19": "19th Generation",
+                "heggade20": "Rathnavarma Heggade",
+                "generation20": "20th Generation",
+                "heggade21": "Dr. D. Veerendra Heggade",
+                "generation21": "21st Generation",
+                
+                // CTA section
+                "cta-title": "Continue the Journey",
+                "cta-subtitle": "Discover how this remarkable lineage continues to serve humanity through the current Dharmadhikari.",
+                "current-heggade": "Current Heggade",
+                "temple-history": "Temple History",
+                
+                // Footer
+                "quick-links": "Quick Links",
+                "office-timings": "Office Timings",
+                "connect-with-us": "Connect With Us",
+                "darshan-timings": "Darshan Timings: 6:30 AM - 2:00 PM, 5:00 PM - 9:00 PM",
+                "all-rights-reserved": "All rights reserved."
+            },
+            kn: {
+                // Navigation
+                "home": "ಮುಖಪುಟ",
+                "social-services": "ಸಾಮಾಜಿಕ ಸೇವೆಗಳು",
+                "about": "ಬಗ್ಗೆ",
+                "dharmadhikari": "ಧರ್ಮಾಧಿಕಾರಿ",
+                "education": "ಶಿಕ್ಷಣ",
+                "healthcare": "ಆರೋಗ್ಯಸೇವೆ",
+                "societal-upliftment": "ಸಾಮಾಜಿಕ ಉನ್ನತಿ",
+                "self-employment": "ಸ್ವಯಂ ಉದ್ಯೋಗ",
+                "rural-development": "ಗ್ರಾಮೀಣ ಅಭಿವೃದ್ಧಿ",
+                "religious-edification": "ಧಾರ್ಮಿಕ ಶಿಕ್ಷಣ",
+                "moral-education-yoga": "ನೈತಿಕ ಶಿಕ್ಷಣ ಮತ್ತು ಯೋಗ",
+                "cultural-development": "ಸಾಂಸ್ಕೃತಿಕ ಅಭಿವೃದ್ಧಿ",
+                "gurukul": "ಗುರುಕುಲ",
+                "yoga": "ಯೋಗ",
+                "temple-history": "ಮಂದಿರದ ಇತಿಹಾಸ",
+                "shri-dr-d-veerendra-heggade": "ಶ್ರೀ ಡಾ. ಡಿ. ವೀರೇಂದ್ರ ಹೆಗ್ಗಡೆ",
+                "heggade": "ಹೆಗ್ಗಡೆ",
+                "chaturdanas": "ಚತುರ್ದಾನಗಳು",
+                "past-heggades": "ಹಿಂದಿನ ಹೆಗ್ಗಡೆಯವರು",
+                
+                // Hero section
+                "past-heggades-title": "ಹಿಂದಿನ ಹೆಗ್ಗಡೆಯವರು",
+                "past-heggades-subtitle": "ಅವಿಚ್ಛಿನ್ನ ಆಧ್ಯಾತ್ಮಿಕ ನಾಯಕತ್ವದ ಎಂಟು ಶತಮಾನಗಳು",
+                "centuries-tag": "8 ಶತಮಾನಗಳು",
+                "generations-tag": "21 ತಲೆಮಾರುಗಳು",
+                "legacy-tag": "ಅವಿಚ್ಛಿನ್ನ ಪರಂಪರೆ",
+                "dharma-tag": "ಧರ್ಮ ಪ್ರಚಾರ",
+                "explore-lineage": "ವಂಶವೃಕ್ಷವನ್ನು ಅನ್ವೇಷಿಸಿ",
+                
+                // Introduction section
+                "intro-para1": "8 ಶತಮಾನಗಳಿಗೂ ಹೆಚ್ಚು ಕಾಲ, 21 ತಲೆಮಾರುಗಳ ಅವಿಚ್ಛಿನ್ನ ಹೆಗ್ಗಡೆಯವರ ಪರಂಪರೆ ಧರ್ಮಸ್ಥಳದ ಬೆಳವಣಿಗೆ ಮತ್ತು ಗುರಿಗಳಿಗೆ ಮಾರ್ಗದರ್ಶನ ನೀಡಿದೆ. 6 ಶತಮಾನಗಳ ಹಿಂದೆ ಧರ್ಮ ದೈವಗಳು (ರಕ್ಷಕ ದೇವತೆಗಳು) ಶ್ರೀ ಬರ್ಮಣ್ಣ ಹೆಗ್ಗಡೆ ಅವರನ್ನು ಧರ್ಮ ಪ್ರಚಾರಕ್ಕಾಗಿ ತಮ್ಮ ಜೀವನವನ್ನು ಮುಡಿಪಾಗಿಡಲು ಮತ್ತು ಭಕ್ತರು ನೀಡುವ ಹಣವನ್ನು ಸಮಾಜದ ಅಭಿವೃದ್ಧಿಗಾಗಿ ಬಳಸುವಂತೆ ಕೇಳಿಕೊಂಡಾಗಿನಿಂದ, ಶತಮಾನಗಳಿಂದ ಅವರ ಉತ್ತರಾಧಿಕಾರಿಗಳು ಆಜ್ಞೆಯನ್ನು ಸೂಚ್ಯವಾಗಿ ಪಾಲಿಸಿದ್ದಾರೆ.",
+                "intro-para2": "ಶ್ರೀ ಬರ್ಮಣ್ಣ ಪೆರ್ಗಡೆ (ಈಗ ಹೆಗ್ಗಡೆ ಎಂದು ಕರೆಯಲಾಗುತ್ತದೆ) ಅವರ ಎಲ್ಲಾ ವಂಶಸ್ಥರು ಶ್ರೀ ಕ್ಷೇತ್ರ, ಧರ್ಮಸ್ಥಳದ ಅಭಿವೃದ್ಧಿಗೆ ತಮ್ಮ ಜೀವನವನ್ನು ಮುಡಿಪಾಗಿಟ್ಟಿದ್ದಾರೆ ಮತ್ತು ಸಮಾಜಕ್ಕೆ ಅಚಲ ಸಮರ್ಪಣೆಯೊಂದಿಗೆ ಸೇವೆ ಸಲ್ಲಿಸಿದ್ದಾರೆ.",
+                "intro-para3": "ಆಧುನಿಕ ಧರ್ಮಸ್ಥಳದ ಮಹತ್ವದ ವಾಸ್ತುಶಿಲ್ಪಿಗಳು ಪ್ರಸ್ತುತ ಹೆಗ್ಗಡೆಯವರ ಇಬ್ಬರು ಪ್ರಸಿದ್ಧ ಪೂರ್ವಜರು. ದಿವಂಗತ ಶ್ರೀ ಮಂಜಯ್ಯ ಹೆಗ್ಗಡೆ ಮತ್ತು ದಿವಂಗತ ಶ್ರೀ ರತ್ನವರ್ಮ ಹೆಗ್ಗಡೆ. ಅವರ ಉತ್ಸಾಹಭರಿತ ಪ್ರಯತ್ನಗಳು ಧರ್ಮಸ್ಥಳವನ್ನು ಯಾತ್ರಿಕರ ನಕ್ಷೆಯಲ್ಲಿ ಪ್ರಮುಖವಾಗಿ ಇರಿಸಲು ಮಾತ್ರವಲ್ಲದೆ ಯಾತ್ರಿಕರಿಗೆ ಆರಾಮದಾಯಕವಾಗುವಂತೆ ಸೌಲಭ್ಯಗಳನ್ನು ಹೆಚ್ಚಿಸಲು ಸಹ ಕಾರಣವಾಗಿವೆ.",
+                
+                // Legacy section
+                "legacy-title": "ಕಾಲಜಯಿ ಪರಂಪರೆ",
+                "legacy-subtitle": "ಶತಮಾನಗಳ ಸೇವೆ ಮತ್ತು ಆಧ್ಯಾತ್ಮಿಕ ಮಾರ್ಗದರ್ಶನ",
+                "centuries-title": "ಎಂಟು ಶತಮಾನಗಳು",
+                "centuries-desc": "800 ವರ್ಷಗಳಿಗೂ ಹೆಚ್ಚು ಕಾಲದ ಅವಿಚ್ಛಿನ್ನ ಆಧ್ಯಾತ್ಮಿಕ ವಂಶವೃಕ್ಷ, ಬದಲಾಗುತ್ತಿರುವ ಕಾಲದಲ್ಲಿ ಧರ್ಮಸ್ಥಳಕ್ಕೆ ಮಾರ್ಗದರ್ಶನ ನೀಡುತ್ತದೆ ಮತ್ತು ಅದರ ಮೂಲ ಮೌಲ್ಯಗಳನ್ನು ಸಂರಕ್ಷಿಸುತ್ತದೆ.",
+                "generations-title": "21 ತಲೆಮಾರುಗಳು",
+                "generations-desc": "ಶ್ರೀ ಬರ್ಮಣ್ಣ ಹೆಗ್ಗಡೆಯವರಿಂದ ಪ್ರಸ್ತುತದವರೆಗೆ, ಪ್ರತಿಯೊಂದು ತಲೆಮಾರು ಪವಿತ್ರ ಜವಾಬ್ದಾರಿಯನ್ನು ಭಕ್ತಿಯೊಂದಿಗೆ ಮುಂದುವರಿಸಿದೆ.",
+                "service-title": "ನಿಸ್ವಾರ್ಥ ಸೇವೆ",
+                "service-desc": "ಪ್ರತಿಯೊಬ್ಬ ಹೆಗ್ಗಡೆಯವರು ಧರ್ಮ ಪ್ರಚಾರ ಮತ್ತು ಸಾಮಾಜಿಕ ಅಭಿವೃದ್ಧಿಗಾಗಿ ತಮ್ಮ ಜೀವನವನ್ನು ಮುಡಿಪಾಗಿಟ್ಟಿದ್ದಾರೆ, ಸಾರ್ವಜನಿಕ ಕಲ್ಯಾಣಕ್ಕಾಗಿ ದೇವಾಲಯದ ಸಂಪನ್ಮೂಲಗಳನ್ನು ಬಳಸಿದ್ದಾರೆ.",
+                
+                // Notable Heggades section
+                "notable-title": "ಆಧುನಿಕ ಧರ್ಮಸ್ಥಳದ ವಾಸ್ತುಶಿಲ್ಪಿಗಳು",
+                "notable-subtitle": "ಧರ್ಮಸ್ಥಳವನ್ನು ರೂಪಾಂತರಿಸಿದ ದೂರದೃಷ್ಟಿಯ ನಾಯಕರು",
+                "notable-para1": "1918 ರಿಂದ 1955 ರವರೆಗೆ 37 ವರ್ಷಗಳ ಕಾಲ ಹೆಗ್ಗಡೆಯವರಾಗಿದ್ದ ಮಂಜಯ್ಯ ಹೆಗ್ಗಡೆ ಅವರು ನಿಜವಾದ ವಿಮೋಚಕ ವ್ಯಕ್ತಿಯಾಗಿ ಇತಿಹಾಸದಲ್ಲಿ ದಾಖಲಾಗಿದ್ದಾರೆ. ಎಲ್ಲಾ ಧರ್ಮಗಳ ಏಕತೆಯನ್ನು ಒತ್ತಿಹೇಳಲು ಮತ್ತು ಧಾರ್ಮಿಕ ಸಹಿಷ್ಣುತೆಯನ್ನು ಪ್ರಚಾರ ಮಾಡಲು ಸರ್ವ ಧರ್ಮ ಸಮ್ಮೇಳನವನ್ನು ಪ್ರಾರಂಭಿಸಿದವರು ಅವರೇ.",
+                "notable-para2": "ಧಾರ್ಮಿಕ ಭಿನ್ನತೆಗಳನ್ನು ನಿವಾರಿಸುವುದರ ಜೊತೆಗೆ, ಈ ಕವಿ, ತತ್ವಜ್ಞಾನಿ, ಕಲಾವಿದ ಮತ್ತು ಶಿಕ್ಷಣತಜ್ಞರು ಧರ್ಮಸ್ಥಳಕ್ಕೆ ಪ್ರಯಾಣವನ್ನು ಸುಲಭಗೊಳಿಸಲು ನೇತ್ರಾವತಿ ನದಿಗೆ ಅಡ್ಡಲಾಗಿ ಕಾಸ್‌ವೇಯನ್ನು ನಿರ್ಮಿಸಿದರು.",
+                "notable-para3": "ಅವರ ಹೆಜ್ಜೆಗುರುತುಗಳನ್ನು ಅನುಸರಿಸಿ, ಶ್ರೀ ರತ್ನವರ್ಮ ಹೆಗ್ಗಡೆಯವರು ಉತ್ತಮ ರಸ್ತೆಗಳು, ಅತಿಥಿಗೃಹಗಳು, ಊಟದ ಸಭಾಂಗಣಗಳು ಮತ್ತು ಛತ್ರಗಳನ್ನು ನಿರ್ಮಿಸುವ ಮೂಲಕ ಧರ್ಮಸ್ಥಳದ ಆಧುನೀಕರಣವನ್ನು ಮುಂದುವರೆಸಿದರು, ಬಡ ಜನರ ದೊಡ್ಡ ವರ್ಗದ ಪ್ರಯೋಜನಕ್ಕಾಗಿ ದೊಡ್ಡ ಪ್ರಮಾಣದ ಕಲ್ಯಾಣ ಚಟುವಟಿಕೆಗಳನ್ನು ಪ್ರಾರಂಭಿಸಿದರು.",
+                
+                // Timeline section
+                "timeline-title": "ಹೆಗ್ಗಡೆಯವರ ವಂಶವೃಕ್ಷ",
+                "timeline-subtitle": "ಧರ್ಮಸ್ಥಳದ ಎಲ್ಲಾ ಆಡಳಿತ ಹೆಗ್ಗಡೆಗಳ ಕಾಲಾನುಕ್ರಮದ ಪಟ್ಟಿ",
+                "barmanna-name": "ಬರ್ಮಣ್ಣ ಹೆಗ್ಗಡೆ",
+                "barmanna-period": "ಸ್ಥಾಪಕ (12ನೇ ಶತಮಾನ)",
+                "barmanna-desc": "ಧರ್ಮ ದೈವಗಳಿಂದ ಧರ್ಮವನ್ನು ಪ್ರಚಾರ ಮಾಡಲು ಆಜ್ಞಾಪಿಸಿದ ನಂತರ ಸಂಪ್ರದಾಯವನ್ನು ಸ್ಥಾಪಿಸಿದ ಮೊದಲ ಹೆಗ್ಗಡೆ.",
+                "manjayya-name": "ಮಂಜಯ್ಯ ಹೆಗ್ಗಡೆ",
+                "manjayya-period": "1918-1955 (37 ವರ್ಷಗಳು)",
+                "manjayya-desc": "ಸರ್ವ ಧರ್ಮ ಸಮ್ಮೇಳನವನ್ನು ಪ್ರಾರಂಭಿಸಿದರು, ನೇತ್ರಾವತಿ ಕಾಸ್‌ವೇಯನ್ನು ನಿರ್ಮಿಸಿದರು ಮತ್ತು ಧಾರ್ಮಿಕ ಸಹಿಷ್ಣುತೆಯನ್ನು ಒತ್ತಿಹೇಳಿದರು.",
+                "ratnavarma-name": "ರತ್ನವರ್ಮ ಹೆಗ್ಗಡೆ",
+                "ratnavarma-period": "1955-1968",
+                "ratnavarma-desc": "ರಸ್ತೆಗಳು, ಅತಿಥಿಗೃಹಗಳೊಂದಿಗೆ ಮೂಲಸೌಕರ್ಯವನ್ನು ಆಧುನೀಕರಿಸಿದರು ಮತ್ತು ದೊಡ್ಡ ಪ್ರಮಾಣದ ಕಲ್ಯಾಣ ಚಟುವಟಿಕೆಗಳನ್ನು ಪ್ರಾರಂಭಿಸಿದರು.",
+                
+                // Heggades list section
+                "complete-list-title": "ಹೆಗ್ಗಡೆಯವರ ಸಂಪೂರ್ಣ ವಂಶವೃಕ್ಷ",
+                "complete-list-subtitle": "ಎಲ್ಲಾ 21 ತಲೆಮಾರುಗಳ ಆಧ್ಯಾತ್ಮಿಕ ನಾಯಕರು",
+                "heggade1": "ಬರ್ಮಣ್ಣ ಹೆಗ್ಗಡೆ",
+                "generation1": "1ನೇ ತಲೆಮಾರು",
+                "heggade2": "ಪದ್ಮಯ್ಯ ಹೆಗ್ಗಡೆ",
+                "generation2": "2ನೇ ತಲೆಮಾರು",
+                "heggade3": "ಚಂದಯ್ಯ ಹೆಗ್ಗಡೆ",
+                "generation3": "3ನೇ ತಲೆಮಾರು",
+                "heggade4": "ದೇವರಾಜ ಹೆಗ್ಗಡೆ",
+                "generation4": "4ನೇ ತಲೆಮಾರು",
+                "heggade5": "ಮಂಜಯ್ಯ ಹೆಗ್ಗಡೆ",
+                "generation5": "5ನೇ ತಲೆಮಾರು",
+                "heggade6": "ಜಿನ್ನಪ್ಪ ಹೆಗ್ಗಡೆ",
+                "generation6": "6ನೇ ತಲೆಮಾರು",
+                "heggade19": "ಮಂಜಯ್ಯ ಹೆಗ್ಗಡೆ",
+                "generation19": "19ನೇ ತಲೆಮಾರು",
+                "heggade20": "ರತ್ನವರ್ಮ ಹೆಗ್ಗಡೆ",
+                "generation20": "20ನೇ ತಲೆಮಾರು",
+                "heggade21": "ಡಾ. ಡಿ. ವೀರೇಂದ್ರ ಹೆಗ್ಗಡೆ",
+                "generation21": "21ನೇ ತಲೆಮಾರು",
+                
+                // CTA section
+                "cta-title": "ಪ್ರಯಾಣವನ್ನು ಮುಂದುವರಿಸಿ",
+                "cta-subtitle": "ಈ ಗಮನಾರ್ಹ ವಂಶವೃಕ್ಷವು ಪ್ರಸ್ತುತ ಧರ್ಮಾಧಿಕಾರಿಯ ಮೂಲಕ ಮಾನವಕುಲಕ್ಕೆ ಸೇವೆ ಸಲ್ಲಿಸುವುದನ್ನು ಹೇಗೆ ಮುಂದುವರಿಸುತ್ತಿದೆ ಎಂಬುದನ್ನು ಅನ್ವೇಷಿಸಿ.",
+                "current-heggade": "ಪ್ರಸ್ತುತ ಹೆಗ್ಗಡೆ",
+                "temple-history": "ಮಂದಿರದ ಇತಿಹಾಸ",
+                
+                // Footer
+                "quick-links": "ತ್ವರಿತ ಲಿಂಕ್ಗಳು",
+                "office-timings": "ಕಚೇರಿ ಸಮಯ",
+                "connect-with-us": "ನಮ್ಮೊಂದಿಗೆ ಸಂಪರ್ಕಿಸಿ",
+                "darshan-timings": "ದರ್ಶನ ಸಮಯ: ಬೆಳಗ್ಗೆ 6:30 - ಮಧ್ಯಾಹ್ನ 2:00, ಸಂಜೆ 5:00 - ರಾತ್ರಿ 9:00",
+                "all-rights-reserved": "ಎಲ್ಲ ಹಕ್ಕುಗಳು ಕಾಯ್ದಿರಿಸಲ್ಪಟ್ಟಿದೆ."
+            }
+        };
+
+        // DOM elements
+        const themeToggle = document.getElementById('theme-toggle');
+        const langToggle = document.getElementById('lang-toggle');
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        // Initialize the site
+        function init() {
+            // Set initial theme and language from localStorage or default
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            const savedLang = localStorage.getItem('lang') || 'en';
+            
+            setTheme(savedTheme);
+            setLanguage(savedLang);
+            
+            // Initialize event listeners
+            initEventListeners();
+            
+            // Initialize AOS
+            AOS.init({
+                duration: 1000,
+                once: true,
+                offset: 100
+            });
+        }
+
+        // Initialize event listeners
+        function initEventListeners() {
+            // Theme toggle
+            themeToggle.addEventListener('click', toggleTheme);
+            
+            // Language toggle
+            langToggle.addEventListener('click', toggleLanguage);
+            
+            // Mobile menu toggle
+            hamburger.addEventListener('click', toggleMobileMenu);
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (window.innerWidth <= 768 && 
+                    !e.target.closest('.nav-menu') && 
+                    !e.target.closest('.hamburger') &&
+                    navMenu.classList.contains('active')) {
+                    toggleMobileMenu();
+                }
+            });
+
+            // Mobile dropdown functionality
+            const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+            
+            dropdownToggles.forEach(toggle => {
+                toggle.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 768) {
+                        e.preventDefault();
+                        const dropdown = toggle.closest('.dropdown');
+                        dropdown.classList.toggle('active');
+                    }
+                });
+            });
+        }
+
+        // Theme functions
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            
+            // Update theme toggle icon
+            const icon = themeToggle.querySelector('i');
+            if (theme === 'dark') {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            setTheme(newTheme);
+        }
+
+        // Language functions
+        function setLanguage(lang) {
+            document.documentElement.setAttribute('data-lang', lang);
+            localStorage.setItem('lang', lang);
+            
+            // Update all text elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (languageData[lang] && languageData[lang][key]) {
+                    element.textContent = languageData[lang][key];
+                } else if (languageData['en'][key]) {
+                    // Fallback to English
+                    element.textContent = languageData['en'][key];
+                }
+            });
+        }
+
+        function toggleLanguage() {
+            const currentLang = document.documentElement.getAttribute('data-lang');
+            const newLang = currentLang === 'en' ? 'kn' : 'en';
+            setLanguage(newLang);
+        }
+
+        // Mobile menu functions
+        function toggleMobileMenu() {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        }
+
+        // Initialize the site when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

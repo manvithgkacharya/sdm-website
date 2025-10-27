@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chaturdanas - Shree Kshetra Dharmasthala</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;700&family=Noto+Serif:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <style>
+        /* Additional CSS for Chaturdanas page */
+        .page-hero {
+            position: relative;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('assets/Chatur-dana.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transform: scale(1.1);
+            transition: transform 10s ease;
+        }
+
+        .page-hero:hover .hero-image {
+            transform: scale(1);
+        }
+
+        .page-hero-content {
+            text-align: center;
+            color: white;
+            max-width: 900px;
+            margin: 0 auto;
+            z-index: 2;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+            font-family: 'Noto Serif', serif;
+            line-height: 1.2;
+        }
+
+        .page-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            font-weight: 300;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-tag {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-cta {
+            margin-top: 2rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-arrow {
+            width: 30px;
+            height: 30px;
+            border-right: 2px solid white;
+            border-bottom: 2px solid white;
+            transform: rotate(45deg);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-5px) translateX(-50%);
+            }
+        }
+
+        /* Introduction Section */
+        .intro-section {
+            padding: 5rem 1.5rem;
+            background: var(--bg-secondary);
+        }
+
+        .intro-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .intro-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .intro-image {
+            position: relative;
+        }
+
+        .image-container {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--accent-gold) 0%, transparent 100%);
+            opacity: 0.3;
+            transition: opacity 0.3s ease;
+        }
+
+        .image-container:hover .image-overlay {
+            opacity: 0.1;
+        }
+
+        /* Chaturdanas Grid Section */
+        .chaturdanas-grid-section {
+            padding: 5rem 1.5rem;
+        }
+
+        .chaturdanas-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .chaturdanas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .chaturdana-card {
+            background: var(--bg-glass);
+            padding: 2.5rem 2rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border-top: 4px solid var(--accent-gold);
+            text-align: center;
+            height: 100%;
+        }
+
+        .chaturdana-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .chaturdana-icon {
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .chaturdana-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            font-family: 'Noto Serif', serif;
+        }
+
+        .chaturdana-description {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Detailed Sections */
+        .detail-section {
+            padding: 5rem 1.5rem;
+            background: var(--bg-secondary);
+        }
+
+        .detail-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .detail-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .detail-image {
+            position: relative;
+        }
+
+        /* Impact Section */
+        .impact-section {
+            padding: 5rem 1.5rem;
+        }
+
+        .impact-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .impact-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .impact-card {
+            background: var(--bg-glass);
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+            border-top: 4px solid var(--accent-gold);
+        }
+
+        .impact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .impact-icon {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        .impact-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            font-family: 'Noto Serif', serif;
+        }
+
+        .impact-description {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 1.5rem;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-maroon) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Noto Serif', serif;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button.primary {
+            background: white;
+            color: var(--accent-maroon);
+            border: none;
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta-button.primary:hover {
+            background: var(--bg-glass);
+            color: white;
+        }
+
+        .cta-button.secondary:hover {
+            background: white;
+            color: var(--accent-maroon);
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-family: 'Noto Serif', serif;
+            font-size: 2.5rem;
+            color: var(--text-primary);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-gold);
+        }
+
+        .section-subtitle {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .page-title {
+                font-size: 2.8rem;
+            }
+            
+            .intro-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .detail-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero {
+                height: 70vh;
+                margin-top: 70px;
+            }
+            
+            .page-title {
+                font-size: 2.2rem;
+            }
+            
+            .page-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .hero-tags {
+                gap: 0.5rem;
+            }
+            
+            .hero-tag {
+                padding: 0.4rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .chaturdanas-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .page-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .chaturdana-card {
+                padding: 1.5rem;
+            }
+            
+            .impact-card {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Base styles for the page */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Light theme colors */
+            --bg-primary: #f8f4e9;
+            --bg-secondary: #f1e9d9;
+            --bg-glass: rgba(255, 255, 255, 0.7);
+            --bg-glass-dark: rgba(0, 0, 0, 0.05);
+            --text-primary: #2c1810;
+            --text-secondary: #5a3928;
+            --accent-gold: #b8860b;
+            --accent-maroon: #8b0000;
+            --border-gold: rgba(184, 134, 11, 0.3);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --inner-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+            
+            /* Fonts */
+            --font-heading: 'Noto Serif', serif;
+            --font-body: 'Inter', sans-serif;
+            --font-kannada: 'Noto Sans Kannada', sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1a1208;
+            --bg-secondary: #2a1f10;
+            --bg-glass: rgba(30, 25, 15, 0.7);
+            --bg-glass-dark: rgba(255, 255, 255, 0.05);
+            --text-primary: #f1e9d9;
+            --text-secondary: #d4c8b0;
+            --accent-gold: #daa520;
+            --accent-maroon: #c41e3a;
+            --border-gold: rgba(218, 165, 32, 0.4);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --inner-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-padding {
+            padding: 5rem 1.5rem;
+        }
+
+        /* Glassmorphism effect */
+        .glass-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-gold);
+            border-radius: 10px;
+            box-shadow: var(--shadow), var(--inner-shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15), var(--inner-shadow);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-gold);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+        }
+
+        .nav-logo a {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-primary);
+            text-decoration: none;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--accent-gold);
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle, .lang-toggle {
+            background: var(--bg-glass-dark);
+            border: 1px solid var(--border-gold);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-primary);
+        }
+
+        .theme-toggle:hover, .lang-toggle:hover {
+            background: var(--bg-glass);
+            transform: scale(1.05);
+        }
+
+        .lang-toggle {
+            border-radius: 20px;
+            width: auto;
+            padding: 0 0.75rem;
+            gap: 0.5rem;
+        }
+
+        .lang-kn {
+            display: none;
+        }
+
+        [data-lang="kn"] .lang-en {
+            display: none;
+        }
+
+        [data-lang="kn"] .lang-kn {
+            display: inline;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .bar {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-primary);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Dropdown Styles */
+        .nav-item.dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dropdown-toggle i {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item.dropdown:hover .dropdown-toggle i {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--border-gold);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 0.5rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .nav-item.dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu li {
+            list-style: none;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-menu a:hover {
+            background: var(--bg-glass-dark);
+            color: var(--accent-gold);
+            border-left-color: var(--accent-gold);
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--accent-gold);
+            color: white;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .cta-button:hover {
+            background-color: var(--accent-maroon);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-gold);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 1.5rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .footer-title {
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+            font-family: 'Noto Serif', serif;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent-gold);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-glass-dark);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-gold);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-gold);
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+
+        /* Mobile Nav */
+        .mobile-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border-gold);
+            display: none;
+            justify-content: space-around;
+            padding: 0.5rem 0;
+            z-index: 999;
+        }
+
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            transition: color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .mobile-nav-item.active {
+            color: var(--accent-gold);
+        }
+
+        .mobile-nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Responsive Navigation */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 72px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 72px);
+                background: var(--bg-glass);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+                padding: 2rem;
+                transition: left 0.3s ease;
+                border-right: 1px solid var(--border-gold);
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-list {
+                flex-direction: column;
+                width: 100%;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .nav-controls {
+                margin-top: 2rem;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hamburger.active .bar:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active .bar:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+            
+            .mobile-nav {
+                display: flex;
+            }
+            
+            /* Mobile dropdown styles */
+            .nav-item.dropdown .dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                background: transparent;
+                border: none;
+                box-shadow: none;
+                padding-left: 1.5rem;
+                display: none;
+            }
+            
+            .nav-item.dropdown.active .dropdown-menu {
+                display: block;
+            }
+            
+            .dropdown-toggle i {
+                transform: rotate(0deg);
+            }
+            
+            .nav-item.dropdown.active .dropdown-toggle i {
+                transform: rotate(180deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <img src="assets/logo.png" alt="Shree Kshetra Dharmasthala Logo" style="height: 40px; width: auto;">
+                    <span class="logo-text">Shree Kshetra Dharmasthala</span>
+                </a>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link" data-i18n="home">Home</a></li>
+                    
+                    <!-- Social Services Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a href="education.html" class="nav-link dropdown-toggle" data-i18n="social-services">
+                            Social Services <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="education.html" data-i18n="education">Education</a></li>
+                            <li><a href="healthcare.html" data-i18n="healthcare">Healthcare</a></li>
+                            <li><a href="societal-upliftment.html" data-i18n="societal-upliftment">Societal Upliftment</a></li>
+                            <li><a href="self-employment.html" data-i18n="self-employment">Self Employment</a></li>
+                            <li><a href="rural-development.html" data-i18n="rural-development">Rural Development</a></li>
+                            <li><a href="religious-edification.html" data-i18n="religious-edification">Religious Edification</a></li>
+                            <li><a href="moral-education-yoga.html" data-i18n="moral-education-yoga">Moral Education & Yoga</a></li>
+                            <li><a href="cultural-development.html" data-i18n="cultural-development">Cultural Development</a></li>
+                            <li><a href="gurukul.html" data-i18n="gurukul">Gurukul</a></li>
+                            <li><a href="moral-education-yoga.html" data-i18n="yoga">Yoga</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- About Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a href="temple-history.html" class="nav-link dropdown-toggle" data-i18n="about">
+                            About <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="temple-history.html" data-i18n="temple-history">Temple History</a></li>
+                            <li><a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" data-i18n="shri-dr-d-veerendra-heggade">Shri Dr. D. Veerendra Heggade</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Dharmadhikari Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" class="nav-link dropdown-toggle active" data-i18n="dharmadhikari">
+                            Dharmadhikari <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="heggade.html" data-i18n="heggade">Heggade</a></li>
+                            <li><a href="chaturdanas.html" data-i18n="chaturdanas" class="active">Chaturdanas</a></li>
+                            <li><a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" data-i18n="shri-dr-d-veerendra-heggade">Shri Dr. D. Veerendra Heggade</a></li>
+                            <li><a href="past-heggades.html" data-i18n="past-heggades">The Past Heggade's</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="nav-controls">
+                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="lang-toggle" id="lang-toggle" aria-label="Toggle language">
+                        <span class="lang-en">EN</span>
+                        <span class="lang-kn">ಕನ್ನಡ</span>
+                    </button>
+                </div>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero Section -->
+    <section class="page-hero">
+        <div class="hero-background">
+            <div class="hero-image"></div>
+        </div>
+        <div class="container">
+            <div class="page-hero-content" data-aos="fade-up" data-aos-duration="1000">
+                <h1 class="page-title" data-i18n="chaturdanas-title">CHATURDANAS</h1>
+                <p class="page-subtitle" data-i18n="chaturdanas-subtitle">The Four Pillars of Compassionate Service</p>
+                <div class="hero-tags">
+                    <div class="hero-tag" data-i18n="anna-dana-tag">ANNA DANA</div>
+                    <div class="hero-tag" data-i18n="abhaya-dana-tag">ABHAYA DANA</div>
+                    <div class="hero-tag" data-i18n="aushadha-dana-tag">AUSHADHA DANA</div>
+                    <div class="hero-tag" data-i18n="vidya-dana-tag">VIDYA DANA</div>
+                </div>
+                <div class="hero-cta">
+                    <a href="#chaturdanas-grid" class="cta-button" data-i18n="explore-danas">Explore the Danas</a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="intro-section section-padding">
+        <div class="container">
+            <div class="intro-content">
+                <div class="intro-text" data-aos="fade-right" data-aos-delay="200">
+                    <p data-i18n="intro-para1">The Chaturdanas, or the Four Traditional Charities, form the cornerstone of Dharmasthala's service to humanity. These four pillars of compassionate service have been practiced for centuries, embodying the core values of the Kshetra.</p>
+                    <p data-i18n="intro-para2">Each Dana represents a fundamental human need - nourishment, protection, healing, and knowledge. Through these charitable acts, Dharmasthala has touched millions of lives and continues to serve as a beacon of hope and compassion.</p>
+                    <p data-i18n="intro-para3">Under the visionary leadership of Dr. D. Veerendra Heggade, these traditional practices have been modernized and expanded to reach even more people in need, while preserving their spiritual essence.</p>
+                </div>
+                <div class="intro-image" data-aos="fade-left" data-aos-delay="400">
+                    <div class="image-container">
+                        <img src="assets/Chatur-dana.jpg" alt="Chaturdanas Introduction" style="width: 100%; height: 400px; object-fit: cover;">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chaturdanas Grid Section -->
+    <section id="chaturdanas-grid" class="chaturdanas-grid-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-i18n="danas-title">The Four Danas</h2>
+                <p class="section-subtitle" data-i18n="danas-subtitle">Pillars of service that sustain body, mind and spirit</p>
+            </div>
+            <div class="chaturdanas-grid">
+                <div class="chaturdana-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="chaturdana-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3 class="chaturdana-title" data-i18n="anna-dana-title">Anna Dana</h3>
+                    <p class="chaturdana-description" data-i18n="anna-dana-desc">The gift of nourishment - providing wholesome food to all pilgrims, ensuring no one leaves Dharmasthala hungry.</p>
+                </div>
+                
+                <div class="chaturdana-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="chaturdana-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="chaturdana-title" data-i18n="abhaya-dana-title">Abhaya Dana</h3>
+                    <p class="chaturdana-description" data-i18n="abhaya-dana-desc">The gift of protection - offering solace, justice and relief to those in distress, without discrimination.</p>
+                </div>
+                
+                <div class="chaturdana-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="chaturdana-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3 class="chaturdana-title" data-i18n="aushadha-dana-title">Aushadha Dana</h3>
+                    <p class="chaturdana-description" data-i18n="aushadha-dana-desc">The gift of healing - providing comprehensive medical care through modern and traditional systems.</p>
+                </div>
+                
+                <div class="chaturdana-card" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="chaturdana-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3 class="chaturdana-title" data-i18n="vidya-dana-title">Vidya Dana</h3>
+                    <p class="chaturdana-description" data-i18n="vidya-dana-desc">The gift of knowledge - empowering individuals and communities through quality education and learning.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Anna Dana Section -->
+    <section class="detail-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-i18n="anna-dana-detail-title">Anna Dana</h2>
+                <p class="section-subtitle" data-i18n="anna-dana-detail-subtitle">Nourishing Body and Soul</p>
+            </div>
+            <div class="detail-content">
+                <div class="detail-text" data-aos="fade-right" data-aos-delay="200">
+                    <p data-i18n="anna-dana-para1">As old as the temple is, the tradition of Annadana states that there shall be free food for every pilgrim in the temple. With the number of pilgrims growing every year, Dr. Heggade noticed that the old dining hall was unable to accommodate the number of visitors.</p>
+                    <p data-i18n="anna-dana-para2">In 1986, Dr. Heggade unveiled Annapurna, a bigger and modernized dining hall where lakhs of people are served every day. Delicious wholesome food is prepared and served under the most hygienic of conditions.</p>
+                    <p data-i18n="anna-dana-para3">The kitchen has also been featured on National Geographic channel, lauding its size, cleanliness, sophistication and architecture. This modern facility continues the ancient tradition of feeding all who come to Dharmasthala, regardless of their background or circumstances.</p>
+                </div>
+                <div class="detail-image" data-aos="fade-left" data-aos-delay="400">
+                    <div class="image-container">
+                        <img src="assets/annadana.jpg" alt="Anna Dana" style="width: 100%; height: 400px; object-fit: cover;">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Abhaya Dana Section -->
+    <section class="detail-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-i18n="abhaya-dana-detail-title">Abhaya Dana</h2>
+                <p class="section-subtitle" data-i18n="abhaya-dana-detail-subtitle">Protection and Solace for All</p>
+            </div>
+            <div class="detail-content">
+                <div class="detail-image" data-aos="fade-right" data-aos-delay="200">
+                    <div class="image-container">
+                        <img src="assets/abhaya.jpg" alt="Abhaya Dana" style="width: 100%; height: 400px; object-fit: cover;">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+                <div class="detail-text" data-aos="fade-left" data-aos-delay="400">
+                    <p data-i18n="abhaya-dana-para1">A unique duty of the Heggade involves offering relief to people in need of solace. Every morning and evening, irrespective of caste or creed, people line up to meet the Heggade and share their troubles and sorrow and to seek a solution.</p>
+                    <p data-i18n="abhaya-dana-para2">Thanks to Dr. Heggade's vast experience and insight into the many aspects of life, he not only lends his ears but also offers advice and solutions to these problems. This personal attention to each individual's concerns embodies the true spirit of Abhaya Dana.</p>
+                    <p data-i18n="abhaya-dana-para3">In addition to that, he also leverages his social programmes to provide socio-economic relief to the underprivileged, be in the way of scholarships, medical aid or pensions, extending protection beyond immediate counsel to long-term support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aushadha Dana Section -->
+    <section class="detail-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-i18n="aushadha-dana-detail-title">Aushadha Dana</h2>
+                <p class="section-subtitle" data-i18n="aushadha-dana-detail-subtitle">Healing Through Comprehensive Care</p>
+            </div>
+            <div class="detail-content">
+                <div class="detail-text" data-aos="fade-right" data-aos-delay="200">
+                    <p data-i18n="aushadha-dana-para1">Free medical aid to the needy has been a valued tradition at the temple. Shri Heggade's vision was to have long term plans to eradicate illness and poverty, and educate people on benefits of cleanliness and health care.</p>
+                    <p data-i18n="aushadha-dana-para2">The SDM medical trust was thereafter set up to devise these solutions. Now the trust is spread over along the length of the country with its super specialty hospitals, Dental Hospitals, Ayurveda Hospitals, Naturopathy Hospitals, Eye Hospitals etc.</p>
+                    <p data-i18n="aushadha-dana-para3">This comprehensive healthcare network represents the modern evolution of Aushadha Dana, combining traditional healing systems with advanced medical technology to serve people from all walks of life.</p>
+                </div>
+                <div class="detail-image" data-aos="fade-left" data-aos-delay="400">
+                    <div class="image-container">
+                        <img src="assets/aushad-dana.jpg" alt="Aushadha Dana" style="width: 100%; height: 400px; object-fit: cover;">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vidya Dana Section -->
+    <section class="detail-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-i18n="vidya-dana-detail-title">Vidya Dana</h2>
+                <p class="section-subtitle" data-i18n="vidya-dana-detail-subtitle">Empowering Through Education</p>
+            </div>
+            <div class="detail-content">
+                <div class="detail-image" data-aos="fade-right" data-aos-delay="200">
+                    <div class="image-container">
+                        <img src="assets/sdm-mangalore.jpg" alt="Vidya Dana" style="width: 100%; height: 400px; object-fit: cover;">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+                <div class="detail-text" data-aos="fade-left" data-aos-delay="400">
+                    <p data-i18n="vidya-dana-para1">Shri Manjayya Heggade, the then Dharmadhikari, sowed the seeds of charitable knowledge rendition in and around Dharmasthala, that has now grown into a huge educational trust rending education to millions of aspiring students.</p>
+                    <p data-i18n="vidya-dana-para2">Inspired by the previous Heggade, SDM Educational Society (R), a premier non-profit educational organization was established by Shri Veerendra Heggade, to add the catalytic effect of education to the Kshetra's efforts in the upliftment of society.</p>
+                    <p data-i18n="vidya-dana-para3">Today, under the able guidance of its distinguished president, Dr. D. Veerendra Heggade, SDM educational Society spearheads the activities of more than 50 premier academic and professional institutions spread across Karnataka. Establishments that represent the best of traditional expertise and contemporary excellence form the base for studies in subjects ranging from Medicine, Engineering, Law, Social Sciences, Management, Naturopathy and Ayurveda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-i18n="impact-title">Transformative Impact</h2>
+                <p class="section-subtitle" data-i18n="impact-subtitle">Centuries of service, millions of lives touched</p>
+            </div>
+            <div class="impact-content">
+                <p data-i18n="impact-intro">The Chaturdanas have evolved from traditional practices to comprehensive social service programs that address fundamental human needs while preserving their spiritual significance.</p>
+                
+                <div class="impact-grid">
+                    <div class="impact-card" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="impact-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="impact-title" data-i18n="scale-title">Massive Scale</h3>
+                        <p class="impact-description" data-i18n="scale-desc">Serving lakhs of people daily through Annapurna dining hall and millions annually through various educational and healthcare initiatives.</p>
+                    </div>
+                    
+                    <div class="impact-card" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="impact-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3 class="impact-title" data-i18n="tradition-title">Tradition Modernized</h3>
+                        <p class="impact-description" data-i18n="tradition-desc">Ancient practices reimagined through modern infrastructure while preserving their spiritual essence and compassionate purpose.</p>
+                    </div>
+                    
+                    <div class="impact-card" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="impact-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="impact-title" data-i18n="compassion-title">Compassionate Service</h3>
+                        <p class="impact-description" data-i18n="compassion-desc">Service rendered without discrimination, embodying the true spirit of Dharma through selfless action and genuine care.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="cta-section section-padding">
+        <div class="container">
+            <div class="cta-content" data-aos="zoom-in">
+                <h2 data-i18n="cta-title">Experience Compassion in Action</h2>
+                <p data-i18n="cta-subtitle">Witness how ancient traditions of service continue to transform lives in the modern world.</p>
+                <div class="cta-buttons">
+                    <a href="index.html" class="cta-button primary" data-i18n="visit-dharmasthala">Visit Dharmasthala</a>
+                    <a href="education.html" class="cta-button secondary" data-i18n="learn-more-services">Learn More About Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="assets/logo.png" alt="Shree Kshetra Dharmasthala Logo" style="height: 40px; width: auto;">
+                        <h3>Shree Kshetra Dharmasthala</h3>
+                    </div>
+                    <p class="footer-text">Dharmasthala, Karnataka 574216, India</p>
+                    <p class="footer-text">Phone: +91 8254 273737</p>
+                    <p class="footer-text">Email: info@dharmasthala.org</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="quick-links">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html" data-i18n="home">Home</a></li>
+                        <li><a href="education.html" data-i18n="social-services">Social Services</a></li>
+                        <li><a href="temple-history.html" data-i18n="about">About</a></li>
+                        <li><a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" data-i18n="dharmadhikari">Dharmadhikari</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="office-timings">Office Timings</h4>
+                    <p class="footer-text">Monday - Sunday: 6:00 AM - 9:00 PM</p>
+                    <p class="footer-text" data-i18n="darshan-timings">Darshan Timings: 6:30 AM - 2:00 PM, 5:00 PM - 9:00 PM</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="connect-with-us">Connect With Us</h4>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/Sri.Kshetra.Dharmasthala.Manjunatha/" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/SKDMTemple" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/sridharmasthala/?hl=en" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/c/srikshetradharmasthalamanjunatha" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Shree Kshetra Dharmasthala. Developed with ❤️ Manvith G K<span data-i18n="all-rights-reserved">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Nav -->
+    <div class="mobile-nav">
+        <a href="index.html" class="mobile-nav-item">
+            <i class="fas fa-home"></i>
+            <span data-i18n="home">Home</span>
+        </a>
+        <a href="education.html" class="mobile-nav-item">
+            <i class="fas fa-hands-helping"></i>
+            <span data-i18n="social-services">Services</span>
+        </a>
+        <a href="temple-history.html" class="mobile-nav-item">
+            <i class="fas fa-info-circle"></i>
+            <span data-i18n="about">About</span>
+        </a>
+        <a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" class="mobile-nav-item">
+            <i class="fas fa-user-tie"></i>
+            <span data-i18n="dharmadhikari">Dharmadhikari</span>
+        </a>
+    </div>
+
+    <script>
+        // Language data for Chaturdanas page
+        const languageData = {
+            en: {
+                // Navigation
+                "home": "Home",
+                "social-services": "Social Services",
+                "about": "About",
+                "dharmadhikari": "Dharmadhikari",
+                "education": "Education",
+                "healthcare": "Healthcare",
+                "societal-upliftment": "Societal Upliftment",
+                "self-employment": "Self Employment",
+                "rural-development": "Rural Development",
+                "religious-edification": "Religious Edification",
+                "moral-education-yoga": "Moral Education & Yoga",
+                "cultural-development": "Cultural Development",
+                "gurukul": "Gurukul",
+                "yoga": "Yoga",
+                "temple-history": "Temple History",
+                "shri-dr-d-veerendra-heggade": "Shri Dr. D. Veerendra Heggade",
+                "heggade": "Heggade",
+                "chaturdanas": "Chaturdanas",
+                "past-heggades": "The Past Heggade's",
+                
+                // Hero section
+                "chaturdanas-title": "CHATURDANAS",
+                "chaturdanas-subtitle": "The Four Pillars of Compassionate Service",
+                "anna-dana-tag": "ANNA DANA",
+                "abhaya-dana-tag": "ABHAYA DANA",
+                "aushadha-dana-tag": "AUSHADHA DANA",
+                "vidya-dana-tag": "VIDYA DANA",
+                "explore-danas": "Explore the Danas",
+                
+                // Introduction section
+                "intro-para1": "The Chaturdanas, or the Four Traditional Charities, form the cornerstone of Dharmasthala's service to humanity. These four pillars of compassionate service have been practiced for centuries, embodying the core values of the Kshetra.",
+                "intro-para2": "Each Dana represents a fundamental human need - nourishment, protection, healing, and knowledge. Through these charitable acts, Dharmasthala has touched millions of lives and continues to serve as a beacon of hope and compassion.",
+                "intro-para3": "Under the visionary leadership of Dr. D. Veerendra Heggade, these traditional practices have been modernized and expanded to reach even more people in need, while preserving their spiritual essence.",
+                
+                // Chaturdanas grid section
+                "danas-title": "The Four Danas",
+                "danas-subtitle": "Pillars of service that sustain body, mind and spirit",
+                "anna-dana-title": "Anna Dana",
+                "anna-dana-desc": "The gift of nourishment - providing wholesome food to all pilgrims, ensuring no one leaves Dharmasthala hungry.",
+                "abhaya-dana-title": "Abhaya Dana",
+                "abhaya-dana-desc": "The gift of protection - offering solace, justice and relief to those in distress, without discrimination.",
+                "aushadha-dana-title": "Aushadha Dana",
+                "aushadha-dana-desc": "The gift of healing - providing comprehensive medical care through modern and traditional systems.",
+                "vidya-dana-title": "Vidya Dana",
+                "vidya-dana-desc": "The gift of knowledge - empowering individuals and communities through quality education and learning.",
+                
+                // Anna Dana section
+                "anna-dana-detail-title": "Anna Dana",
+                "anna-dana-detail-subtitle": "Nourishing Body and Soul",
+                "anna-dana-para1": "As old as the temple is, the tradition of Annadana states that there shall be free food for every pilgrim in the temple. With the number of pilgrims growing every year, Dr. Heggade noticed that the old dining hall was unable to accommodate the number of visitors.",
+                "anna-dana-para2": "In 1986, Dr. Heggade unveiled Annapurna, a bigger and modernized dining hall where lakhs of people are served every day. Delicious wholesome food is prepared and served under the most hygienic of conditions.",
+                "anna-dana-para3": "The kitchen has also been featured on National Geographic channel, lauding its size, cleanliness, sophistication and architecture. This modern facility continues the ancient tradition of feeding all who come to Dharmasthala, regardless of their background or circumstances.",
+                
+                // Abhaya Dana section
+                "abhaya-dana-detail-title": "Abhaya Dana",
+                "abhaya-dana-detail-subtitle": "Protection and Solace for All",
+                "abhaya-dana-para1": "A unique duty of the Heggade involves offering relief to people in need of solace. Every morning and evening, irrespective of caste or creed, people line up to meet the Heggade and share their troubles and sorrow and to seek a solution.",
+                "abhaya-dana-para2": "Thanks to Dr. Heggade's vast experience and insight into the many aspects of life, he not only lends his ears but also offers advice and solutions to these problems. This personal attention to each individual's concerns embodies the true spirit of Abhaya Dana.",
+                "abhaya-dana-para3": "In addition to that, he also leverages his social programmes to provide socio-economic relief to the underprivileged, be in the way of scholarships, medical aid or pensions, extending protection beyond immediate counsel to long-term support.",
+                
+                // Aushadha Dana section
+                "aushadha-dana-detail-title": "Aushadha Dana",
+                "aushadha-dana-detail-subtitle": "Healing Through Comprehensive Care",
+                "aushadha-dana-para1": "Free medical aid to the needy has been a valued tradition at the temple. Shri Heggade's vision was to have long term plans to eradicate illness and poverty, and educate people on benefits of cleanliness and health care.",
+                "aushadha-dana-para2": "The SDM medical trust was thereafter set up to devise these solutions. Now the trust is spread over along the length of the country with its super specialty hospitals, Dental Hospitals, Ayurveda Hospitals, Naturopathy Hospitals, Eye Hospitals etc.",
+                "aushadha-dana-para3": "This comprehensive healthcare network represents the modern evolution of Aushadha Dana, combining traditional healing systems with advanced medical technology to serve people from all walks of life.",
+                
+                // Vidya Dana section
+                "vidya-dana-detail-title": "Vidya Dana",
+                "vidya-dana-detail-subtitle": "Empowering Through Education",
+                "vidya-dana-para1": "Shri Manjayya Heggade, the then Dharmadhikari, sowed the seeds of charitable knowledge rendition in and around Dharmasthala, that has now grown into a huge educational trust rending education to millions of aspiring students.",
+                "vidya-dana-para2": "Inspired by the previous Heggade, SDM Educational Society (R), a premier non-profit educational organization was established by Shri Veerendra Heggade, to add the catalytic effect of education to the Kshetra's efforts in the upliftment of society.",
+                "vidya-dana-para3": "Today, under the able guidance of its distinguished president, Dr. D. Veerendra Heggade, SDM educational Society spearheads the activities of more than 50 premier academic and professional institutions spread across Karnataka. Establishments that represent the best of traditional expertise and contemporary excellence form the base for studies in subjects ranging from Medicine, Engineering, Law, Social Sciences, Management, Naturopathy and Ayurveda.",
+                
+                // Impact section
+                "impact-title": "Transformative Impact",
+                "impact-subtitle": "Centuries of service, millions of lives touched",
+                "impact-intro": "The Chaturdanas have evolved from traditional practices to comprehensive social service programs that address fundamental human needs while preserving their spiritual significance.",
+                "scale-title": "Massive Scale",
+                "scale-desc": "Serving lakhs of people daily through Annapurna dining hall and millions annually through various educational and healthcare initiatives.",
+                "tradition-title": "Tradition Modernized",
+                "tradition-desc": "Ancient practices reimagined through modern infrastructure while preserving their spiritual essence and compassionate purpose.",
+                "compassion-title": "Compassionate Service",
+                "compassion-desc": "Service rendered without discrimination, embodying the true spirit of Dharma through selfless action and genuine care.",
+                
+                // CTA section
+                "cta-title": "Experience Compassion in Action",
+                "cta-subtitle": "Witness how ancient traditions of service continue to transform lives in the modern world.",
+                "visit-dharmasthala": "Visit Dharmasthala",
+                "learn-more-services": "Learn More About Services",
+                
+                // Footer
+                "quick-links": "Quick Links",
+                "office-timings": "Office Timings",
+                "connect-with-us": "Connect With Us",
+                "darshan-timings": "Darshan Timings: 6:30 AM - 2:00 PM, 5:00 PM - 9:00 PM",
+                "all-rights-reserved": "All rights reserved."
+            },
+            kn: {
+                // Navigation
+                "home": "ಮುಖಪುಟ",
+                "social-services": "ಸಾಮಾಜಿಕ ಸೇವೆಗಳು",
+                "about": "ಬಗ್ಗೆ",
+                "dharmadhikari": "ಧರ್ಮಾಧಿಕಾರಿ",
+                "education": "ಶಿಕ್ಷಣ",
+                "healthcare": "ಆರೋಗ್ಯಸೇವೆ",
+                "societal-upliftment": "ಸಾಮಾಜಿಕ ಉನ್ನತಿ",
+                "self-employment": "ಸ್ವಯಂ ಉದ್ಯೋಗ",
+                "rural-development": "ಗ್ರಾಮೀಣ ಅಭಿವೃದ್ಧಿ",
+                "religious-edification": "ಧಾರ್ಮಿಕ ಶಿಕ್ಷಣ",
+                "moral-education-yoga": "ನೈತಿಕ ಶಿಕ್ಷಣ ಮತ್ತು ಯೋಗ",
+                "cultural-development": "ಸಾಂಸ್ಕೃತಿಕ ಅಭಿವೃದ್ಧಿ",
+                "gurukul": "ಗುರುಕುಲ",
+                "yoga": "ಯೋಗ",
+                "temple-history": "ಮಂದಿರದ ಇತಿಹಾಸ",
+                "shri-dr-d-veerendra-heggade": "ಶ್ರೀ ಡಾ. ಡಿ. ವೀರೇಂದ್ರ ಹೆಗ್ಗಡೆ",
+                "heggade": "ಹೆಗ್ಗಡೆ",
+                "chaturdanas": "ಚತುರ್ದಾನಗಳು",
+                "past-heggades": "ಹಿಂದಿನ ಹೆಗ್ಗಡೆಯವರು",
+                
+                // Hero section
+                "chaturdanas-title": "ಚತುರ್ದಾನಗಳು",
+                "chaturdanas-subtitle": "ಕರುಣಾಮಯಿ ಸೇವೆಯ ನಾಲ್ಕು ಸ್ತಂಭಗಳು",
+                "anna-dana-tag": "ಅನ್ನದಾನ",
+                "abhaya-dana-tag": "ಅಭಯದಾನ",
+                "aushadha-dana-tag": "ಔಷಧದಾನ",
+                "vidya-dana-tag": "ವಿದ್ಯಾದಾನ",
+                "explore-danas": "ದಾನಗಳನ್ನು ಅನ್ವೇಷಿಸಿ",
+                
+                // Introduction section
+                "intro-para1": "ಚತುರ್ದಾನಗಳು, ಅಥವಾ ನಾಲ್ಕು ಸಾಂಪ್ರದಾಯಿಕ ದಾನಧರ್ಮಗಳು, ಮಾನವಕುಲಕ್ಕೆ ಧರ್ಮಸ್ಥಳದ ಸೇವೆಯ ಮೂಲಕಲ್ಲವನ್ನು ರೂಪಿಸುತ್ತವೆ. ಕರುಣಾಮಯಿ ಸೇವೆಯ ಈ ನಾಲ್ಕು ಸ್ತಂಭಗಳು ಶತಮಾನಗಳಿಂದ ಅಭ್ಯಾಸದಲ್ಲಿವೆ, ಕ್ಷೇತ್ರದ ಮೂಲ ಮೌಲ್ಯಗಳನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತವೆ.",
+                "intro-para2": "ಪ್ರತಿಯೊಂದು ದಾನವು ಮೂಲಭೂತ ಮಾನವ ಅಗತ್ಯವನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತದೆ - ಪೋಷಣೆ, ರಕ್ಷಣೆ, ಗುಣಪಡಿಸುವಿಕೆ ಮತ್ತು ಜ್ಞಾನ. ಈ ದಾನಧರ್ಮಗಳ ಮೂಲಕ, ಧರ್ಮಸ್ಥಳವು ಲಕ್ಷಾಂತರ ಜೀವನಗಳನ್ನು ಮುಟ್ಟಿದೆ ಮತ್ತು ಭರವಸೆ ಮತ್ತು ಕರುಣೆಯ ದೀಪಸ್ತಂಭವಾಗಿ ಸೇವೆ ಸಲ್ಲಿಸುತ್ತಲೇ ಇದೆ.",
+                "intro-para3": "ಡಾ. ಡಿ. ವೀರೇಂದ್ರ ಹೆಗ್ಗಡೆಯವರ ದೂರದೃಷ್ಟಿಯ ನಾಯಕತ್ವದಲ್ಲಿ, ಈ ಸಾಂಪ್ರದಾಯಿಕ ಅಭ್ಯಾಸಗಳನ್ನು ಆಧುನೀಕರಿಸಲಾಗಿದೆ ಮತ್ತು ಅಗತ್ಯವಿರುವ ಇನ್ನಷ್ಟು ಜನರನ್ನು ತಲುಪಲು ವಿಸ್ತರಿಸಲಾಗಿದೆ, ಅವುಗಳ ಆಧ್ಯಾತ್ಮಿಕ ಸಾರವನ್ನು ಸಂರಕ್ಷಿಸುತ್ತದೆ.",
+                
+                // Chaturdanas grid section
+                "danas-title": "ನಾಲ್ಕು ದಾನಗಳು",
+                "danas-subtitle": "ದೇಹ, ಮನಸ್ಸು ಮತ್ತು ಆತ್ಮವನ್ನು ಪೋಷಿಸುವ ಸೇವೆಯ ಸ್ತಂಭಗಳು",
+                "anna-dana-title": "ಅನ್ನದಾನ",
+                "anna-dana-desc": "ಪೋಷಣೆಯ ಕೊಡುಗೆ - ಎಲ್ಲಾ ಯಾತ್ರಿಕರಿಗೂ ಆರೋಗ್ಯಕರ ಆಹಾರವನ್ನು ಒದಗಿಸುವುದು, ಯಾರೂ ಧರ್ಮಸ್ಥಳವನ್ನು ಹಸಿವಿನಿಂದ ಬಿಡದಂತೆ ಖಚಿತಪಡಿಸುವುದು.",
+                "abhaya-dana-title": "ಅಭಯದಾನ",
+                "abhaya-dana-desc": "ರಕ್ಷಣೆಯ ಕೊಡುಗೆ - ತೊಂದರೆಯಲ್ಲಿರುವವರಿಗೆ ಸಾಂತ್ವನ, ನ್ಯಾಯ ಮತ್ತು ಪರಿಹಾರವನ್ನು ನೀಡುವುದು, ಯಾವುದೇ ತಾರತಮ್ಯವಿಲ್ಲದೆ.",
+                "aushadha-dana-title": "ಔಷಧದಾನ",
+                "aushadha-dana-desc": "ಗುಣಪಡಿಸುವಿಕೆಯ ಕೊಡುಗೆ - ಆಧುನಿಕ ಮತ್ತು ಸಾಂಪ್ರದಾಯಿಕ ವ್ಯವಸ್ಥೆಗಳ ಮೂಲಕ ಸಮಗ್ರ ವೈದ್ಯಕೀಯ ಚಿಕಿತ್ಸೆಯನ್ನು ಒದಗಿಸುವುದು.",
+                "vidya-dana-title": "ವಿದ್ಯಾದಾನ",
+                "vidya-dana-desc": "ಜ್ಞಾನದ ಕೊಡುಗೆ - ಗುಣಮಟ್ಟದ ಶಿಕ್ಷಣ ಮತ್ತು ಕಲಿಕೆಯ ಮೂಲಕ ವ್ಯಕ್ತಿಗಳು ಮತ್ತು ಸಮುದಾಯಗಳನ್ನು ಸಶಕ್ತಗೊಳಿಸುವುದು.",
+                
+                // Anna Dana section
+                "anna-dana-detail-title": "ಅನ್ನದಾನ",
+                "anna-dana-detail-subtitle": "ದೇಹ ಮತ್ತು ಆತ್ಮವನ್ನು ಪೋಷಿಸುವುದು",
+                "anna-dana-para1": "ದೇವಾಲಯವು ಎಷ್ಟು ಹಳೆಯದಾಗಿದ್ದರೂ, ಅನ್ನದಾನದ ಸಂಪ್ರದಾಯವು ದೇವಾಲಯದಲ್ಲಿರುವ ಪ್ರತಿಯೊಬ್ಬ ಯಾತ್ರಿಕರಿಗೂ ಉಚಿತ ಆಹಾರವನ್ನು ಒದಗಿಸಬೇಕೆಂದು ಹೇಳುತ್ತದೆ. ಪ್ರತಿ ವರ್ಷ ಯಾತ್ರಿಕರ ಸಂಖ್ಯೆ ಹೆಚ್ಚುತ್ತಿದ್ದಂತೆ, ಹಳೆಯ ಊಟದ ಮಂಟಪವು ಸಂದರ್ಶಕರ ಸಂಖ್ಯೆಯನ್ನು ಸರಿಹೊಂದಿಸಲು ಅಸಮರ್ಥವಾಗಿದೆ ಎಂದು ಡಾ. ಹೆಗ್ಗಡೆ ಗಮನಿಸಿದರು.",
+                "anna-dana-para2": "1986 ರಲ್ಲಿ, ಡಾ. ಹೆಗ್ಗಡೆ ಅವರು ಅನ್ನಪೂರ್ಣ ಎಂಬ ದೊಡ್ಡ ಮತ್ತು ಆಧುನೀಕರಿಸಿದ ಊಟದ ಮಂಟಪವನ್ನು ಉದ್ಘಾಟಿಸಿದರು, ಅಲ್ಲಿ ಪ್ರತಿದಿನ ಲಕ್ಷಾಂತರ ಜನರಿಗೆ ಬಡಿಸಲಾಗುತ್ತದೆ. ಅತ್ಯಂತ ಆರೋಗ್ಯಕರ ಪರಿಸ್ಥಿತಿಗಳಲ್ಲಿ ರುಚಿಕರವಾದ ಆರೋಗ್ಯಕರ ಆಹಾರವನ್ನು ತಯಾರಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಬಡಿಸಲಾಗುತ್ತದೆ.",
+                "anna-dana-para3": "ಅಡುಗೆಮನೆಯನ್ನು ನ್ಯಾಷನಲ್ ಜಿಯಾಗ್ರಫಿಕ್ ಚಾನೆಲ್‌ನಲ್ಲಿ ಸಹ ಪ್ರದರ್ಶಿಸಲಾಗಿದೆ, ಅದರ ಗಾತ್ರ, ಸ್ವಚ್ಛತೆ, ಅತ್ಯಾಧುನಿಕತೆ ಮತ್ತು ವಾಸ್ತುಶಿಲ್ಪವನ್ನು ಶ್ಲಾಘಿಸುತ್ತದೆ. ಈ ಆಧುನಿಕ ಸೌಲಭ್ಯವು ಧರ್ಮಸ್ಥಳಕ್ಕೆ ಬರುವ ಎಲ್ಲರಿಗೂ ಆಹಾರವನ್ನು ನೀಡುವ ಪ್ರಾಚೀನ ಸಂಪ್ರದಾಯವನ್ನು ಮುಂದುವರಿಸುತ್ತದೆ, ಅವರ ಹಿನ್ನೆಲೆ ಅಥವಾ ಪರಿಸ್ಥಿತಿಗಳನ್ನು ಲೆಕ್ಕಿಸದೆ.",
+                
+                // Abhaya Dana section
+                "abhaya-dana-detail-title": "ಅಭಯದಾನ",
+                "abhaya-dana-detail-subtitle": "ಎಲ್ಲರಿಗೂ ರಕ್ಷಣೆ ಮತ್ತು ಸಾಂತ್ವನ",
+                "abhaya-dana-para1": "ಹೆಗ್ಗಡೆಯವರ ವಿಶಿಷ್ಟ ಕರ್ತವ್ಯವೆಂದರೆ ಸಾಂತ್ವನದ ಅಗತ್ಯವಿರುವ ಜನರಿಗೆ ಪರಿಹಾರವನ್ನು ನೀಡುವುದು. ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ ಮತ್ತು ಸಂಜೆ, ಜಾತಿ ಅಥವಾ ಧರ್ಮವನ್ನು ಲೆಕ್ಕಿಸದೆ, ಜನರು ಹೆಗ್ಗಡೆಯವರನ್ನು ಭೇಟಿ ಮಾಡಲು ಮತ್ತು ತಮ್ಮ ತೊಂದರೆಗಳು ಮತ್ತು ದುಃಖವನ್ನು ಹಂಚಿಕೊಳ್ಳಲು ಮತ್ತು ಪರಿಹಾರವನ್ನು ಪಡೆಯಲು ಸಾಲುಗಟ್ಟಿ ನಿಲ್ಲುತ್ತಾರೆ.",
+                "abhaya-dana-para2": "ಡಾ. ಹೆಗ್ಗಡೆ ಅವರ ಅಪಾರ ಅನುಭವ ಮತ್ತು ಜೀವನದ ಹಲವು ಅಂಶಗಳ ಬಗ್ಗೆ ಅವರ ಒಳನೋಟಕ್ಕೆ ಧನ್ಯವಾದಗಳು, ಅವರು ತಮ್ಮ ಕಿವಿಗಳನ್ನು ನೀಡುವುದಲ್ಲದೆ, ಈ ಸಮಸ್ಯೆಗಳಿಗೆ ಸಲಹೆ ಮತ್ತು ಪರಿಹಾರಗಳನ್ನು ಸಹ ನೀಡುತ್ತಾರೆ. ಪ್ರತಿಯೊಬ್ಬ ವ್ಯಕ್ತಿಯ ಕಾಳಜಿಗಳಿಗೆ ಈ ವೈಯಕ್ತಿಕ ಗಮನವು ಅಭಯದಾನದ ನಿಜವಾದ ಭಾವವನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತದೆ.",
+                "abhaya-dana-para3": "ಇದರ ಜೊತೆಗೆ, ಅವರು ತಮ್ಮ ಸಾಮಾಜಿಕ ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ಬಳಸಿಕೊಂಡು ದೀನದಲಿತರಿಗೆ ಸಾಮಾಜಿಕ-ಆರ್ಥಿಕ ಪರಿಹಾರವನ್ನು ಒದಗಿಸುತ್ತಾರೆ, ವಿದ್ಯಾರ್ಥಿವೇತನಗಳು, ವೈದ್ಯಕೀಯ ನೆರವು ಅಥವಾ ಪಿಂಚಣಿಗಳ ರೂಪದಲ್ಲಿರುತ್ತಾರೆ, ತಕ್ಷಣದ ಸಲಹೆಯನ್ನು ಮೀರಿ ದೀರ್ಘಕಾಲೀನ ಬೆಂಬಲಕ್ಕೆ ರಕ್ಷಣೆಯನ್ನು ವಿಸ್ತರಿಸುತ್ತಾರೆ.",
+                
+                // Aushadha Dana section
+                "aushadha-dana-detail-title": "ಔಷಧದಾನ",
+                "aushadha-dana-detail-subtitle": "ಸಮಗ್ರ ಕಾಳಜಿಯ ಮೂಲಕ ಗುಣಪಡಿಸುವುದು",
+                "aushadha-dana-para1": "ಅಗತ್ಯವಿರುವವರಿಗೆ ಉಚಿತ ವೈದ್ಯಕೀಯ ನೆರವು ದೇವಾಲಯದಲ್ಲಿ ಒಂದು ಮೌಲ್ಯಯುತ ಸಂಪ್ರದಾಯವಾಗಿದೆ. ಅನಾರೋಗ್ಯ ಮತ್ತು ಬಡತನವನ್ನು ನಿರ್ಮೂಲನೆ ಮಾಡಲು ದೀರ್ಘಾವಧಿಯ ಯೋಜನೆಗಳನ್ನು ಹೊಂದಿರುವುದು ಮತ್ತು ಸ್ವಚ್ಛತೆ ಮತ್ತು ಆರೋಗ್ಯ ರಕ್ಷಣೆಯ ಪ್ರಯೋಜನಗಳ ಬಗ್ಗೆ ಜನರಿಗೆ ಶಿಕ್ಷಣ ನೀಡುವುದು ಶ್ರೀ ಹೆಗ್ಗಡೆ ಅವರ ದೃಷ್ಟಿಕೋನವಾಗಿತ್ತು.",
+                "aushadha-dana-para2": "ಈ ಪರಿಹಾರಗಳನ್ನು ರೂಪಿಸಲು SDM ವೈದ್ಯಕೀಯ ಟ್ರಸ್ಟ್ ಅನ್ನು ನಂತರ ಸ್ಥಾಪಿಸಲಾಯಿತು. ಈಗ ಟ್ರಸ್ಟ್ ತನ್ನ ಸೂಪರ್ ಸ್ಪೆಷಾಲಿಟಿ ಆಸ್ಪತ್ರೆಗಳು, ದಂತ ಆಸ್ಪತ್ರೆಗಳು, ಆಯುರ್ವೇದ ಆಸ್ಪತ್ರೆಗಳು, ಪ್ರಕೃತಿ ಚಿಕಿತ್ಸೆ ಆಸ್ಪತ್ರೆಗಳು, ಕಣ್ಣಿನ ಆಸ್ಪತ್ರೆಗಳು ಇತ್ಯಾದಿಗಳೊಂದಿಗೆ ದೇಶಾದ್ಯಂತ ಹರಡಿದೆ.",
+                "aushadha-dana-para3": "ಈ ಸಮಗ್ರ ಆರೋಗ್ಯರಕ್ಷಣಾ ಜಾಲವು ಔಷಧದಾನದ ಆಧುನಿಕ ವಿಕಾಸವನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತದೆ, ಸಾಂಪ್ರದಾಯಿಕ ಗುಣಪಡಿಸುವ ವ್ಯವಸ್ಥೆಗಳನ್ನು ಸುಧಾರಿತ ವೈದ್ಯಕೀಯ ತಂತ್ರಜ್ಞಾನದೊಂದಿಗೆ ಸಂಯೋಜಿಸುತ್ತದೆ, ಎಲ್ಲಾ ವರ್ಗದ ಜನರಿಗೆ ಸೇವೆ ಸಲ್ಲಿಸುತ್ತದೆ.",
+                
+                // Vidya Dana section
+                "vidya-dana-detail-title": "ವಿದ್ಯಾದಾನ",
+                "vidya-dana-detail-subtitle": "ಶಿಕ್ಷಣದ ಮೂಲಕ ಸಶಕ್ತಗೊಳಿಸುವುದು",
+                "vidya-dana-para1": "ಆಗ ಧರ್ಮಾಧಿಕಾರಿಯಾಗಿದ್ದ ಶ್ರೀ ಮಂಜಯ್ಯ ಹೆಗ್ಗಡೆ ಅವರು ಧರ್ಮಸ್ಥಳ ಮತ್ತು ಸುತ್ತಮುತ್ತಲಿನ ಪ್ರದೇಶಗಳಲ್ಲಿ ದತ್ತಿ ಜ್ಞಾನ ಪ್ರಸರಣದ ಬೀಜಗಳನ್ನು ಬಿತ್ತಿದರು, ಅದು ಈಗ ಲಕ್ಷಾಂತರ ಮಹತ್ವಾಕಾಂಕ್ಷಿ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಶಿಕ್ಷಣವನ್ನು ನೀಡುವ ಬೃಹತ್ ಶೈಕ್ಷಣಿಕ ಟ್ರಸ್ಟ್ ಆಗಿ ಬೆಳೆದಿದೆ.",
+                "vidya-dana-para2": "ಹಿಂದಿನ ಹೆಗ್ಗಡೆಯವರಿಂದ ಪ್ರೇರಿತರಾಗಿ, ಶ್ರೀ ವೀರೇಂದ್ರ ಹೆಗ್ಗಡೆಯವರು ಎಸ್‌ಡಿಎಂ ಎಜುಕೇಶನಲ್ ಸೊಸೈಟಿ (ರಿ) ಅನ್ನು ಸ್ಥಾಪಿಸಿದರು, ಇದು ಸಮಾಜದ ಉನ್ನತಿಗಾಗಿ ಕ್ಷೇತ್ರದ ಪ್ರಯತ್ನಗಳಿಗೆ ಶಿಕ್ಷಣದ ವೇಗವರ್ಧಕ ಪರಿಣಾಮವನ್ನು ಸೇರಿಸಲು.",
+                "vidya-dana-para3": "ಇಂದು, ಅದರ ಗೌರವಾನ್ವಿತ ಅಧ್ಯಕ್ಷ ಡಾ. ಡಿ. ವೀರೇಂದ್ರ ಹೆಗ್ಗಡೆಯವರ ಸಮರ್ಥ ಮಾರ್ಗದರ್ಶನದಲ್ಲಿ, ಎಸ್‌ಡಿಎಂ ಎಜುಕೇಶನಲ್ ಸೊಸೈಟಿ ಕರ್ನಾಟಕದಾದ್ಯಂತ ಹರಡಿರುವ 50 ಕ್ಕೂ ಹೆಚ್ಚು ಪ್ರಮುಖ ಶೈಕ್ಷಣಿಕ ಮತ್ತು ವೃತ್ತಿಪರ ಸಂಸ್ಥೆಗಳ ಚಟುವಟಿಕೆಗಳನ್ನು ಮುನ್ನಡೆಸುತ್ತಿದೆ. ಸಾಂಪ್ರದಾಯಿಕ ಪರಿಣತಿ ಮತ್ತು ಸಮಕಾಲೀನ ಶ್ರೇಷ್ಠತೆಯನ್ನು ಪ್ರತಿನಿಧಿಸುವ ಸಂಸ್ಥೆಗಳು ವೈದ್ಯಕೀಯ, ಎಂಜಿನಿಯರಿಂಗ್, ಕಾನೂನು, ಸಮಾಜ ವಿಜ್ಞಾನ, ನಿರ್ವಹಣೆ, ಪ್ರಕೃತಿ ಚಿಕಿತ್ಸೆ ಮತ್ತು ಆಯುರ್ವೇದದಿಂದ ಹಿಡಿದು ವಿಷಯಗಳಲ್ಲಿ ಅಧ್ಯಯನಕ್ಕೆ ಆಧಾರವಾಗಿವೆ.",
+                
+                // Impact section
+                "impact-title": "ರೂಪಾಂತರಿಕ ಪರಿಣಾಮ",
+                "impact-subtitle": "ಶತಮಾನಗಳ ಸೇವೆ, ಲಕ್ಷಾಂತರ ಜೀವನಗಳನ್ನು ಮುಟ್ಟಿದೆ",
+                "impact-intro": "ಚತುರ್ದಾನಗಳು ಸಾಂಪ್ರದಾಯಿಕ ಅಭ್ಯಾಸಗಳಿಂದ ಸಮಗ್ರ ಸಾಮಾಜಿಕ ಸೇವಾ ಕಾರ್ಯಕ್ರಮಗಳಾಗಿ ವಿಕಸನಗೊಂಡಿವೆ, ಅವು ಮೂಲಭೂತ ಮಾನವ ಅಗತ್ಯಗಳನ್ನು ಪರಿಹರಿಸುತ್ತವೆ ಮತ್ತು ಅವುಗಳ ಆಧ್ಯಾತ್ಮಿಕ ಮಹತ್ವವನ್ನು ಸಂರಕ್ಷಿಸುತ್ತವೆ.",
+                "scale-title": "ಬೃಹತ್ ಪ್ರಮಾಣ",
+                "scale-desc": "ಅನ್ನಪೂರ್ಣ ಊಟದ ಮಂಟಪದ ಮೂಲಕ ಪ್ರತಿದಿನ ಲಕ್ಷಾಂತರ ಜನರಿಗೆ ಮತ್ತು ವಿವಿಧ ಶೈಕ್ಷಣಿಕ ಮತ್ತು ಆರೋಗ್ಯರಕ್ಷಣಾ ಉಪಕ್ರಮಗಳ ಮೂಲಕ ವಾರ್ಷಿಕವಾಗಿ ಮಿಲಿಯನಗಟ್ಟಲೆ ಜನರಿಗೆ ಸೇವೆ ಸಲ್ಲಿಸುವುದು.",
+                "tradition-title": "ಸಂಪ್ರದಾಯವನ್ನು ಆಧುನೀಕರಿಸಲಾಗಿದೆ",
+                "tradition-desc": "ಆಧುನಿಕ ಮೂಲಸೌಕರ್ಯದ ಮೂಲಕ ಮರುಕಲ್ಪಿಸಲಾದ ಪ್ರಾಚೀನ ಅಭ್ಯಾಸಗಳು ಅವುಗಳ ಆಧ್ಯಾತ್ಮಿಕ ಸಾರ ಮತ್ತು ಕರುಣಾಮಯಿ ಉದ್ದೇಶವನ್ನು ಸಂರಕ್ಷಿಸುತ್ತವೆ.",
+                "compassion-title": "ಕರುಣಾಮಯಿ ಸೇವೆ",
+                "compassion-desc": "ಯಾವುದೇ ತಾರತಮ್ಯವಿಲ್ಲದೆ ನೀಡಲಾದ ಸೇವೆ, ನಿಸ್ವಾರ್ಥ ಕ್ರಿಯೆ ಮತ್ತು ನಿಜವಾದ ಕಾಳಜಿಯ ಮೂಲಕ ಧರ್ಮದ ನಿಜವಾದ ಭಾವವನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತದೆ.",
+                
+                // CTA section
+                "cta-title": "ಕ್ರಿಯೆಯಲ್ಲಿ ಕರುಣೆಯನ್ನು ಅನುಭವಿಸಿ",
+                "cta-subtitle": "ಸೇವೆಯ ಪ್ರಾಚೀನ ಸಂಪ್ರದಾಯಗಳು ಆಧುನಿಕ ಜಗತ್ತಿನಲ್ಲಿ ಜೀವನಗಳನ್ನು ಹೇಗೆ ರೂಪಾಂತರಿಸುತ್ತಲೇ ಇವೆ ಎಂಬುದನ್ನು ವೀಕ್ಷಿಸಿ.",
+                "visit-dharmasthala": "ಧರ್ಮಸ್ಥಳಕ್ಕೆ ಭೇಟಿ ನೀಡಿ",
+                "learn-more-services": "ಸೇವೆಗಳ ಬಗ್ಗೆ ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ",
+                
+                // Footer
+                "quick-links": "ತ್ವರಿತ ಲಿಂಕ್ಗಳು",
+                "office-timings": "ಕಚೇರಿ ಸಮಯ",
+                "connect-with-us": "ನಮ್ಮೊಂದಿಗೆ ಸಂಪರ್ಕಿಸಿ",
+                "darshan-timings": "ದರ್ಶನ ಸಮಯ: ಬೆಳಗ್ಗೆ 6:30 - ಮಧ್ಯಾಹ್ನ 2:00, ಸಂಜೆ 5:00 - ರಾತ್ರಿ 9:00",
+                "all-rights-reserved": "ಎಲ್ಲ ಹಕ್ಕುಗಳು ಕಾಯ್ದಿರಿಸಲ್ಪಟ್ಟಿದೆ."
+            }
+        };
+
+        // DOM elements
+        const themeToggle = document.getElementById('theme-toggle');
+        const langToggle = document.getElementById('lang-toggle');
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        // Initialize the site
+        function init() {
+            // Set initial theme and language from localStorage or default
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            const savedLang = localStorage.getItem('lang') || 'en';
+            
+            setTheme(savedTheme);
+            setLanguage(savedLang);
+            
+            // Initialize event listeners
+            initEventListeners();
+            
+            // Initialize AOS
+            AOS.init({
+                duration: 1000,
+                once: true,
+                offset: 100
+            });
+        }
+
+        // Initialize event listeners
+        function initEventListeners() {
+            // Theme toggle
+            themeToggle.addEventListener('click', toggleTheme);
+            
+            // Language toggle
+            langToggle.addEventListener('click', toggleLanguage);
+            
+            // Mobile menu toggle
+            hamburger.addEventListener('click', toggleMobileMenu);
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (window.innerWidth <= 768 && 
+                    !e.target.closest('.nav-menu') && 
+                    !e.target.closest('.hamburger') &&
+                    navMenu.classList.contains('active')) {
+                    toggleMobileMenu();
+                }
+            });
+
+            // Mobile dropdown functionality
+            const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+            
+            dropdownToggles.forEach(toggle => {
+                toggle.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 768) {
+                        e.preventDefault();
+                        const dropdown = toggle.closest('.dropdown');
+                        dropdown.classList.toggle('active');
+                    }
+                });
+            });
+        }
+
+        // Theme functions
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            
+            // Update theme toggle icon
+            const icon = themeToggle.querySelector('i');
+            if (theme === 'dark') {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            setTheme(newTheme);
+        }
+
+        // Language functions
+        function setLanguage(lang) {
+            document.documentElement.setAttribute('data-lang', lang);
+            localStorage.setItem('lang', lang);
+            
+            // Update all text elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (languageData[lang] && languageData[lang][key]) {
+                    element.textContent = languageData[lang][key];
+                } else if (languageData['en'][key]) {
+                    // Fallback to English
+                    element.textContent = languageData['en'][key];
+                }
+            });
+        }
+
+        function toggleLanguage() {
+            const currentLang = document.documentElement.getAttribute('data-lang');
+            const newLang = currentLang === 'en' ? 'kn' : 'en';
+            setLanguage(newLang);
+        }
+
+        // Mobile menu functions
+        function toggleMobileMenu() {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        }
+
+        // Initialize the site when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

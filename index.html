@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shree Kshetra Dharmasthala - Schemes for Youth</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;700&family=Noto+Serif:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <img src="assets/logo.png" alt="Shree Kshetra Dharmasthala Logo">
+                    <span class="logo-text">Shree Kshetra Dharmasthala</span>
+                </a>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link active" data-i18n="home">Home</a></li>
+                    
+                    <!-- Social Services Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a href="education.html" class="nav-link dropdown-toggle" data-i18n="social-services">
+                            Social Services <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="education.html" data-i18n="education">Education</a></li>
+                            <li><a href="healthcare.html" data-i18n="healthcare">Healthcare</a></li>
+                            <li><a href="societal-upliftment.html" data-i18n="societal-upliftment">Societal Upliftment</a></li>
+                            <li><a href="self-employment.html" data-i18n="self-employment">Self Employment</a></li>
+                            <li><a href="rural-development.html" data-i18n="rural-development">Rural Development</a></li>
+                            <li><a href="religious-edification.html" data-i18n="religious-edification">Religious Edification</a></li>
+                            <li><a href="moral-education-yoga.html" data-i18n="moral-education-yoga">Moral Education & Yoga</a></li>
+                            <li><a href="cultural-development.html" data-i18n="cultural-development">Cultural Development</a></li>
+                            <li><a href="gurukul.html" data-i18n="gurukul">Gurukul</a></li>
+                            <li><a href="moral-education-yoga.html" data-i18n="yoga">Yoga</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- About Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a href="temple-history.html" class="nav-link dropdown-toggle" data-i18n="about">
+                            About <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="temple-history.html" data-i18n="temple-history">Temple History</a></li>
+                            <li><a href="shri-dr-d-veerendra-heggade-dharmadhikari.html " data-i18n="shri-dr-d-veerendra-heggade">Shri Dr. D. Veerendra Heggade</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Dharmadhikari Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" class="nav-link dropdown-toggle" data-i18n="dharmadhikari">
+                            Dharmadhikari <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="heggade.html" data-i18n="heggade">Heggade</a></li>
+                            <li><a href="chaturdanas.html" data-i18n="chaturdanas">Chaturdanas</a></li>
+                            <li><a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" data-i18n="shri-dr-d-veerendra-heggade">Shri Dr. D. Veerendra Heggade</a></li>
+                            <li><a href="past-heggades.html" data-i18n="past-heggades">The Past Heggade's</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="nav-controls">
+                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="lang-toggle" id="lang-toggle" aria-label="Toggle language">
+                        <span class="lang-en">EN</span>
+                        <span class="lang-kn">ಕನ್ನಡ</span>
+                    </button>
+                </div>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Carousel -->
+    <section class="hero">
+        <div class="carousel" id="carousel">
+            <div class="carousel-track">
+                <div class="carousel-slide active">
+                    <div class="slide-image" style="background-image: url('assets/hero1.jpg');"></div>
+                    <div class="slide-content">
+                        <h1 class="slide-title" data-i18n="empowering-youth">Empowering Youth Through Education</h1>
+                        <p class="slide-text" data-i18n="youth-description">Providing opportunities for growth and development through Vidya Dana</p>
+                        <a href="#schemes" class="cta-button" data-i18n="explore-schemes">Explore Schemes</a>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="slide-image" style="background-image: url('assets/ruraldevhero2.jpg');"></div>
+                    <div class="slide-content">
+                        <h1 class="slide-title" data-i18n="rural-development">Rural Development Initiatives</h1>
+                        <p class="slide-text" data-i18n="rural-description">Transforming communities through sustainable programs</p>
+                        <a href="#schemes" class="cta-button" data-i18n="explore-schemes">Explore Schemes</a>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="slide-image" style="background-image: url('assets/healthcarehero3.jpg');"></div>
+                    <div class="slide-content">
+                        <h1 class="slide-title" data-i18n="healthcare">Healthcare for All</h1>
+                        <p class="slide-text" data-i18n="healthcare-description">Ensuring wellness through Aushad Dana and medical camps</p>
+                        <a href="#schemes" class="cta-button" data-i18n="explore-schemes">Explore Schemes</a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-controls">
+                <button class="carousel-prev" id="carousel-prev" aria-label="Previous slide">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-next" id="carousel-next" aria-label="Next slide">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            <div class="carousel-indicators">
+                <button class="indicator active" data-slide="0" aria-label="Go to slide 1"></button>
+                <button class="indicator" data-slide="1" aria-label="Go to slide 2"></button>
+                <button class="indicator" data-slide="2" aria-label="Go to slide 3"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="intro-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="about-schemes">About Our Schemes for Youth</h2>
+                <p class="section-subtitle" data-i18n="schemes-subtitle">Empowering the next generation through education, employment, and rural opportunities</p>
+            </div>
+            <div class="intro-grid">
+                <div class="intro-card glass-card">
+                    <div class="card-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="card-title" data-i18n="education">Education</h3>
+                    <p class="card-text" data-i18n="education-description">Scholarships, educational support, and skill development programs to help youth achieve academic excellence.</p>
+                </div>
+                <div class="intro-card glass-card">
+                    <div class="card-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3 class="card-title" data-i18n="employment">Employment</h3>
+                    <p class="card-text" data-i18n="employment-description">Vocational training, self-employment initiatives, and job placement assistance for sustainable livelihoods.</p>
+                </div>
+                <div class="intro-card glass-card">
+                    <div class="card-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3 class="card-title" data-i18n="rural-opportunities">Rural Opportunities</h3>
+                    <p class="card-text" data-i18n="rural-opportunities-description">Agriculture support, rural entrepreneurship, and community development programs for holistic growth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="schemes" class="programs-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="featured-programs">Featured Programs</h2>
+                <p class="section-subtitle" data-i18n="programs-subtitle">Our key initiatives for youth empowerment and community development</p>
+            </div>
+            <div class="programs-grid">
+                <div class="program-card glass-card">
+                    <div class="program-image">
+                        <img src="assets/Vidyadanahero1.jpg" alt="Vidya Dana - Education Support Program" loading="lazy">
+                    </div>
+                    <div class="program-content">
+                        <h3 class="program-title" data-i18n="vidya-dana">Vidya Dana</h3>
+                        <p class="program-description" data-i18n="vidya-dana-description">Comprehensive educational support including scholarships, book banks, and digital learning initiatives.</p>
+                        <button class="program-button" data-program="vidya-dana" data-i18n="learn-more">Learn More</button>
+                    </div>
+                </div>
+                <div class="program-card glass-card">
+                    <div class="program-image">
+                        <img src="assets/annadana.jpg" alt="Anna Dana - Food Distribution Program" loading="lazy">
+                    </div>
+                    <div class="program-content">
+                        <h3 class="program-title" data-i18n="anna-dana">Anna Dana</h3>
+                        <p class="program-description" data-i18n="anna-dana-description">Providing nutritious meals to students and underprivileged communities to support health and education.</p>
+                        <button class="program-button" data-program="anna-dana" data-i18n="learn-more">Learn More</button>
+                    </div>
+                </div>
+                <div class="program-card glass-card">
+                    <div class="program-image">
+                        <img src="assets/aushad-dana.jpg" alt="Aushad Dana - Healthcare Program" loading="lazy">
+                    </div>
+                    <div class="program-content">
+                        <h3 class="program-title" data-i18n="aushad-dana">Aushad Dana</h3>
+                        <p class="program-description" data-i18n="aushad-dana-description">Free medical camps, medicine distribution, and healthcare awareness programs for all.</p>
+                        <button class="program-button" data-program="aushad-dana" data-i18n="learn-more">Learn More</button>
+                    </div>
+                </div>
+                <div class="program-card glass-card">
+                    <div class="program-image">
+                        <img src="assets/skdrdp.jpg" alt="SKDRDP Rural Development Program" loading="lazy">
+                    </div>
+                    <div class="program-content">
+                        <h3 class="program-title" data-i18n="skdrdp-programs">SKDRDP Programs</h3>
+                        <p class="program-description" data-i18n="skdrdp-description">Comprehensive rural development initiatives including agriculture, women empowerment, and microfinance.</p>
+                        <button class="program-button" data-program="skdrdp" data-i18n="learn-more">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="our-impact">Our Impact</h2>
+                <p class="section-subtitle" data-i18n="impact-subtitle">Transforming lives through dedicated service and community initiatives</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="50000+">0 +</div>
+                    <div class="stat-label" data-i18n="students-supported">Students Supported</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="1000+">0 +</div>
+                    <div class="stat-label" data-i18n="villages-reached">Villages Reached</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="25000+">0 +</div>
+                    <div class="stat-label" data-i18n="medical-camps">Medical Camps</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="75000+">0 +</div>
+                    <div class="stat-label" data-i18n="families-benefited">Families Benefited</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="our-journey">Our Journey</h2>
+                <p class="section-subtitle" data-i18n="journey-subtitle">Milestones in serving the community and empowering youth</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content glass-card">
+                        <div class="timeline-year">1966</div>
+                        <h3 class="timeline-title" data-i18n="establishment-educational-trust">Establishment of Educational Trust</h3>
+                        <p class="timeline-description" data-i18n="establishment-description">Formal initiation of educational support programs for underprivileged students.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content glass-card">
+                        <div class="timeline-year">1986</div>
+                        <h3 class="timeline-title" data-i18n="anna-dana-launch">Anna Dana Program Launch</h3>
+                        <p class="timeline-description" data-i18n="anna-dana-launch-description">Beginning of the food distribution program to support students and communities.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content glass-card">
+                        <div class="timeline-year">1982</div>
+                        <h3 class="timeline-title" data-i18n="skdrdp-foundation">SKDRDP Foundation</h3>
+                        <p class="timeline-description" data-i18n="skdrdp-foundation-description">Establishment of Shri Kshetra Dharmasthala Rural Development Project for holistic rural upliftment.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content glass-card">
+                        <div class="timeline-year">2010</div>
+                        <h3 class="timeline-title" data-i18n="digital-education">Digital Education Initiatives</h3>
+                        <p class="timeline-description" data-i18n="digital-education-description">Introduction of technology in education through tablet distribution and digital classrooms.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content glass-card">
+                        <div class="timeline-year">2020</div>
+                        <h3 class="timeline-title" data-i18n="covid-relief">COVID-19 Relief Efforts</h3>
+                        <p class="timeline-description" data-i18n="covid-relief-description">Large-scale distribution of essential supplies and medical support during the pandemic.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="assets/logo.png" alt="Shree Kshetra Dharmasthala Logo">
+                        <h3>Shree Kshetra Dharmasthala</h3>
+                    </div>
+                    <p class="footer-text">Dharmasthala, Karnataka 574216, India</p>
+                    <p class="footer-text">Phone: +91 8254 273737</p>
+                    <p class="footer-text">Email: info@dharmasthala.org</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="quick-links">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html" data-i18n="home">Home</a></li>
+                        <li><a href="education.html" data-i18n="social-services">Social Services</a></li>
+                        <li><a href="temple-history.html" data-i18n="about">About</a></li>
+                        <li><a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" data-i18n="dharmadhikari">Dharmadhikari</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="office-timings">Office Timings</h4>
+                    <p class="footer-text">Monday - Sunday: 6:00 AM - 9:00 PM</p>
+                    <p class="footer-text" data-i18n="darshan-timings">Darshan Timings: 6:30 AM - 2:00 PM, 5:00 PM - 9:00 PM</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="connect-with-us">Connect With Us</h4>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/Sri.Kshetra.Dharmasthala.Manjunatha/" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/SKDMTemple" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/sridharmasthala/?hl=en" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/c/srikshetradharmasthalamanjunatha" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Shree Kshetra Dharmasthala. Developed with ❤️ Manvith G K <span data-i18n="all-rights-reserved">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Program Modals -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal glass-card" id="modal">
+            <button class="modal-close" id="modal-close" aria-label="Close modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-content" id="modal-content">
+                <!-- Modal content will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <div class="mobile-nav">
+        <a href="index.html" class="mobile-nav-item active">
+            <i class="fas fa-home"></i>
+            <span data-i18n="home">Home</span>
+        </a>
+        <a href="education.html" class="mobile-nav-item">
+            <i class="fas fa-hands-helping"></i>
+            <span data-i18n="social-services">Services</span>
+        </a>
+        <a href="temple-history.html" class="mobile-nav-item">
+            <i class="fas fa-info-circle"></i>
+            <span data-i18n="about">About</span>
+        </a>
+        <a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" class="mobile-nav-item">
+            <i class="fas fa-user-tie"></i>
+            <span data-i18n="dharmadhikari">Dharmadhikari</span>
+        </a>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

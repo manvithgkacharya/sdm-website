@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Self Employment - Shree Kshetra Dharmasthala</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;700&family=Noto+Serif:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <style>
+        /* Additional CSS for self-employment page */
+        .page-hero {
+            position: relative;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('assets/self-employment.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transform: scale(1.1);
+            transition: transform 10s ease;
+        }
+
+        .page-hero:hover .hero-image {
+            transform: scale(1);
+        }
+
+        .page-hero-content {
+            text-align: center;
+            color: white;
+            max-width: 800px;
+            margin: 0 auto;
+            z-index: 2;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            font-family: 'Noto Serif', serif;
+        }
+
+        .page-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .hero-cta {
+            margin-top: 2rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-arrow {
+            width: 30px;
+            height: 30px;
+            border-right: 2px solid white;
+            border-bottom: 2px solid white;
+            transform: rotate(45deg);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-5px) translateX(-50%);
+            }
+        }
+
+        /* Overview Section */
+        .overview-section {
+            background: var(--bg-secondary);
+            padding: 5rem 1.5rem;
+        }
+
+        .overview-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .overview-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .overview-image {
+            position: relative;
+        }
+
+        .image-container {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--accent-gold) 0%, transparent 100%);
+            opacity: 0.3;
+            transition: opacity 0.3s ease;
+        }
+
+        .image-container:hover .image-overlay {
+            opacity: 0.1;
+        }
+
+        /* Programs Section */
+        .programs-section {
+            padding: 5rem 1.5rem;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .program-card {
+            background: var(--bg-glass);
+            padding: 2.5rem;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--accent-gold);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .program-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .program-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--bg-glass-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--accent-gold);
+            flex-shrink: 0;
+        }
+
+        .program-title {
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            margin: 0;
+            font-family: 'Noto Serif', serif;
+        }
+
+        .program-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .program-stats {
+            background: var(--bg-glass-dark);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .stat-value {
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* EDP Programs Section */
+        .edp-section {
+            padding: 5rem 1.5rem;
+            background: var(--bg-secondary);
+        }
+
+        .edp-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .edp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .edp-card {
+            background: var(--bg-glass);
+            padding: 2rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border-top: 4px solid var(--accent-gold);
+        }
+
+        .edp-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .edp-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            font-family: 'Noto Serif', serif;
+        }
+
+        .edp-list {
+            list-style: none;
+        }
+
+        .edp-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-gold);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .edp-list li:before {
+            content: '•';
+            color: var(--accent-gold);
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+
+        .edp-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Impact Section */
+        .impact-section {
+            padding: 5rem 1.5rem;
+        }
+
+        .impact-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .impact-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .impact-stat {
+            background: var(--bg-glass);
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .impact-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-label {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 1.5rem;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-maroon) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Noto Serif', serif;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button.primary {
+            background: white;
+            color: var(--accent-maroon);
+            border: none;
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta-button.primary:hover {
+            background: var(--bg-glass);
+            color: white;
+        }
+
+        .cta-button.secondary:hover {
+            background: white;
+            color: var(--accent-maroon);
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-family: 'Noto Serif', serif;
+            font-size: 2.5rem;
+            color: var(--text-primary);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-gold);
+        }
+
+        .section-subtitle {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .page-title {
+                font-size: 2.8rem;
+            }
+            
+            .overview-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero {
+                height: 60vh;
+                margin-top: 70px;
+            }
+            
+            .page-title {
+                font-size: 2.2rem;
+            }
+            
+            .page-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .program-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .program-card {
+                padding: 1.5rem;
+            }
+            
+            .impact-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .edp-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Base styles for the page */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Light theme colors */
+            --bg-primary: #f8f4e9;
+            --bg-secondary: #f1e9d9;
+            --bg-glass: rgba(255, 255, 255, 0.7);
+            --bg-glass-dark: rgba(0, 0, 0, 0.05);
+            --text-primary: #2c1810;
+            --text-secondary: #5a3928;
+            --accent-gold: #b8860b;
+            --accent-maroon: #8b0000;
+            --border-gold: rgba(184, 134, 11, 0.3);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --inner-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+            
+            /* Fonts */
+            --font-heading: 'Noto Serif', serif;
+            --font-body: 'Inter', sans-serif;
+            --font-kannada: 'Noto Sans Kannada', sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1a1208;
+            --bg-secondary: #2a1f10;
+            --bg-glass: rgba(30, 25, 15, 0.7);
+            --bg-glass-dark: rgba(255, 255, 255, 0.05);
+            --text-primary: #f1e9d9;
+            --text-secondary: #d4c8b0;
+            --accent-gold: #daa520;
+            --accent-maroon: #c41e3a;
+            --border-gold: rgba(218, 165, 32, 0.4);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --inner-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-padding {
+            padding: 5rem 1.5rem;
+        }
+
+        /* Glassmorphism effect */
+        .glass-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-gold);
+            border-radius: 10px;
+            box-shadow: var(--shadow), var(--inner-shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15), var(--inner-shadow);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-gold);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+        }
+
+        .nav-logo a {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-primary);
+            text-decoration: none;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--accent-gold);
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle, .lang-toggle {
+            background: var(--bg-glass-dark);
+            border: 1px solid var(--border-gold);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-primary);
+        }
+
+        .theme-toggle:hover, .lang-toggle:hover {
+            background: var(--bg-glass);
+            transform: scale(1.05);
+        }
+
+        .lang-toggle {
+            border-radius: 20px;
+            width: auto;
+            padding: 0 0.75rem;
+            gap: 0.5rem;
+        }
+
+        .lang-kn {
+            display: none;
+        }
+
+        [data-lang="kn"] .lang-en {
+            display: none;
+        }
+
+        [data-lang="kn"] .lang-kn {
+            display: inline;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .bar {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-primary);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Dropdown Styles */
+        .nav-item.dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dropdown-toggle i {
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item.dropdown:hover .dropdown-toggle i {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--border-gold);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 0.5rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .nav-item.dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu li {
+            list-style: none;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-menu a:hover {
+            background: var(--bg-glass-dark);
+            color: var(--accent-gold);
+            border-left-color: var(--accent-gold);
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--accent-gold);
+            color: white;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .cta-button:hover {
+            background-color: var(--accent-maroon);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-gold);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 1.5rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .footer-title {
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+            font-family: 'Noto Serif', serif;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent-gold);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-glass-dark);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-gold);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-gold);
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+
+        /* Mobile Nav */
+        .mobile-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border-gold);
+            display: none;
+            justify-content: space-around;
+            padding: 0.5rem 0;
+            z-index: 999;
+        }
+
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            transition: color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .mobile-nav-item.active {
+            color: var(--accent-gold);
+        }
+
+        .mobile-nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Responsive Navigation */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 72px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 72px);
+                background: var(--bg-glass);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+                padding: 2rem;
+                transition: left 0.3s ease;
+                border-right: 1px solid var(--border-gold);
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-list {
+                flex-direction: column;
+                width: 100%;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .nav-controls {
+                margin-top: 2rem;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hamburger.active .bar:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active .bar:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+            
+            .mobile-nav {
+                display: flex;
+            }
+            
+            /* Mobile dropdown styles */
+            .nav-item.dropdown .dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                background: transparent;
+                border: none;
+                box-shadow: none;
+                padding-left: 1.5rem;
+                display: none;
+            }
+            
+            .nav-item.dropdown.active .dropdown-menu {
+                display: block;
+            }
+            
+            .dropdown-toggle i {
+                transform: rotate(0deg);
+            }
+            
+            .nav-item.dropdown.active .dropdown-toggle i {
+                transform: rotate(180deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <img src="assets/logo.png" alt="Shree Kshetra Dharmasthala Logo" style="height: 40px; width: auto;">
+                    <span class="logo-text">Shree Kshetra Dharmasthala</span>
+                </a>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link" data-i18n="home">Home</a></li>
+                    
+                    <!-- Social Services Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a href="education.html" class="nav-link dropdown-toggle active" data-i18n="social-services">
+                            Social Services <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="education.html" data-i18n="education">Education</a></li>
+                            <li><a href="healthcare.html" data-i18n="healthcare">Healthcare</a></li>
+                            <li><a href="societal-upliftment.html" data-i18n="societal-upliftment">Societal Upliftment</a></li>
+                            <li><a href="self-employment.html" data-i18n="self-employment" class="active">Self Employment</a></li>
+                            <li><a href="rural-development.html" data-i18n="rural-development">Rural Development</a></li>
+                            <li><a href="religious-edification.html" data-i18n="religious-edification">Religious Edification</a></li>
+                            <li><a href="moral-education-yoga.html" data-i18n="moral-education-yoga">Moral Education & Yoga</a></li>
+                            <li><a href="cultural-development.html" data-i18n="cultural-development">Cultural Development</a></li>
+                            <li><a href="gurukul.html" data-i18n="gurukul">Gurukul</a></li>
+                            <li><a href="moral-education-yoga.html" data-i18n="yoga">Yoga</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- About Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a href="temple-history.html" class="nav-link dropdown-toggle" data-i18n="about">
+                            About <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="temple-history.html" data-i18n="temple-history">Temple History</a></li>
+                            <li><a href="shri-dr-d-veerendra-heggade-dharmadhikari.html " data-i18n="shri-dr-d-veerendra-heggade">Shri Dr. D. Veerendra Heggade</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Dharmadhikari Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" class="nav-link dropdown-toggle" data-i18n="dharmadhikari">
+                            Dharmadhikari <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="heggade.html" data-i18n="heggade">Heggade</a></li>
+                            <li><a href="chaturdanas.html" data-i18n="chaturdanas">Chaturdanas</a></li>
+                            <li><a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" data-i18n="shri-dr-d-veerendra-heggade">Shri Dr. D. Veerendra Heggade</a></li>
+                            <li><a href="past-heggades.html" data-i18n="past-heggades">The Past Heggade's</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="nav-controls">
+                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="lang-toggle" id="lang-toggle" aria-label="Toggle language">
+                        <span class="lang-en">EN</span>
+                        <span class="lang-kn">ಕನ್ನಡ</span>
+                    </button>
+                </div>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero Section -->
+    <section class="page-hero">
+        <div class="hero-background">
+            <div class="hero-image"></div>
+        </div>
+        <div class="container">
+            <div class="page-hero-content" data-aos="fade-up" data-aos-duration="1000">
+                <h1 class="page-title" data-i18n="self-employment">Self Employment</h1>
+                <p class="page-subtitle" data-i18n="self-employment-subtitle">Empowering rural youth through skill development and entrepreneurship</p>
+                <div class="hero-cta">
+                    <a href="#programs" class="cta-button" data-i18n="explore-programs">Explore Training Programs</a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section class="overview-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-i18n="self-employment-vision">Empowering Rural Youth</h2>
+                <p class="section-subtitle" data-i18n="self-employment-mission">Creating opportunities for sustainable livelihoods</p>
+            </div>
+            <div class="overview-content">
+                <div class="overview-text" data-aos="fade-right" data-aos-delay="200">
+                    <p data-i18n="self-employment-intro-1">The organization being set up in the picturesque rural backdrop of Dharmasthala, the rural population has always been the epicentre of all the developmental plans of the Trust. All the basic amenities were made available to the rural people and realization that the trust also holds the responsibility to garner the population, dawned immediately. Various programs have since, been started to train the locals and provide them employment and entrepreneurial opportunities.</p>
+                </div>
+                <div class="overview-image" data-aos="fade-left" data-aos-delay="400">
+                    <div class="image-container">
+                        <img src="assets/selfemp2.jpeg" alt="Self Employment Overview" style="width: 100%; height: 400px; object-fit: cover;">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RUDSETI Section -->
+    <section id="programs" class="programs-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-i18n="rudseti-title">Rural Development & Self-Employment Training Institute (RUDSETI), Ujire</h2>
+                <p class="section-subtitle" data-i18n="rudseti-subtitle">Transforming rural youth into successful entrepreneurs</p>
+            </div>
+            <div class="programs-grid">
+                <!-- RUDSETI Program -->
+                <div class="program-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="program-header">
+                        <div class="program-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="program-title" data-i18n="rudseti-initiative">RUDSETI Initiative</h3>
+                    </div>
+                    <div class="program-content">
+                        <p data-i18n="rudseti-desc-1">Educated rural youth have always been inclined to migrate to urban cities, as the rural areas are primarily agrarian and do not offer them too many job opportunities. Unfortunately, they are often at a disadvantage, as they are more diffident that than their urban counterparts. These factors prompted Shri Veerendra Heggade to come up with an innovative solution that would help the youth remain close to their home and still solve their problem of unemployment.</p>
+                        <p data-i18n="rudseti-desc-2">In 1982, Shri Heggade with active support of Syndicate Bank and Canara Bank laid the foundation for the first Rural Development and Self-employment Training Institute (RUDSETI) at Ujire. It adopted a unique approach to help the youngsters stand on their own feet. RUDSETI identifies opportunities, trains participants in developing the desired skills and assists them in their entrepreneurial activity. Being a highly practical concept, it caters to the needs of both boys and girls.</p>
+                        <div class="program-stats">
+                            <div class="stat-item">
+                                <span class="stat-label" data-i18n="started-year">Started in</span>
+                                <span class="stat-value">1982</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label" data-i18n="institutes">Institutes</span>
+                                <span class="stat-value">27 across 17 states</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label" data-i18n="youth-trained">Youth Trained</span>
+                                <span class="stat-value">4,40,250+</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label" data-i18n="success-rate">Success Rate</span>
+                                <span class="stat-value">73%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Youth Empowerment Program -->
+                <div class="program-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="program-header">
+                        <div class="program-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h3 class="program-title" data-i18n="empowering-youth">Empowering The Youth</h3>
+                    </div>
+                    <div class="program-content">
+                        <p data-i18n="empowering-desc-1">Created as it is for the young boys and girls from the rural background, RUDSETI is all about empowering them with necessary skills required for starting their own business ventures. In the pre-training phase of the program, candidates are selected on a scientific assessment of their abilities. The selected candidates are then put through an induction exercise which deals with practical and interactive approach to the lectures.</p>
+                        <p data-i18n="empowering-desc-2">Business simulation, experience sharing, group discussions, role-plays and field visits help students to learn the nuances of entrepreneurship. After fully training the students in all aspects, RUDSETI guides these enterprising students in setting up their ventures by helping them to complete the initial formalities including bank loans.</p>
+                        <p data-i18n="empowering-desc-3">Having helped in establishing the enterprise, RUDSETI continues to be in constant touch with the young entrepreneur. If by chance the business faces problems and puts the young entrepreneur through severe strain, RUDSETI supports him for 2-3 years even after training to help him overcome the problems. But such cases are rare. The students who pass out of RUDSETI continue their relationship seeking guidance whenever they run into an obstacle. Short term refresher courses designed by RUDSETI help the young entrepreneurs who have set up enterprises to upgrade their skills and knowledge.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDP Programs Section -->
+    <section class="edp-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-i18n="edp-title">Entrepreneurship Development Programs (EDPs)</h2>
+                <p class="section-subtitle" data-i18n="edp-subtitle">Industry-specific skill development for sustainable entrepreneurship</p>
+            </div>
+            <div class="edp-content">
+                <p data-i18n="edp-intro" style="text-align: center; margin-bottom: 2rem;">Entrepreneurship development programs have been devised to caters to the industry specific skills that help the entrepreneurs to have a strong functional knowledge. Different rural employment opportunities have been identified and are being trained on, to foster agricultural practices, animal husbandry, handicrafts and other small scale industries that take their shape in rural areas.</p>
+                
+                <div class="edp-grid">
+                    <div class="edp-card" data-aos="fade-up" data-aos-delay="100">
+                        <h3 class="edp-title" data-i18n="agriculture">Agriculture</h3>
+                        <ul class="edp-list">
+                            <li data-i18n="agri-1">Comprehensive Agriculture and Horticulture including allied activities</li>
+                            <li data-i18n="agri-2">Dairy Farming</li>
+                            <li data-i18n="agri-3">Poultry</li>
+                            <li data-i18n="agri-4">Bee Keeping</li>
+                            <li data-i18n="agri-5">Plant Nursery, etc.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="edp-card" data-aos="fade-up" data-aos-delay="200">
+                        <h3 class="edp-title" data-i18n="products-dress">Products & Dress</h3>
+                        <ul class="edp-list">
+                            <li data-i18n="product-1">Design for women/men</li>
+                            <li data-i18n="product-2">Making Agarbattis & Soft Toys</li>
+                            <li data-i18n="product-3">Food Processing & Bakery Products</li>
+                            <li data-i18n="product-4">Embroidery and Fabric Painting etc.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="edp-card" data-aos="fade-up" data-aos-delay="300">
+                        <h3 class="edp-title" data-i18n="process">Process</h3>
+                        <ul class="edp-list">
+                            <li data-i18n="process-1">Electric Motor Rewinding & Pump Set Maintenance</li>
+                            <li data-i18n="process-2">Beauty Parlour Management</li>
+                            <li data-i18n="process-3">Basic Photography & Videography</li>
+                            <li data-i18n="process-4">Multi Phone Servicing</li>
+                            <li data-i18n="process-5">Repair of Domestic Electrical Appliances</li>
+                            <li data-i18n="process-6">Two Wheeler Servicing</li>
+                            <li data-i18n="process-7">Computer DTP</li>
+                            <li data-i18n="process-8">Refrigeration & Air Conditioning</li>
+                            <li data-i18n="process-9">Computer Tally, Computer Basics etc.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="edp-card" data-aos="fade-up" data-aos-delay="400">
+                        <h3 class="edp-title" data-i18n="general">General</h3>
+                        <ul class="edp-list">
+                            <li data-i18n="general-1">Rural Entrepreneurship Development Program</li>
+                            <li data-i18n="general-2">EDP for Women etc.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 3rem;" data-aos="fade-up">
+                    <h3 style="text-align: center; margin-bottom: 1.5rem;" data-i18n="established-entrepreneurs">FOR ESTABLISHED ENTREPRENEURS</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <div class="edp-card">
+                            <h4 data-i18n="upgrading-skills">Upgrading Skills</h4>
+                            <p data-i18n="upgrading-desc">To improve the skills and enhance capability of the settled trainees</p>
+                        </div>
+                        <div class="edp-card">
+                            <h4 data-i18n="growth-program">Growth Program</h4>
+                            <p data-i18n="growth-desc">To aim and achieve high goals in life and business for the settled employees</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- National Academy Section -->
+    <section class="programs-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-i18n="national-academy-title">National Academy of RUDSETI</h2>
+                <p class="section-subtitle" data-i18n="national-academy-subtitle">Scaling the success model nationwide</p>
+            </div>
+            <div class="programs-grid">
+                <div class="program-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="program-content">
+                        <p data-i18n="national-academy-desc-1">Perhaps the greatest tribute any organization can receive for its work is being appreciated and replicated by other institutions. RUDSETI has reaped this rare honour for its selfless service to the Rural Youth.</p>
+                        <p data-i18n="national-academy-desc-2">Recognizing the meritorious service rendered by RUDSETI in the rehabilitation of Rural Youth, the Ministry of Rural Development (MoRD), Government of India, advised all Nationalized Banks in the country to establish RUDSETI type Rural Self Employment Training Institutes (RSETI) in all the 600 plus districts in the country. Over 500 RSETIs have already started functioning.</p>
+                        <p data-i18n="national-academy-desc-3">MoRD is keen that all the RUDSETIs emulate the ethos, culture and discipline of the original RUDSETI. It has set a time frame of 3 years to achieve the standards of training and success (over 74%) in the settlement rate that the RUDSETIs have achieved. To achieve this, MoRD has established a separate apex body, the National Academy of RUDSETI at Bangalore.</p>
+                        <p data-i18n="national-academy-desc-4">This Academy will monitor and mentor the performances of the RSETIs. In spite of being trained at the National Academy, the results of RSETIs lacked the success of RUDSETI. The original spark that laid the foundation for the success of RUDSETIs was needed. Realizing this, MoRD, requested Shri Veerendra Heggade, the architect of RUDSETI, to head this Apex Body and guide the Directors of the various RSETIs in their task.</p>
+                        <p data-i18n="national-academy-desc-5">Apart from monitoring the progress of RSETIs, the National Academy under the guidance of Shri Heggade will also serve as a National Resource Organization to conduct research and development in the field of Entrepreneurship Development. It will design and conduct training programs and undertake projects in Enterprise Promotion, Rural Development and HRD.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appreciation Section -->
+    <section class="impact-section section-padding">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title" data-i18n="appreciation-title">Appreciation of the Work Done</h2>
+                <p class="section-subtitle" data-i18n="appreciation-subtitle">Recognition for transformative impact on rural entrepreneurship</p>
+            </div>
+            <div class="impact-content">
+                <p data-i18n="appreciation-intro">For the selfless work rendered by RUDSETI, it was but natural for various organizations to confer awards and recognition for the success achieved by this pioneering venture. Some of them are:</p>
+                
+                <div class="impact-stats">
+                    <div class="impact-stat" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="impact-number">440,250+</div>
+                        <div class="impact-label" data-i18n="youth-trained-impact">Youth Trained</div>
+                    </div>
+                    <div class="impact-stat" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="impact-number">73%</div>
+                        <div class="impact-label" data-i18n="success-rate-impact">Success Rate</div>
+                    </div>
+                    <div class="impact-stat" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="impact-number">27</div>
+                        <div class="impact-label" data-i18n="institutes-impact">Institutes</div>
+                    </div>
+                    <div class="impact-stat" data-aos="zoom-in" data-aos-delay="400">
+                        <div class="impact-number">40+</div>
+                        <div class="impact-label" data-i18n="years-service">Years of Service</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 3rem; text-align: left;" data-aos="fade-up">
+                    <h3 style="text-align: center; margin-bottom: 1.5rem;" data-i18n="awards-recognition">Awards & Recognition</h3>
+                    <ul style="max-width: 800px; margin: 0 auto; font-size: 1.1rem; line-height: 1.8;">
+                        <li data-i18n="award-1">Voluntary support by Institutions like NABARD, SIDBI and other Institutions</li>
+                        <li data-i18n="award-2">FICCI award for Rural Development in 1998-99</li>
+                        <li data-i18n="award-3">RUDSETI trained women entrepreneurs consistently win the National Award from IMM-NABARD</li>
+                        <li data-i18n="award-4">RUDSETI trained candidates have won the prestigious Citi Bank Best Entrepreneur Awards and Bharti Entrepreneur of the Year Award</li>
+                        <li data-i18n="award-5">Kannada Rajyotsava Award by the Government of Karnataka in 2006</li>
+                        <li data-i18n="award-6">National level SIDBI (Small Industries Development Bank of India) Award for distinguished service to MSME sector</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="cta-section section-padding">
+        <div class="container">
+            <div class="cta-content" data-aos="zoom-in">
+                <h2 data-i18n="cta-title">Join Our Self-Employment Mission</h2>
+                <p data-i18n="cta-subtitle">Be part of the transformative journey in empowering rural youth through skill development and entrepreneurship that SDM has been pioneering for decades.</p>
+                <div class="cta-buttons">
+                    <a href="#" class="cta-button primary" data-i18n="get-involved">Get Involved</a>
+                    <a href="#" class="cta-button secondary" data-i18n="learn-more">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="assets/logo.png" alt="Shree Kshetra Dharmasthala Logo" style="height: 40px; width: auto;">
+                        <h3>Shree Kshetra Dharmasthala</h3>
+                    </div>
+                    <p class="footer-text">Dharmasthala, Karnataka 574216, India</p>
+                    <p class="footer-text">Phone: +91 8254 273737</p>
+                    <p class="footer-text">Email: info@dharmasthala.org</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="quick-links">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html" data-i18n="home">Home</a></li>
+                        <li><a href="education.html" data-i18n="social-services">Social Services</a></li>
+                        <li><a href="temple-history.html" data-i18n="about">About</a></li>
+                        <li><a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" data-i18n="dharmadhikari">Dharmadhikari</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="office-timings">Office Timings</h4>
+                    <p class="footer-text">Monday - Sunday: 6:00 AM - 9:00 PM</p>
+                    <p class="footer-text" data-i18n="darshan-timings">Darshan Timings: 6:30 AM - 2:00 PM, 5:00 PM - 9:00 PM</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title" data-i18n="connect-with-us">Connect With Us</h4>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/Sri.Kshetra.Dharmasthala.Manjunatha/" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/SKDMTemple" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/sridharmasthala/?hl=en" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/c/srikshetradharmasthalamanjunatha" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Shree Kshetra Dharmasthala. Developed with ❤️ Manvith G K<span data-i18n="all-rights-reserved">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Nav -->
+    <div class="mobile-nav">
+        <a href="index.html" class="mobile-nav-item">
+            <i class="fas fa-home"></i>
+            <span data-i18n="home">Home</span>
+        </a>
+        <a href="education.html" class="mobile-nav-item active">
+            <i class="fas fa-hands-helping"></i>
+            <span data-i18n="social-services">Services</span>
+        </a>
+        <a href="temple-history.html" class="mobile-nav-item">
+            <i class="fas fa-info-circle"></i>
+            <span data-i18n="about">About</span>
+        </a>
+        <a href="shri-dr-d-veerendra-heggade-dharmadhikari.html" class="mobile-nav-item">
+            <i class="fas fa-user-tie"></i>
+            <span data-i18n="dharmadhikari">Dharmadhikari</span>
+        </a>
+    </div>
+
+    <script>
+        // Language data for self-employment page
+        const languageData = {
+            en: {
+                // Navigation
+                "home": "Home",
+                "social-services": "Social Services",
+                "about": "About",
+                "dharmadhikari": "Dharmadhikari",
+                "education": "Education",
+                "healthcare": "Healthcare",
+                "societal-upliftment": "Societal Upliftment",
+                "self-employment": "Self Employment",
+                "rural-development": "Rural Development",
+                "religious-edification": "Religious Edification",
+                "moral-education-yoga": "Moral Education & Yoga",
+                "cultural-development": "Cultural Development",
+                "gurukul": "Gurukul",
+                "yoga": "Yoga",
+                "temple-history": "Temple History",
+                "shri-dr-d-veerendra-heggade": "Shri Dr. D. Veerendra Heggade",
+                "heggade": "Heggade",
+                "chaturdanas": "Chaturdanas",
+                "past-heggades": "The Past Heggade's",
+                
+                // Hero section
+                "self-employment-subtitle": "Empowering rural youth through skill development and entrepreneurship",
+                "explore-programs": "Explore Training Programs",
+                
+                // Overview section
+                "self-employment-vision": "Empowering Rural Youth",
+                "self-employment-mission": "Creating opportunities for sustainable livelihoods",
+                "self-employment-intro-1": "The organization being set up in the picturesque rural backdrop of Dharmasthala, the rural population has always been the epicentre of all the developmental plans of the Trust. All the basic amenities were made available to the rural people and realization that the trust also holds the responsibility to garner the population, dawned immediately. Various programs have since, been started to train the locals and provide them employment and entrepreneurial opportunities.",
+                
+                // RUDSETI section
+                "rudseti-title": "Rural Development & Self-Employment Training Institute (RUDSETI), Ujire",
+                "rudseti-subtitle": "Transforming rural youth into successful entrepreneurs",
+                "rudseti-initiative": "RUDSETI Initiative",
+                "rudseti-desc-1": "Educated rural youth have always been inclined to migrate to urban cities, as the rural areas are primarily agrarian and do not offer them too many job opportunities. Unfortunately, they are often at a disadvantage, as they are more diffident that than their urban counterparts. These factors prompted Shri Veerendra Heggade to come up with an innovative solution that would help the youth remain close to their home and still solve their problem of unemployment.",
+                "rudseti-desc-2": "In 1982, Shri Heggade with active support of Syndicate Bank and Canara Bank laid the foundation for the first Rural Development and Self-employment Training Institute (RUDSETI) at Ujire. It adopted a unique approach to help the youngsters stand on their own feet. RUDSETI identifies opportunities, trains participants in developing the desired skills and assists them in their entrepreneurial activity. Being a highly practical concept, it caters to the needs of both boys and girls.",
+                "started-year": "Started in",
+                "institutes": "Institutes",
+                "youth-trained": "Youth Trained",
+                "success-rate": "Success Rate",
+                "empowering-youth": "Empowering The Youth",
+                "empowering-desc-1": "Created as it is for the young boys and girls from the rural background, RUDSETI is all about empowering them with necessary skills required for starting their own business ventures. In the pre-training phase of the program, candidates are selected on a scientific assessment of their abilities. The selected candidates are then put through an induction exercise which deals with practical and interactive approach to the lectures.",
+                "empowering-desc-2": "Business simulation, experience sharing, group discussions, role-plays and field visits help students to learn the nuances of entrepreneurship. After fully training the students in all aspects, RUDSETI guides these enterprising students in setting up their ventures by helping them to complete the initial formalities including bank loans.",
+                "empowering-desc-3": "Having helped in establishing the enterprise, RUDSETI continues to be in constant touch with the young entrepreneur. If by chance the business faces problems and puts the young entrepreneur through severe strain, RUDSETI supports him for 2-3 years even after training to help him overcome the problems. But such cases are rare. The students who pass out of RUDSETI continue their relationship seeking guidance whenever they run into an obstacle. Short term refresher courses designed by RUDSETI help the young entrepreneurs who have set up enterprises to upgrade their skills and knowledge.",
+                
+                // EDP section
+                "edp-title": "Entrepreneurship Development Programs (EDPs)",
+                "edp-subtitle": "Industry-specific skill development for sustainable entrepreneurship",
+                "edp-intro": "Entrepreneurship development programs have been devised to caters to the industry specific skills that help the entrepreneurs to have a strong functional knowledge. Different rural employment opportunities have been identified and are being trained on, to foster agricultural practices, animal husbandry, handicrafts and other small scale industries that take their shape in rural areas.",
+                "agriculture": "Agriculture",
+                "agri-1": "Comprehensive Agriculture and Horticulture including allied activities",
+                "agri-2": "Dairy Farming",
+                "agri-3": "Poultry",
+                "agri-4": "Bee Keeping",
+                "agri-5": "Plant Nursery, etc.",
+                "products-dress": "Products & Dress",
+                "product-1": "Design for women/men",
+                "product-2": "Making Agarbattis & Soft Toys",
+                "product-3": "Food Processing & Bakery Products",
+                "product-4": "Embroidery and Fabric Painting etc.",
+                "process": "Process",
+                "process-1": "Electric Motor Rewinding & Pump Set Maintenance",
+                "process-2": "Beauty Parlour Management",
+                "process-3": "Basic Photography & Videography",
+                "process-4": "Multi Phone Servicing",
+                "process-5": "Repair of Domestic Electrical Appliances",
+                "process-6": "Two Wheeler Servicing",
+                "process-7": "Computer DTP",
+                "process-8": "Refrigeration & Air Conditioning",
+                "process-9": "Computer Tally, Computer Basics etc.",
+                "general": "General",
+                "general-1": "Rural Entrepreneurship Development Program",
+                "general-2": "EDP for Women etc.",
+                "established-entrepreneurs": "FOR ESTABLISHED ENTREPRENEURS",
+                "upgrading-skills": "Upgrading Skills",
+                "upgrading-desc": "To improve the skills and enhance capability of the settled trainees",
+                "growth-program": "Growth Program",
+                "growth-desc": "To aim and achieve high goals in life and business for the settled employees",
+                
+                // National Academy section
+                "national-academy-title": "National Academy of RUDSETI",
+                "national-academy-subtitle": "Scaling the success model nationwide",
+                "national-academy-desc-1": "Perhaps the greatest tribute any organization can receive for its work is being appreciated and replicated by other institutions. RUDSETI has reaped this rare honour for its selfless service to the Rural Youth.",
+                "national-academy-desc-2": "Recognizing the meritorious service rendered by RUDSETI in the rehabilitation of Rural Youth, the Ministry of Rural Development (MoRD), Government of India, advised all Nationalized Banks in the country to establish RUDSETI type Rural Self Employment Training Institutes (RSETI) in all the 600 plus districts in the country. Over 500 RSETIs have already started functioning.",
+                "national-academy-desc-3": "MoRD is keen that all the RUDSETIs emulate the ethos, culture and discipline of the original RUDSETI. It has set a time frame of 3 years to achieve the standards of training and success (over 74%) in the settlement rate that the RUDSETIs have achieved. To achieve this, MoRD has established a separate apex body, the National Academy of RUDSETI at Bangalore.",
+                "national-academy-desc-4": "This Academy will monitor and mentor the performances of the RSETIs. In spite of being trained at the National Academy, the results of RSETIs lacked the success of RUDSETI. The original spark that laid the foundation for the success of RUDSETIs was needed. Realizing this, MoRD, requested Shri Veerendra Heggade, the architect of RUDSETI, to head this Apex Body and guide the Directors of the various RSETIs in their task.",
+                "national-academy-desc-5": "Apart from monitoring the progress of RSETIs, the National Academy under the guidance of Shri Heggade will also serve as a National Resource Organization to conduct research and development in the field of Entrepreneurship Development. It will design and conduct training programs and undertake projects in Enterprise Promotion, Rural Development and HRD.",
+                
+                // Appreciation section
+                "appreciation-title": "Appreciation of the Work Done",
+                "appreciation-subtitle": "Recognition for transformative impact on rural entrepreneurship",
+                "appreciation-intro": "For the selfless work rendered by RUDSETI, it was but natural for various organizations to confer awards and recognition for the success achieved by this pioneering venture. Some of them are:",
+                "youth-trained-impact": "Youth Trained",
+                "success-rate-impact": "Success Rate",
+                "institutes-impact": "Institutes",
+                "years-service": "Years of Service",
+                "awards-recognition": "Awards & Recognition",
+                "award-1": "Voluntary support by Institutions like NABARD, SIDBI and other Institutions",
+                "award-2": "FICCI award for Rural Development in 1998-99",
+                "award-3": "RUDSETI trained women entrepreneurs consistently win the National Award from IMM-NABARD",
+                "award-4": "RUDSETI trained candidates have won the prestigious Citi Bank Best Entrepreneur Awards and Bharti Entrepreneur of the Year Award",
+                "award-5": "Kannada Rajyotsava Award by the Government of Karnataka in 2006",
+                "award-6": "National level SIDBI (Small Industries Development Bank of India) Award for distinguished service to MSME sector",
+                
+                // CTA section
+                "cta-title": "Join Our Self-Employment Mission",
+                "cta-subtitle": "Be part of the transformative journey in empowering rural youth through skill development and entrepreneurship that SDM has been pioneering for decades.",
+                "get-involved": "Get Involved",
+                "learn-more": "Learn More",
+                
+                // Footer
+                "quick-links": "Quick Links",
+                "office-timings": "Office Timings",
+                "connect-with-us": "Connect With Us",
+                "darshan-timings": "Darshan Timings: 6:30 AM - 2:00 PM, 5:00 PM - 9:00 PM",
+                "all-rights-reserved": "All rights reserved."
+            },
+            kn: {
+                // Navigation
+                "home": "ಮುಖಪುಟ",
+                "social-services": "ಸಾಮಾಜಿಕ ಸೇವೆಗಳು",
+                "about": "ಬಗ್ಗೆ",
+                "dharmadhikari": "ಧರ್ಮಾಧಿಕಾರಿ",
+                "education": "ಶಿಕ್ಷಣ",
+                "healthcare": "ಆರೋಗ್ಯಸೇವೆ",
+                "societal-upliftment": "ಸಾಮಾಜಿಕ ಉನ್ನತಿ",
+                "self-employment": "ಸ್ವಯಂ ಉದ್ಯೋಗ",
+                "rural-development": "ಗ್ರಾಮೀಣ ಅಭಿವೃದ್ಧಿ",
+                "religious-edification": "ಧಾರ್ಮಿಕ ಶಿಕ್ಷಣ",
+                "moral-education-yoga": "ನೈತಿಕ ಶಿಕ್ಷಣ ಮತ್ತು ಯೋಗ",
+                "cultural-development": "ಸಾಂಸ್ಕೃತಿಕ ಅಭಿವೃದ್ಧಿ",
+                "gurukul": "ಗುರುಕುಲ",
+                "yoga": "ಯೋಗ",
+                "temple-history": "ಮಂದಿರದ ಇತಿಹಾಸ",
+                "shri-dr-d-veerendra-heggade": "ಶ್ರೀ ಡಾ. ಡಿ. ವೀರೇಂದ್ರ ಹೆಗ್ಗಡೆ",
+                "heggade": "ಹೆಗ್ಗಡೆ",
+                "chaturdanas": "ಚತುರ್ದಾನಗಳು",
+                "past-heggades": "ಹಿಂದಿನ ಹೆಗ್ಗಡೆಯವರು",
+                
+                // Hero section
+                "self-employment-subtitle": "ಕೌಶಲ್ಯ ಅಭಿವೃದ್ಧಿ ಮತ್ತು ಉದ್ಯಮಶೀಲತೆಯ ಮೂಲಕ ಗ್ರಾಮೀಣ ಯುವಕರನ್ನು ಸಬಲೀಕರಿಸುವುದು",
+                "explore-programs": "ತರಬೇತಿ ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ಅನ್ವೇಷಿಸಿ",
+                
+                // Overview section
+                "self-employment-vision": "ಗ್ರಾಮೀಣ ಯುವಕರನ್ನು ಸಬಲೀಕರಿಸುವುದು",
+                "self-employment-mission": "ಸುಸ್ಥಿರ ಜೀವನೋಪಾಯಕ್ಕಾಗಿ ಅವಕಾಶಗಳನ್ನು ಸೃಷ್ಟಿಸುವುದು",
+                "self-employment-intro-1": "ಧರ್ಮಸ್ಥಳದ ಸುಂದರವಾದ ಗ್ರಾಮೀಣ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಸ್ಥಾಪಿಸಲಾದ ಈ ಸಂಸ್ಥೆಯು, ಗ್ರಾಮೀಣ ಜನಸಂಖ್ಯೆಯು ಯಾವಾಗಲೂ ಟ್ರಸ್ಟ್‌ನ ಎಲ್ಲಾ ಅಭಿವೃದ್ಧಿ ಯೋಜನೆಗಳ ಕೇಂದ್ರಬಿಂದುವಾಗಿದೆ. ಗ್ರಾಮೀಣ ಜನರಿಗೆ ಎಲ್ಲಾ ಮೂಲಭೂತ ಸೌಕರ್ಯಗಳನ್ನು ಲಭ್ಯವಾಗುವಂತೆ ಮಾಡಲಾಯಿತು ಮತ್ತು ಜನಸಂಖ್ಯೆಯನ್ನು ಸಂಗ್ರಹಿಸುವ ಜವಾಬ್ದಾರಿಯನ್ನು ಟ್ರಸ್ಟ್ ಹೊಂದಿದೆ ಎಂಬುದನ್ನು ಅರಿತುಕೊಂಡ ತಕ್ಷಣ, ಅದು ತಕ್ಷಣವೇ ಹೊರಹೊಮ್ಮಿತು. ಸ್ಥಳೀಯರಿಗೆ ತರಬೇತಿ ನೀಡಲು ಮತ್ತು ಅವರಿಗೆ ಉದ್ಯೋಗ ಮತ್ತು ಉದ್ಯಮಶೀಲತಾ ಅವಕಾಶಗಳನ್ನು ಒದಗಿಸಲು ವಿವಿಧ ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ಪ್ರಾರಂಭಿಸಲಾಗಿದೆ.",
+                
+                // RUDSETI section
+                "rudseti-title": "ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ ಮತ್ತು ಸ್ವ-ಉದ್ಯೋಗ ತರಬೇತಿ ಸಂಸ್ಥೆ (ರುಡ್‌ಸೆಟಿ), ಉಜಿರೆ",
+                "rudseti-subtitle": "ಗ್ರಾಮೀಣ ಯುವಕರನ್ನು ಯಶಸ್ವಿ ಉದ್ಯಮಿಗಳಾಗಿ ರೂಪಾಂತರಿಸುವುದು",
+                "rudseti-initiative": "ರುಡ್ಸೆಟಿ ಉಪಕ್ರಮ",
+                "rudseti-desc-1": "ಗ್ರಾಮೀಣ ಪ್ರದೇಶಗಳು ಪ್ರಾಥಮಿಕವಾಗಿ ಕೃಷಿ ಪ್ರಧಾನವಾಗಿರುವುದರಿಂದ ಮತ್ತು ಅವರಿಗೆ ಹೆಚ್ಚಿನ ಉದ್ಯೋಗಾವಕಾಶಗಳನ್ನು ನೀಡದ ಕಾರಣ, ವಿದ್ಯಾವಂತ ಗ್ರಾಮೀಣ ಯುವಕರು ಯಾವಾಗಲೂ ನಗರ ನಗರಗಳಿಗೆ ವಲಸೆ ಹೋಗಲು ಒಲವು ತೋರುತ್ತಾರೆ. ದುರದೃಷ್ಟವಶಾತ್, ಅವರು ತಮ್ಮ ನಗರ ಸಹವರ್ತಿಗಳಿಗಿಂತ ಹೆಚ್ಚು ಭಿನ್ನರಾಗಿರುವುದರಿಂದ ಅವರು ಹೆಚ್ಚಾಗಿ ಅನಾನುಕೂಲತೆಯನ್ನು ಹೊಂದಿರುತ್ತಾರೆ. ಈ ಅಂಶಗಳು ಶ್ರೀ ವೀರೇಂದ್ರ ಹೆಗ್ಗಡೆ ಅವರನ್ನು ಯುವಕರು ತಮ್ಮ ಮನೆಯ ಹತ್ತಿರದಲ್ಲಿಯೇ ಉಳಿಯಲು ಮತ್ತು ಅವರ ನಿರುದ್ಯೋಗ ಸಮಸ್ಯೆಯನ್ನು ಪರಿಹರಿಸಲು ಸಹಾಯ ಮಾಡುವ ನವೀನ ಪರಿಹಾರವನ್ನು ತರಲು ಪ್ರೇರೇಪಿಸಿತು.",
+                "rudseti-desc-2": "1982 ರಲ್ಲಿ, ಶ್ರೀ ಹೆಗ್ಗಡೆ ಅವರು ಸಿಂಡಿಕೇಟ್ ಬ್ಯಾಂಕ್ ಮತ್ತು ಕೆನರಾ ಬ್ಯಾಂಕಿನ ಸಕ್ರಿಯ ಬೆಂಬಲದೊಂದಿಗೆ ಉಜಿರೆಯಲ್ಲಿ ಮೊದಲ ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ ಮತ್ತು ಸ್ವ-ಉದ್ಯೋಗ ತರಬೇತಿ ಸಂಸ್ಥೆ (RUDSETI) ಗೆ ಅಡಿಪಾಯ ಹಾಕಿದರು. ಇದು ಯುವಕರು ತಮ್ಮ ಸ್ವಂತ ಕಾಲಿನ ಮೇಲೆ ನಿಲ್ಲಲು ಸಹಾಯ ಮಾಡಲು ಒಂದು ವಿಶಿಷ್ಟ ವಿಧಾನವನ್ನು ಅಳವಡಿಸಿಕೊಂಡಿತು. RUDSETI ಅವಕಾಶಗಳನ್ನು ಗುರುತಿಸುತ್ತದೆ, ಭಾಗವಹಿಸುವವರಿಗೆ ಅಪೇಕ್ಷಿತ ಕೌಶಲ್ಯಗಳನ್ನು ಅಭಿವೃದ್ಧಿಪಡಿಸುವಲ್ಲಿ ತರಬೇತಿ ನೀಡುತ್ತದೆ ಮತ್ತು ಅವರ ಉದ್ಯಮಶೀಲ ಚಟುವಟಿಕೆಯಲ್ಲಿ ಅವರಿಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಇದು ಹೆಚ್ಚು ಪ್ರಾಯೋಗಿಕ ಪರಿಕಲ್ಪನೆಯಾಗಿರುವುದರಿಂದ, ಇದು ಹುಡುಗರು ಮತ್ತು ಹುಡುಗಿಯರ ಅಗತ್ಯಗಳನ್ನು ಪೂರೈಸುತ್ತದೆ.",
+                "started-year": "ಪ್ರಾರಂಭವಾದ ವರ್ಷ",
+                "institutes": "ಸಂಸ್ಥೆಗಳು",
+                "youth-trained": "ತರಬೇತಿ ಪಡೆದ ಯುವಕರು",
+                "success-rate": "ಯಶಸ್ಸಿನ ದರ",
+                "empowering-youth": "ಯುವಜನರನ್ನು ಸಬಲೀಕರಿಸುವುದು",
+                "empowering-desc-1": "ಗ್ರಾಮೀಣ ಹಿನ್ನೆಲೆಯ ಯುವಕರು ಮತ್ತು ಹುಡುಗಿಯರಿಗಾಗಿ ರಚಿಸಲಾದ ರುಡ್ಸೆಟಿ, ಅವರ ಸ್ವಂತ ವ್ಯವಹಾರ ಉದ್ಯಮಗಳನ್ನು ಪ್ರಾರಂಭಿಸಲು ಅಗತ್ಯವಾದ ಕೌಶಲ್ಯಗಳೊಂದಿಗೆ ಅವರನ್ನು ಸಬಲೀಕರಣಗೊಳಿಸುವ ಬಗ್ಗೆ. ಕಾರ್ಯಕ್ರಮದ ಪೂರ್ವ-ತರಬೇತಿ ಹಂತದಲ್ಲಿ, ಅಭ್ಯರ್ಥಿಗಳನ್ನು ಅವರ ಸಾಮರ್ಥ್ಯಗಳ ವೈಜ್ಞಾನಿಕ ಮೌಲ್ಯಮಾಪನದ ಮೇಲೆ ಆಯ್ಕೆ ಮಾಡಲಾಗುತ್ತದೆ. ಆಯ್ಕೆಯಾದ ಅಭ್ಯರ್ಥಿಗಳನ್ನು ನಂತರ ಉಪನ್ಯಾಸಗಳಿಗೆ ಪ್ರಾಯೋಗಿಕ ಮತ್ತು ಸಂವಾದಾತ್ಮಕ ವಿಧಾನವನ್ನು ನಿರ್ವಹಿಸುವ ಇಂಡಕ್ಷನ್ ವ್ಯಾಯಾಮದ ಮೂಲಕ ಒಳಗೊಳ್ಳಲಾಗುತ್ತದೆ.",
+                "empowering-desc-2": "ವ್ಯವಹಾರ ಸಿಮ್ಯುಲೇಶನ್, ಅನುಭವ ಹಂಚಿಕೆ, ಗುಂಪು ಚರ್ಚೆಗಳು, ಪಾತ್ರಾಭಿನಯಗಳು ಮತ್ತು ಕ್ಷೇತ್ರ ಭೇಟಿಗಳು ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಉದ್ಯಮಶೀಲತೆಯ ಸೂಕ್ಷ್ಮ ವ್ಯತ್ಯಾಸಗಳನ್ನು ಕಲಿಯಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಎಲ್ಲಾ ಅಂಶಗಳಲ್ಲಿ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಸಂಪೂರ್ಣ ತರಬೇತಿ ನೀಡಿದ ನಂತರ, ಬ್ಯಾಂಕ್ ಸಾಲಗಳು ಸೇರಿದಂತೆ ಆರಂಭಿಕ ಔಪಚಾರಿಕತೆಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ಸಹಾಯ ಮಾಡುವ ಮೂಲಕ ರುಡ್ಸೆಟಿ ಈ ಉದ್ಯಮಶೀಲ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ತಮ್ಮ ಉದ್ಯಮಗಳನ್ನು ಸ್ಥಾಪಿಸುವಲ್ಲಿ ಮಾರ್ಗದರ್ಶನ ನೀಡುತ್ತದೆ.",
+                "empowering-desc-3": "ಉದ್ಯಮವನ್ನು ಸ್ಥಾಪಿಸುವಲ್ಲಿ ಸಹಾಯ ಮಾಡಿದ ನಂತರ, ರುಡ್ಸೆಟಿ ಯುವ ಉದ್ಯಮಿಗಳೊಂದಿಗೆ ನಿರಂತರ ಸಂಪರ್ಕದಲ್ಲಿದೆ. ಆಕಸ್ಮಿಕವಾಗಿ ವ್ಯವಹಾರವು ಸಮಸ್ಯೆಗಳನ್ನು ಎದುರಿಸಿದರೆ ಮತ್ತು ಯುವ ಉದ್ಯಮಿಯನ್ನು ತೀವ್ರ ಒತ್ತಡಕ್ಕೆ ಒಳಪಡಿಸಿದರೆ, ತರಬೇತಿಯ ನಂತರವೂ RUDSETI ಅವರಿಗೆ 2-3 ವರ್ಷಗಳ ಕಾಲ ಬೆಂಬಲ ನೀಡುತ್ತದೆ, ಇದರಿಂದಾಗಿ ಅವರು ಸಮಸ್ಯೆಗಳನ್ನು ನಿವಾರಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಆದರೆ ಅಂತಹ ಪ್ರಕರಣಗಳು ಅಪರೂಪ. RUDSETI ಯಿಂದ ಉತ್ತೀರ್ಣರಾಗುವ ವಿದ್ಯಾರ್ಥಿಗಳು ಅಡಚಣೆ ಎದುರಾದಾಗಲೆಲ್ಲಾ ಮಾರ್ಗದರ್ಶನವನ್ನು ಪಡೆಯಲು ತಮ್ಮ ಸಂಬಂಧವನ್ನು ಮುಂದುವರಿಸುತ್ತಾರೆ. RUDSETI ವಿನ್ಯಾಸಗೊಳಿಸಿದ ಅಲ್ಪಾವಧಿಯ ರಿಫ್ರೆಶರ್ ಕೋರ್ಸ್‌ಗಳು ಉದ್ಯಮಗಳನ್ನು ಸ್ಥಾಪಿಸಿದ ಯುವ ಉದ್ಯಮಿಗಳು ತಮ್ಮ ಕೌಶಲ್ಯ ಮತ್ತು ಜ್ಞಾನವನ್ನು ನವೀಕರಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.",
+                
+                // EDP section
+                "edp-title": "ಉದ್ಯಮಶೀಲತಾ ಅಭಿವೃದ್ಧಿ ಕಾರ್ಯಕ್ರಮಗಳು (EDP ಗಳು)",
+                "edp-subtitle": "ಸುಸ್ಥಿರ ಉದ್ಯಮಶೀಲತೆಗಾಗಿ ಉದ್ಯಮ-ನಿರ್ದಿಷ್ಟ ಕೌಶಲ್ಯ ಅಭಿವೃದ್ಧಿ",
+                "edp-intro": "ಉದ್ಯಮಿಗಳು ಬಲವಾದ ಕ್ರಿಯಾತ್ಮಕ ಜ್ಞಾನವನ್ನು ಹೊಂದಲು ಸಹಾಯ ಮಾಡುವ ಉದ್ಯಮ ನಿರ್ದಿಷ್ಟ ಕೌಶಲ್ಯಗಳನ್ನು ಪೂರೈಸಲು ಉದ್ಯಮಶೀಲತಾ ಅಭಿವೃದ್ಧಿ ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ರೂಪಿಸಲಾಗಿದೆ. ಗ್ರಾಮೀಣ ಪ್ರದೇಶಗಳಲ್ಲಿ ರೂಪುಗೊಳ್ಳುವ ಕೃಷಿ ಪದ್ಧತಿಗಳು, ಪಶುಸಂಗೋಪನೆ, ಕರಕುಶಲ ವಸ್ತುಗಳು ಮತ್ತು ಇತರ ಸಣ್ಣ ಪ್ರಮಾಣದ ಕೈಗಾರಿಕೆಗಳನ್ನು ಬೆಳೆಸಲು ವಿವಿಧ ಗ್ರಾಮೀಣ ಉದ್ಯೋಗಾವಕಾಶಗಳನ್ನು ಗುರುತಿಸಲಾಗಿದೆ ಮತ್ತು ತರಬೇತಿ ನೀಡಲಾಗುತ್ತಿದೆ.",
+                "agriculture": "ಕೃಷಿ",
+                "agri-1": "ಸಂಬಂಧಿತ ಚಟುವಟಿಕೆಗಳು, ಹೈನುಗಾರಿಕೆ, ಕೋಳಿ ಸಾಕಣೆ, ಜೇನು ಸಾಕಣೆ, ಸಸ್ಯ ನರ್ಸರಿ ಇತ್ಯಾದಿಗಳನ್ನು ಒಳಗೊಂಡ ಸಮಗ್ರ ಕೃಷಿ ಮತ್ತು ತೋಟಗಾರಿಕೆ",
+                "agri-2": "ಹೈನುಗಾರಿಕೆ",
+                "agri-3": "ಕೋಳಿ ಸಾಕಣೆ",
+                "agri-4": "ಜೇನು ಸಾಕಣೆ",
+                "agri-5": "ಸಸ್ಯ ನರ್ಸರಿ ಇತ್ಯಾದಿ",
+                "products-dress": "ಉತ್ಪನ್ನಗಳು ಮತ್ತು ಉಡುಗೆ",
+                "product-1": "ಮಹಿಳೆಯರು/ಪುರುಷರಿಗಾಗಿ ವಿನ್ಯಾಸ",
+                "product-2": "ಅಗರಬತ್ತಿಗಳು ಮತ್ತು ಮೃದು ಆಟಿಕೆಗಳ ತಯಾರಿಕೆ",
+                "product-3": "ಆಹಾರ ಸಂಸ್ಕರಣೆ ಮತ್ತು ಬೇಕರಿ ಉತ್ಪನ್ನಗಳು",
+                "product-4": "ಕಸೂತಿ ಮತ್ತು ಬಟ್ಟೆ ಚಿತ್ರಕಲೆ ಇತ್ಯಾದಿ",
+                "process": "ಪ್ರಕ್ರಿಯೆ",
+                "process-1": "ಎಲೆಕ್ಟ್ರಿಕ್ ಮೋಟಾರ್ ರಿವೈಂಡಿಂಗ್ ಮತ್ತು ಪಂಪ್ ಸೆಟ್ ನಿರ್ವಹಣೆ",
+                "process-2": "ಬ್ಯೂಟಿ ಪಾರ್ಲರ್ ನಿರ್ವಹಣೆ",
+                "process-3": "ಮೂಲ ಛಾಯಾಗ್ರಹಣ ಮತ್ತು ವೀಡಿಯೊಗ್ರಫಿ",
+                "process-4": "ಮಲ್ಟಿ ಫೋನ್ ಸರ್ವಿಸಿಂಗ್",
+                "process-5": "ಗೃಹಬಳಕೆಯ ವಿದ್ಯುತ್ ಉಪಕರಣಗಳ ದುರಸ್ತಿ",
+                "process-6": "ದ್ವಿಚಕ್ರ ವಾಹನ ಸರ್ವಿಸಿಂಗ್",
+                "process-7": "ಕಂಪ್ಯೂಟರ್ ಡಿಟಿಪಿ",
+                "process-8": "ಶೈತ್ಯೀಕರಣ ಮತ್ತು ಹವಾನಿಯಂತ್ರಣ",
+                "process-9": "ಕಂಪ್ಯೂಟರ್ ಟ್ಯಾಲಿ, ಕಂಪ್ಯೂಟರ್ ಬೇಸಿಕ್ಸ್ ಇತ್ಯಾದಿ",
+                "general": "ಸಾಮಾನ್ಯ",
+                "general-1": "ಗ್ರಾಮೀಣ ಉದ್ಯಮಶೀಲತೆ ಅಭಿವೃದ್ಧಿ ಕಾರ್ಯಕ್ರಮ",
+                "general-2": "ಮಹಿಳೆಯರಿಗಾಗಿ ಇಡಿಪಿ ಇತ್ಯಾದಿ",
+                "established-entrepreneurs": "ಸ್ಥಾಪಿತ ಉದ್ಯಮಿಗಳಿಗೆ",
+                "upgrading-skills": "ಕೌಶಲ್ಯಗಳನ್ನು ನವೀಕರಿಸುವುದು",
+                "upgrading-desc": "ಸ್ಥಿರ ತರಬೇತಿ ಪಡೆಯುವವರ ಕೌಶಲ್ಯಗಳನ್ನು ಸುಧಾರಿಸಲು ಮತ್ತು ಸಾಮರ್ಥ್ಯವನ್ನು ಹೆಚ್ಚಿಸಲು",
+                "growth-program": "ಬೆಳವಣಿಗೆ ಕಾರ್ಯಕ್ರಮ",
+                "growth-desc": "ವಾಸಸ್ಥಳದಲ್ಲಿರುವ ಉದ್ಯೋಗಿಗಳಿಗೆ ಜೀವನ ಮತ್ತು ವ್ಯವಹಾರದಲ್ಲಿ ಉನ್ನತ ಗುರಿಗಳನ್ನು ಸಾಧಿಸುವ ಗುರಿಯನ್ನು ಹೊಂದಲು",
+                
+                // National Academy section
+                "national-academy-title": "RUDSETI ರಾಷ್ಟ್ರೀಯ ಅಕಾಡೆಮಿ",
+                "national-academy-subtitle": "ಯಶಸ್ಸಿನ ಮಾದರಿಯನ್ನು ರಾಷ್ಟ್ರವ್ಯಾಪಿಯಾಗಿ ವಿಸ್ತರಿಸುವುದು",
+                "national-academy-desc-1": "ಬಹುಶಃ ಯಾವುದೇ ಸಂಸ್ಥೆಯು ತನ್ನ ಕೆಲಸಕ್ಕಾಗಿ ಪಡೆಯಬಹುದಾದ ಅತ್ಯಂತ ದೊಡ್ಡ ಗೌರವವೆಂದರೆ ಇತರ ಸಂಸ್ಥೆಗಳು ಮೆಚ್ಚುಗೆ ಮತ್ತು ಅನುಕರಣೆಯನ್ನು ಪಡೆಯುವುದು. ಗ್ರಾಮೀಣ ಯುವಕರಿಗೆ ತನ್ನ ನಿಸ್ವಾರ್ಥ ಸೇವೆಗಾಗಿ RUDSETI ಈ ಅಪರೂಪದ ಗೌರವವನ್ನು ಪಡೆದುಕೊಂಡಿದೆ.",
+                "national-academy-desc-2": "ಗ್ರಾಮೀಣ ಯುವಕರ ಪುನರ್ವಸತಿಯಲ್ಲಿ RUDSETI ಸಲ್ಲಿಸಿದ ಪ್ರಶಂಸನೀಯ ಸೇವೆಯನ್ನು ಗುರುತಿಸಿ, ಭಾರತ ಸರ್ಕಾರದ ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ ಸಚಿವಾಲಯ (MoRD), ದೇಶದ ಎಲ್ಲಾ 600 ಕ್ಕೂ ಹೆಚ್ಚು ಜಿಲ್ಲೆಗಳಲ್ಲಿ RUDSETI ಮಾದರಿಯ ಗ್ರಾಮೀಣ ಸ್ವಯಂ ಉದ್ಯೋಗ ತರಬೇತಿ ಸಂಸ್ಥೆಗಳನ್ನು (RSETI) ಸ್ಥಾಪಿಸಲು ದೇಶದ ಎಲ್ಲಾ ರಾಷ್ಟ್ರೀಕೃತ ಬ್ಯಾಂಕ್‌ಗಳಿಗೆ ಸಲಹೆ ನೀಡಿತು. 500 ಕ್ಕೂ ಹೆಚ್ಚು RSETIಗಳು ಈಗಾಗಲೇ ಕಾರ್ಯನಿರ್ವಹಿಸಲು ಪ್ರಾರಂಭಿಸಿವೆ.",
+                "national-academy-desc-3": "ಎಲ್ಲಾ RUDSETIಗಳು ಮೂಲ RUDSETI ಯ ನೀತಿ, ಸಂಸ್ಕೃತಿ ಮತ್ತು ಶಿಸ್ತನ್ನು ಅನುಕರಿಸಬೇಕೆಂದು MoRD ಉತ್ಸುಕವಾಗಿದೆ. RUDSETIಗಳು ಸಾಧಿಸಿರುವ ವಸಾಹತು ದರದಲ್ಲಿ ತರಬೇತಿ ಮತ್ತು ಯಶಸ್ಸಿನ ಮಾನದಂಡಗಳನ್ನು (74% ಕ್ಕಿಂತ ಹೆಚ್ಚು) ಸಾಧಿಸಲು ಇದು 3 ವರ್ಷಗಳ ಕಾಲಮಿತಿಯನ್ನು ನಿಗದಿಪಡಿಸಿದೆ. ಇದನ್ನು ಸಾಧಿಸಲು, MoRD ಬೆಂಗಳೂರಿನಲ್ಲಿ RUDSETI ರಾಷ್ಟ್ರೀಯ ಅಕಾಡೆಮಿ ಎಂಬ ಪ್ರತ್ಯೇಕ ಉನ್ನತ ಸಂಸ್ಥೆಯನ್ನು ಸ್ಥಾಪಿಸಿದೆ.",
+                "national-academy-desc-4": "ಈ ಅಕಾಡೆಮಿ RSETI ಗಳ ಕಾರ್ಯಕ್ಷಮತೆಯನ್ನು ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡುತ್ತದೆ ಮತ್ತು ಮಾರ್ಗದರ್ಶನ ಮಾಡುತ್ತದೆ. ರಾಷ್ಟ್ರೀಯ ಅಕಾಡೆಮಿಯಲ್ಲಿ ತರಬೇತಿ ಪಡೆದಿದ್ದರೂ, RSETI ಗಳ ಫಲಿತಾಂಶಗಳು RUDSETI ಯ ಯಶಸ್ಸನ್ನು ಹೊಂದಿರಲಿಲ್ಲ. RUDSETI ಗಳ ಯಶಸ್ಸಿಗೆ ಅಡಿಪಾಯ ಹಾಕಿದ ಮೂಲ ಕಿಡಿ ಅಗತ್ಯವಾಗಿತ್ತು. ಇದನ್ನು ಅರಿತುಕೊಂಡ MoRD, RUDSETI ಯ ವಾಸ್ತುಶಿಲ್ಪಿ ಶ್ರೀ ವೀರೇಂದ್ರ ಹೆಗ್ಗಡೆ ಅವರನ್ನು ಈ ಉನ್ನತ ಸಂಸ್ಥೆಯ ನೇತೃತ್ವ ವಹಿಸಲು ಮತ್ತು ವಿವಿಧ RSETI ಗಳ ನಿರ್ದೇಶಕರನ್ನು ಅವರ ಕಾರ್ಯದಲ್ಲಿ ಮಾರ್ಗದರ್ಶನ ಮಾಡಲು ವಿನಂತಿಸಿತು.",
+                "national-academy-desc-5": "RSETI ಗಳ ಪ್ರಗತಿಯನ್ನು ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡುವುದರ ಜೊತೆಗೆ, ಶ್ರೀ ಹೆಗ್ಗಡೆ ಅವರ ಮಾರ್ಗದರ್ಶನದಲ್ಲಿ ರಾಷ್ಟ್ರೀಯ ಅಕಾಡೆಮಿಯು ಉದ್ಯಮಶೀಲತಾ ಅಭಿವೃದ್ಧಿ ಕ್ಷೇತ್ರದಲ್ಲಿ ಸಂಶೋಧನೆ ಮತ್ತು ಅಭಿವೃದ್ಧಿಯನ್ನು ನಡೆಸಲು ರಾಷ್ಟ್ರೀಯ ಸಂಪನ್ಮೂಲ ಸಂಸ್ಥೆಯಾಗಿಯೂ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ. ಇದು ಉದ್ಯಮ ಪ್ರಚಾರ, ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ ಮತ್ತು HRD ಯಲ್ಲಿ ತರಬೇತಿ ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ವಿನ್ಯಾಸಗೊಳಿಸುತ್ತದೆ ಮತ್ತು ನಡೆಸುತ್ತದೆ ಮತ್ತು ಯೋಜನೆಗಳನ್ನು ಕೈಗೊಳ್ಳುತ್ತದೆ.",
+                
+                // Appreciation section
+                "appreciation-title": "ಮಾಡಿದ ಕೆಲಸದ ಮೆಚ್ಚುಗೆ",
+                "appreciation-subtitle": "ಗ್ರಾಮೀಣ ಉದ್ಯಮಶೀಲತೆಯ ಮೇಲೆ ರೂಪಾಂತರಕಾರಿ ಪ್ರಭಾವಕ್ಕಾಗಿ ಮನ್ನಣೆ",
+                "appreciation-intro": "RUDSETI ಮಾಡಿದ ನಿಸ್ವಾರ್ಥ ಕೆಲಸಕ್ಕೆ, ಈ ಪ್ರವರ್ತಕ ಉದ್ಯಮದಿಂದ ಸಾಧಿಸಿದ ಯಶಸ್ಸಿಗೆ ವಿವಿಧ ಸಂಸ್ಥೆಗಳು ಪ್ರಶಸ್ತಿಗಳು ಮತ್ತು ಮನ್ನಣೆಯನ್ನು ನೀಡುವುದು ಸಹಜ. ಅವುಗಳಲ್ಲಿ ಕೆಲವು:",
+                "youth-trained-impact": "ತರಬೇತಿ ಪಡೆದ ಯುವಕರು",
+                "success-rate-impact": "ಯಶಸ್ಸಿನ ದರ",
+                "institutes-impact": "ಸಂಸ್ಥೆಗಳು",
+                "years-service": "ಸೇವೆಯ ವರ್ಷಗಳು",
+                "awards-recognition": "ಪ್ರಶಸ್ತಿಗಳು ಮತ್ತು ಮನ್ನಣೆ",
+                "award-1": "ನಬಾರ್ಡ್, SIDBI ಮತ್ತು ಇತರ ಸಂಸ್ಥೆಗಳಿಂದ ಸ್ವಯಂಪ್ರೇರಿತ ಬೆಂಬಲ",
+                "award-2": "1998-99ರಲ್ಲಿ ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿಗಾಗಿ FICCI ಪ್ರಶಸ್ತಿ",
+                "award-3": "ರುಡ್ಸೆಟಿ ತರಬೇತಿ ಪಡೆದ ಮಹಿಳಾ ಉದ್ಯಮಿಗಳು IMM-ನಬಾರ್ಡ್‌ನಿಂದ ನಿರಂತರವಾಗಿ ರಾಷ್ಟ್ರೀಯ ಪ್ರಶಸ್ತಿಯನ್ನು ಗೆದ್ದಿದ್ದಾರೆ",
+                "award-4": "ರುಡ್ಸೆಟಿ ತರಬೇತಿ ಪಡೆದ ಅಭ್ಯರ್ಥಿಗಳು ಪ್ರತಿಷ್ಠಿತ ಸಿಟಿ ಬ್ಯಾಂಕ್ ಅತ್ಯುತ್ತಮ ಉದ್ಯಮಿ ಪ್ರಶಸ್ತಿಗಳು ಮತ್ತು ವರ್ಷದ ಭಾರತಿ ಉದ್ಯಮಿ ಪ್ರಶಸ್ತಿಯನ್ನು ಗೆದ್ದಿದ್ದಾರೆ",
+                "award-5": "2006 ರಲ್ಲಿ ಕರ್ನಾಟಕ ಸರ್ಕಾರದಿಂದ ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ ಪ್ರಶಸ್ತಿ",
+                "award-6": "MSME ವಲಯಕ್ಕೆ ವಿಶಿಷ್ಟ ಸೇವೆ ಸಲ್ಲಿಸಿದ್ದಕ್ಕಾಗಿ ರಾಷ್ಟ್ರೀಯ ಮಟ್ಟದ SIDBI (ಭಾರತೀಯ ಸಣ್ಣ ಕೈಗಾರಿಕೆಗಳ ಅಭಿವೃದ್ಧಿ ಬ್ಯಾಂಕ್) ಪ್ರಶಸ್ತಿ",
+                
+                // CTA section
+                "cta-title": "ನಮ್ಮ ಸ್ವ-ಉದ್ಯೋಗ ಮಿಷನ್‌ಗೆ ಸೇರಿಕೊಳ್ಳಿ",
+                "cta-subtitle": "SDM ದಶಕಗಳಿಂದ ಅಗ್ರಗಣ್ಯವಾಗಿರುವ ಕೌಶಲ್ಯ ಅಭಿವೃದ್ಧಿ ಮತ್ತು ಉದ್ಯಮಶೀಲತೆಯ ಮೂಲಕ ಗ್ರಾಮೀಣ ಯುವಕರನ್ನು ಸಬಲೀಕರಿಸುವ ರೂಪಾಂತರಕಾರಿ ಪ್ರಯಾಣದ ಭಾಗವಾಗಿರಿ.",
+                "get-involved": "ಭಾಗವಹಿಸಿ",
+                "learn-more": "ಹೆಚ್ಚು ತಿಳಿಯಿರಿ",
+                
+                // Footer
+                "quick-links": "ತ್ವರಿತ ಲಿಂಕ್ಗಳು",
+                "office-timings": "ಕಚೇರಿ ಸಮಯ",
+                "connect-with-us": "ನಮ್ಮೊಂದಿಗೆ ಸಂಪರ್ಕಿಸಿ",
+                "darshan-timings": "ದರ್ಶನ ಸಮಯ: ಬೆಳಗ್ಗೆ 6:30 - ಮಧ್ಯಾಹ್ನ 2:00, ಸಂಜೆ 5:00 - ರಾತ್ರಿ 9:00",
+                "all-rights-reserved": "ಎಲ್ಲ ಹಕ್ಕುಗಳು ಕಾಯ್ದಿರಿಸಲ್ಪಟ್ಟಿದೆ."
+            }
+        };
+
+        // DOM elements
+        const themeToggle = document.getElementById('theme-toggle');
+        const langToggle = document.getElementById('lang-toggle');
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        // Initialize the site
+        function init() {
+            // Set initial theme and language from localStorage or default
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            const savedLang = localStorage.getItem('lang') || 'en';
+            
+            setTheme(savedTheme);
+            setLanguage(savedLang);
+            
+            // Initialize event listeners
+            initEventListeners();
+            
+            // Initialize AOS
+            AOS.init({
+                duration: 1000,
+                once: true,
+                offset: 100
+            });
+        }
+
+        // Initialize event listeners
+        function initEventListeners() {
+            // Theme toggle
+            themeToggle.addEventListener('click', toggleTheme);
+            
+            // Language toggle
+            langToggle.addEventListener('click', toggleLanguage);
+            
+            // Mobile menu toggle
+            hamburger.addEventListener('click', toggleMobileMenu);
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (window.innerWidth <= 768 && 
+                    !e.target.closest('.nav-menu') && 
+                    !e.target.closest('.hamburger') &&
+                    navMenu.classList.contains('active')) {
+                    toggleMobileMenu();
+                }
+            });
+
+            // Mobile dropdown functionality
+            const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+            
+            dropdownToggles.forEach(toggle => {
+                toggle.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 768) {
+                        e.preventDefault();
+                        const dropdown = toggle.closest('.dropdown');
+                        dropdown.classList.toggle('active');
+                    }
+                });
+            });
+        }
+
+        // Theme functions
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            
+            // Update theme toggle icon
+            const icon = themeToggle.querySelector('i');
+            if (theme === 'dark') {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            setTheme(newTheme);
+        }
+
+        // Language functions
+        function setLanguage(lang) {
+            document.documentElement.setAttribute('data-lang', lang);
+            localStorage.setItem('lang', lang);
+            
+            // Update all text elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (languageData[lang] && languageData[lang][key]) {
+                    element.textContent = languageData[lang][key];
+                } else if (languageData['en'][key]) {
+                    // Fallback to English
+                    element.textContent = languageData['en'][key];
+                }
+            });
+        }
+
+        function toggleLanguage() {
+            const currentLang = document.documentElement.getAttribute('data-lang');
+            const newLang = currentLang === 'en' ? 'kn' : 'en';
+            setLanguage(newLang);
+        }
+
+        // Mobile menu functions
+        function toggleMobileMenu() {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        }
+
+        // Initialize the site when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
